@@ -1,0 +1,42 @@
+{
+  "iterations": 120,
+  "total_steps": 5898240,
+  "stable_mean_s": 0.94738,
+  "stable_median_s": 0.9460000000000001,
+  "stable_std_s": 0.03092726305381708,
+  "stable_min_s": 0.8560000000000001,
+  "stable_max_s": 1.0350000000000001,
+  "stable_total_s": 94.738,
+  "steps_per_second": 51882.03255293547,
+  "stable_collection_s": 0.68955,
+  "stable_learning_s": 0.25783,
+  "all_compute_total_s": 116.39,
+  "stable_wall_total_s": 97.41243004798889,
+  "stable_wall_mean_s": 0.974124300479889,
+  "stable_wall_steps_per_second": 50457.62637867256,
+  "first10": {
+    "Mean reward": -3.101,
+    "Mean episode length": 114.576,
+    "Metrics/base_velocity/error_vel_xy": 0.18179,
+    "Metrics/base_velocity/error_vel_yaw": 0.20957,
+    "Episode_Termination/time_out": 0.10955,
+    "Episode_Termination/base_contact": 0.03148,
+    "Mean action noise std": 0.952
+  },
+  "last10": {
+    "Mean reward": 9.342,
+    "Mean episode length": 991.953,
+    "Metrics/base_velocity/error_vel_xy": 1.27502,
+    "Metrics/base_velocity/error_vel_yaw": 0.54497,
+    "Episode_Termination/time_out": 0.98377,
+    "Episode_Termination/base_contact": 0.01623,
+    "Mean action noise std": 0.606
+  },
+  "budgets_minutes": {
+    "300": 4.870621502399445,
+    "1000": 16.23540500799815,
+    "1500": 24.353107511997223,
+    "3000": 48.706215023994446,
+    "5000": 81.17702503999074
+  }
+}
