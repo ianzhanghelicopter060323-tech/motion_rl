@@ -77,7 +77,8 @@ class JointGainAction(ActionTerm):
             self.cfg.pos_scale, self.cfg.gain_scale, self.cfg.kp_range, self.cfg.kd_range,
         )
         self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(1))
-        self.q_ref.copy_(q_ref)
+        q_lower, q_upper = self._asset.data.soft_joint_pos_limits.unbind(dim=-1)
+        self.q_ref.copy_(q_ref.clamp(min=q_lower, max=q_upper))
         self.kp.copy_(kp)
         self.kd.copy_(kd)
         self.motor.stiffness.copy_(kp)

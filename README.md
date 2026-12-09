@@ -81,3 +81,9 @@ python script/plot_gain.py runs/go2_eval/seed42/speed_2.0/joint_trace.csv
 ~~~
 
 图像默认写到 CSV 同目录的 joint_trace.png。CPU 测试从相邻的 ../IsaacLab 加载真实 v2.3.0 电机源码；源码在其他目录时请设置 ISAACLAB_PATH。续训恢复模型、归一化统计、优化器与迭代编号，重新初始化仿真场景。
+
+### PPO 概率一致性故障
+
+若训练日志出现 PPO_RATIO_DIAGNOSTICS，该行记录首个 minibatch 里偏差最大的样本，包括采样时和更新前重算的对数概率、动作均值与标准差、原始及归一化观测的幅度和非有限值计数。训练会保留 Python traceback 并返回非零状态。日志里的 env 错误或回合终止指标用于描述环境，程序退出要结合 traceback 和 checkpoint 编号判断。
+
+Go2 首轮曾遇到千万量级的有限观测与动作，使同一网络以不同批大小计算时产生足以改变概率比的 FP32 舍入差。Actor 与 Critic 的归一化输入现限于 ±10，关节位置目标限制在 Go2 的软关节限位内。PPO 继续保存原始采样，概率一致性阈值仍为 0.03。断点可加载原 checkpoint 的网络和优化器。

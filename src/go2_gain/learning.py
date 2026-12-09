@@ -1,5 +1,8 @@
 """Single-device GainAdaptor training for rsl-rl-lib 3.0.1."""
 
+import json
+import sys
+
 import torch
 from torch import nn
 from torch.distributions import Normal
@@ -7,6 +10,8 @@ from torch.nn import functional as F
 from rsl_rl.algorithms import PPO
 from rsl_rl.networks import EmpiricalNormalization, MLP
 from rsl_rl.runners import OnPolicyRunner
+
+NORMALIZED_OBS_LIMIT = 10.0
 
 
 def runner_config():
@@ -68,12 +73,15 @@ class DualActorCritic(nn.Module):
         self.distribution = None
 
     def policy_outputs(self, obs):
-        history = self.frame_norm(obs["history"]).flatten(1)
+        history = self.normalize_frames(obs["history"]).flatten(1)
         estimated = self.estimator(history)
         velocity, mean, log_variance = estimated.split((3, self.latent_dim, self.latent_dim), dim=-1)
-        features = torch.cat((self.frame_norm(obs["policy"]), velocity, mean), dim=-1)
+        features = torch.cat((self.normalize_frames(obs["policy"]), velocity, mean), dim=-1)
         action_mean = torch.cat((self.position_actor(features), self.gain_actor(features)), dim=-1)
         return action_mean, velocity, mean, log_variance
+
+    def normalize_frames(self, frames):
+        return self.frame_norm(frames).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
 
     def update_distribution(self, action_mean):
         self.distribution = Normal(action_mean, self.log_std.exp(), validate_args=False)
@@ -86,7 +94,8 @@ class DualActorCritic(nn.Module):
         return self.policy_outputs(obs)[0]
 
     def evaluate(self, obs, **kwargs):
-        return self.critic(self.critic_norm(obs["critic"]))
+        critic = self.critic_norm(obs["critic"]).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
+        return self.critic(critic)
 
     def get_actions_log_prob(self, actions):
         return self.distribution.log_prob(actions).sum(-1)
@@ -131,13 +140,15 @@ class GainPPO(PPO):
     def update(self):
         sums = {}
         batches = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
-        for index, (obs, actions, old_value, advantage, returns, old_logp, *_) in enumerate(batches):
+        for index, (obs, actions, old_value, advantage, returns, old_logp, old_mean, old_std, *_) in enumerate(batches):
             mean, velocity, latent, logvar = self.policy.policy_outputs(obs)
             self.policy.update_distribution(mean)
-            ratio = (self.policy.get_actions_log_prob(actions) - old_logp.squeeze(-1)).exp()
+            logp = self.policy.get_actions_log_prob(actions)
+            ratio = (logp - old_logp.squeeze(-1)).exp()
             if index == 0:
                 ratio_error = (ratio.detach() - 1).abs().max().item()
                 if not 0 <= ratio_error <= 0.03:
+                    self.report_ratio_failure(obs, actions, old_logp, old_mean, old_std, logp, ratio)
                     raise RuntimeError(f"PPO action probability changed before update: max |ratio-1|={ratio_error}")
             advantage = advantage.squeeze(-1)
             bounded_ratio = ratio.clamp(1 - self.clip_param, 1 + self.clip_param)
@@ -173,6 +184,47 @@ class GainPPO(PPO):
         metrics = {key: value.item() / updates for key, value in sums.items()}
         metrics["initial_ratio_max_error"] = ratio_error
         return metrics
+
+    @torch.no_grad()
+    def report_ratio_failure(self, obs, actions, old_logp, old_mean, old_std, logp, ratio):
+        error = (ratio - 1).abs().nan_to_num(nan=float("inf"))
+        row = int(error.argmax())
+        sample = obs[row:row + 1]
+        action = actions[row]
+        archived = Normal(old_mean[row], old_std[row], validate_args=False)
+        single_mean = self.policy.policy_outputs(sample)[0][0]
+        single = Normal(single_mean, self.policy.action_std[row], validate_args=False)
+
+        def summary(tensor):
+            finite = tensor.isfinite()
+            return {
+                "max_abs_finite": tensor.masked_fill(~finite, 0).abs().max().item(),
+                "nonfinite": int((~finite).sum()),
+            }
+
+        diagnostics = {
+            "sample_index": row,
+            "ratio": ratio[row].item(),
+            "old_log_prob": old_logp[row].item(),
+            "new_log_prob": logp[row].item(),
+            "archived_gaussian_log_prob": archived.log_prob(action).sum().item(),
+            "single_sample_log_prob": single.log_prob(action).sum().item(),
+            "matmul_precision": torch.get_float32_matmul_precision(),
+            "action": summary(action),
+            "old_mean": summary(old_mean[row]),
+            "new_mean": summary(self.policy.action_mean[row]),
+            "mean_change": summary(self.policy.action_mean[row] - old_mean[row]),
+            "old_std": summary(old_std[row]),
+            "new_std": summary(self.policy.action_std[row]),
+            "observations": {
+                name: {
+                    "raw": summary(sample[name]),
+                    "normalized": summary(self.policy.frame_norm(sample[name])),
+                }
+                for name in ("policy", "history")
+            },
+        }
+        print(f"PPO_RATIO_DIAGNOSTICS {json.dumps(diagnostics)}", file=sys.stderr, flush=True)
 
     @staticmethod
     def gradient_norm(module):

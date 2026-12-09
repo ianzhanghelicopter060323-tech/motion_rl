@@ -28,6 +28,42 @@ class SyntheticEnv:
 
 
 class LearningTest(unittest.TestCase):
+    def test_large_observations_are_clipped_before_the_networks(self):
+        env = SyntheticEnv()
+        policy = GainRunner(env, runner_config(), None, "cpu").alg.policy
+        obs = env.get_observations()
+        for key in ("policy", "history", "critic"):
+            obs[key].fill_(1e8)
+            obs[key][..., 0] = -1e8
+
+        seen = {}
+
+        def capture(name):
+            def record(module, args):
+                seen[name] = args[0].clone()
+            return record
+
+        handles = [
+            network.register_forward_pre_hook(capture(name))
+            for name, network in (
+                ("history", policy.estimator),
+                ("policy", policy.position_actor),
+                ("critic", policy.critic),
+            )
+        ]
+        try:
+            with torch.no_grad():
+                self.assertTrue(torch.isfinite(policy.act_inference(obs)).all())
+                self.assertTrue(torch.isfinite(policy.evaluate(obs)).all())
+        finally:
+            for handle in handles:
+                handle.remove()
+
+        for key, observed in seen.items():
+            raw = obs[key].flatten(1)
+            # Actor features append estimator outputs after the normalized policy frame.
+            torch.testing.assert_close(observed[:, :raw.shape[1]], raw.sign() * 10)
+
     def test_ppo_and_reload(self):
         torch.manual_seed(42)
         cfg = runner_config()
@@ -64,6 +100,12 @@ class LearningTest(unittest.TestCase):
             torch.testing.assert_close(runner2.get_inference_policy()(inference_obs), reference, rtol=0, atol=0)
             self.assertGreater(len(runner2.alg.optimizer.state), 0)
             self.assertEqual(runner2.alg.policy.frame_norm.count.item(), 32)
+            runner2.writer = Mock()
+            runner2.logger_type = "tensorboard"
+            runner2.current_learning_iteration += 1
+            runner2.learn(1)
+            self.assertTrue((Path(temp) / "model_1.pt").is_file())
+            self.assertEqual(runner2.alg.policy.frame_norm.count.item(), 64)
 
 
 if __name__ == "__main__":

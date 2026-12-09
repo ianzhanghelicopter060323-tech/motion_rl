@@ -64,8 +64,11 @@ class ActuatorPathTest(unittest.TestCase):
         motor, stock = action.MeasuredDCMotor(*args), stock_motor(*args)
         q = torch.zeros(2, 12)
         zeros = torch.zeros_like(q)
+        joint_limits = torch.stack((q - 2, q + 2), dim=-1)
+        joint_limits[1, 7] = torch.tensor([-1.0, 1.8])
         robot = SimpleNamespace(
-            data=SimpleNamespace(default_joint_pos=q.clone(), root_lin_vel_b=torch.ones(2, 3)),
+            data=SimpleNamespace(default_joint_pos=q.clone(), root_lin_vel_b=torch.ones(2, 3),
+                                 soft_joint_pos_limits=joint_limits),
             joint_names=names, num_joints=12, actuators={"base_legs": motor},
         )
         robot.set_joint_position_target = lambda target: setattr(robot, "target", target.clone())
@@ -88,8 +91,12 @@ class ActuatorPathTest(unittest.TestCase):
         # Change P and D in different rows/joints. Force saturation in another joint.
         raw[0, 13] = 2
         raw[1, 26] = 2
-        raw[1, 7] = 20
+        raw[0, 8] = -1e7
+        raw[1, 7] = 1e7
         term.process_actions(raw)
+        torch.testing.assert_close(term.raw_actions, raw)
+        self.assertAlmostEqual(term.q_ref[0, 8].item(), -2.0)
+        self.assertAlmostEqual(term.q_ref[1, 7].item(), 1.8)
         powers, torques = [], []
         for velocity in (1., 10.):
             dq.fill_(velocity)

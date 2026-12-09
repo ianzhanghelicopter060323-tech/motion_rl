@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import traceback
 from importlib import metadata
 from pathlib import Path
 
@@ -78,5 +79,10 @@ if __name__ == "__main__":
     launcher = launch(args)
     try:
         train(args)
-    finally:
+    except Exception:
+        # Kit can exit the process during app.close(), hiding the exception and status.
+        traceback.print_exc()
+        sys.stderr.flush()
+        sys.exit(1)
+    else:
         launcher.app.close()
