@@ -1,0 +1,82 @@
+"""Train or resume the Go2 flat-ground dual-actor policy."""
+
+import argparse
+import sys
+from importlib import metadata
+from pathlib import Path
+
+from gain_run import (
+    ROOT, launch, make_env, new_directory, positive_int, restore_configs,
+    save_configs, save_json, simulation_arguments,
+)
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--num_envs", type=positive_int, help="Parallel environments (fresh run: 2048).")
+    parser.add_argument("--seed", type=int, help="Environment and training seed (fresh run: 42).")
+    parser.add_argument("--max_iterations", type=positive_int, default=3000, help="Total PPO updates, including completed updates.")
+    parser.add_argument("--save_interval", type=positive_int, help="Checkpoint interval in PPO updates.")
+    parser.add_argument("--log_dir", type=Path, help="Empty run directory (default: runs/go2_gain/<timestamp>).")
+    parser.add_argument("--resume", type=Path, help="Checkpoint with its original sibling params/ directory.")
+    simulation_arguments(parser)
+    return parser.parse_args()
+
+
+def train(args):
+    from go2_gain import TASK_ID
+    from go2_gain.env import Go2GainFlatEnvCfg
+    from go2_gain.learning import GainRunner, runner_config
+
+    if args.resume:
+        args.resume = args.resume.expanduser().resolve()
+        cfg, agent_cfg = restore_configs(args.resume)
+    else:
+        cfg, agent_cfg = Go2GainFlatEnvCfg(), runner_config()
+        cfg.scene.num_envs, cfg.seed = 2048, 42
+    if args.seed is not None:
+        cfg.seed = args.seed
+    if args.num_envs is not None:
+        cfg.scene.num_envs = args.num_envs
+    if args.save_interval is not None:
+        agent_cfg["save_interval"] = args.save_interval
+    if cfg.scene.num_envs * agent_cfg["num_steps_per_env"] < agent_cfg["algorithm"]["num_mini_batches"]:
+        raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
+    cfg.sim.device = args.device
+    run = new_directory(args.log_dir, ROOT / "runs" / "go2_gain")
+    cfg.log_dir = str(run)
+    print(f"Training output: {run}", flush=True)
+    versions = {}
+    for name in ("isaaclab", "isaacsim", "rsl-rl-lib", "torch"):
+        try:
+            versions[name] = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            versions[name] = None
+    save_configs(run, cfg, agent_cfg)
+    save_json(run / "run.json", {
+        "task": TASK_ID, "argv": sys.argv, "versions": versions, "seed": cfg.seed,
+        "num_envs": cfg.scene.num_envs, "max_iterations": args.max_iterations,
+        "resume": str(args.resume) if args.resume else None,
+    })
+    env = make_env(cfg)
+    try:
+        runner = GainRunner(env, agent_cfg, log_dir=str(run), device=args.device)
+        if args.resume:
+            runner.load(str(args.resume), load_optimizer=True, map_location=args.device)
+            # RSL-RL 3.0.1 saves the zero-based index of the last completed update.
+            runner.current_learning_iteration += 1
+        remaining = args.max_iterations - runner.current_learning_iteration
+        if remaining < 1:
+            raise ValueError("The checkpoint already reached --max_iterations. Supply a larger total.")
+        runner.learn(num_learning_iterations=remaining, init_at_random_ep_len=True)
+    finally:
+        env.close()
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    launcher = launch(args)
+    try:
+        train(args)
+    finally:
+        launcher.app.close()

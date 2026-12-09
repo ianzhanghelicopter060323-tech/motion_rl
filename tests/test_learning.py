@@ -1,0 +1,70 @@
+"""CPU acceptance against the real rsl_rl runner, optimizer and storage."""
+
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import Mock
+
+import torch
+from tensordict import TensorDict
+
+from go2_gain.learning import GainRunner, runner_config
+
+
+class SyntheticEnv:
+    device = "cpu"
+    num_envs = 8
+    num_actions = 36
+
+    def get_observations(self):
+        frames = torch.randn(self.num_envs, 5, 69)
+        return TensorDict({"policy": frames[:, -1], "history": frames,
+                           "critic": torch.randn(self.num_envs, 72),
+                           "velocity_target": torch.randn(self.num_envs, 3)}, [self.num_envs])
+
+    def step(self, actions):
+        reward = -actions.square().mean(-1)
+        return self.get_observations(), reward, torch.zeros_like(reward), {}
+
+
+class LearningTest(unittest.TestCase):
+    def test_ppo_and_reload(self):
+        torch.manual_seed(42)
+        cfg = runner_config()
+        cfg["num_steps_per_env"] = 4
+        cfg["algorithm"].update(num_learning_epochs=1, num_mini_batches=2)
+        env = SyntheticEnv()
+        obs = env.get_observations()
+        with tempfile.TemporaryDirectory() as temp:
+            runner = GainRunner(env, cfg, temp, "cpu")
+            # Local CPU installations need no TensorBoard service or package.
+            runner.writer = Mock()
+            runner.logger_type = "tensorboard"
+            policy = runner.alg.policy
+            with torch.no_grad():
+                actions = policy.act(obs)
+                old = policy.get_actions_log_prob(actions)
+                logp = policy.distribution.log_prob(actions)
+                torch.testing.assert_close(old, logp[:, :12].sum(-1) + logp[:, 12:].sum(-1))
+                policy.act(obs)
+                torch.testing.assert_close((policy.get_actions_log_prob(actions) - old).exp(), torch.ones_like(old))
+            # A position policy loss alone reaches the latent mean head.
+            policy.act_inference(obs)[:, :12].sum().backward()
+            self.assertGreater(policy.estimator[-1].weight.grad[3:3 + policy.latent_dim].abs().sum(), 0)
+            modules = (policy.position_actor, policy.gain_actor, policy.estimator, policy.critic)
+            old_weights = [m[-1].weight.detach().clone() for m in modules]
+            runner.learn(1)
+            for module, previous in zip(modules, old_weights):
+                self.assertTrue(torch.isfinite(module[-1].weight).all())
+                self.assertFalse(torch.equal(previous, module[-1].weight))
+            inference_obs = obs.select("policy", "history")
+            reference = runner.get_inference_policy()(inference_obs)
+            runner2 = GainRunner(env, cfg, temp, "cpu")
+            runner2.load(str(Path(temp) / "model_0.pt"), map_location="cpu")
+            torch.testing.assert_close(runner2.get_inference_policy()(inference_obs), reference, rtol=0, atol=0)
+            self.assertGreater(len(runner2.alg.optimizer.state), 0)
+            self.assertEqual(runner2.alg.policy.frame_norm.count.item(), 32)
+
+
+if __name__ == "__main__":
+    unittest.main()

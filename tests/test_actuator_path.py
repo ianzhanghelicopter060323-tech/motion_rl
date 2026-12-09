@@ -1,0 +1,123 @@
+"""Exercise the real Isaac Lab v2.3 Python DC motor on CPU with a two-env fake scene.
+
+Set ISAACLAB_PATH to an IsaacLab checkout (default: ../IsaacLab). The fixture
+replaces the simulator/manager bindings only. No USD, PhysX, or Kit is launched.
+"""
+
+import importlib.util
+import os
+import sys
+import unittest
+from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from unittest.mock import patch
+
+import torch
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    result = importlib.util.module_from_spec(spec)
+    sys.modules[name] = result
+    spec.loader.exec_module(result)
+    return result
+
+
+class ActionBinding:
+    def __init__(self, cfg, env):
+        self.cfg = cfg
+        self._asset = env.scene[cfg.asset_name]
+        self.num_envs = env.num_envs
+        self.device = env.device
+
+
+class ActuatorPathTest(unittest.TestCase):
+    def test_substeps_reset_and_terminal_snapshot(self):
+        root = Path(__file__).resolve().parents[1]
+        lab = Path(os.environ.get("ISAACLAB_PATH", root.parent / "IsaacLab"))
+        source = lab / "source/isaaclab/isaaclab"
+        if not source.is_dir():
+            self.skipTest("Set ISAACLAB_PATH to the Isaac Lab v2.3.0 checkout")
+        names = ["omni", "omni.log", "isaaclab", "isaaclab.utils", "isaaclab.utils.string",
+                 "isaaclab.actuators", "isaaclab.managers"]
+        modules = {name: ModuleType(name) for name in names}
+        with patch.dict(sys.modules, modules):
+            utils = modules["isaaclab.utils"]
+            utils.DelayBuffer = utils.LinearInterpolation = object  # unused by DCMotor
+            modules["isaaclab"].utils = utils
+            modules["isaaclab.managers"].ActionTerm = ActionBinding
+            types = load_module("isaaclab.utils.types", source / "utils/types.py")
+            load_module("isaaclab.actuators.actuator_base", source / "actuators/actuator_base.py")
+            models = load_module("isaaclab.actuators.actuator_pd", source / "actuators/actuator_pd.py")
+            modules["isaaclab.actuators"].DCMotor = models.DCMotor
+            action = load_module("go2_gain.action", root / "src/go2_gain/action.py")
+            self.exercise(action, models.DCMotor, types.ArticulationActions)
+
+    def exercise(self, action, stock_motor, command_type):
+        motor_cfg = SimpleNamespace(
+            stiffness=25., damping=0.5, velocity_limit=30., effort_limit=23.5,
+            saturation_effort=23.5, velocity_limit_sim=None, effort_limit_sim=None,
+            armature=None, friction=None, dynamic_friction=None, viscous_friction=None,
+        )
+        names = [f"joint_{i}" for i in range(12)]
+        args = (motor_cfg, names, slice(None), 2, "cpu")
+        motor, stock = action.MeasuredDCMotor(*args), stock_motor(*args)
+        q = torch.zeros(2, 12)
+        zeros = torch.zeros_like(q)
+        robot = SimpleNamespace(
+            data=SimpleNamespace(default_joint_pos=q.clone(), root_lin_vel_b=torch.ones(2, 3)),
+            joint_names=names, num_joints=12, actuators={"base_legs": motor},
+        )
+        robot.set_joint_position_target = lambda target: setattr(robot, "target", target.clone())
+        cfg = SimpleNamespace(asset_name="robot", pos_scale=.25, gain_scale=.5, kp_range=(1,60), kd_range=(.05,4))
+        env = SimpleNamespace(scene={"robot": robot}, num_envs=2, device="cpu", extras={},
+                              cfg=SimpleNamespace(collect_gain_metrics=True))
+        term = action.JointGainAction(cfg, env)
+        env.action_manager = SimpleNamespace(get_term=lambda name: term)
+        env.command_manager = SimpleNamespace(get_command=lambda name: torch.ones(2, 3))
+        raw = torch.zeros(2, 36)
+        raw[:, :12] = .8
+        term.process_actions(raw)
+        term.apply_actions()
+        dq = torch.ones_like(q)
+        motor.compute(command_type(robot.target, zeros, zeros), q, dq)
+        stock.compute(command_type(q + .2, zeros, zeros), q, dq)
+        torch.testing.assert_close(motor.computed_effort, stock.computed_effort)
+        torch.testing.assert_close(motor.applied_effort, stock.applied_effort)
+
+        # Change P and D in different rows/joints. Force saturation in another joint.
+        raw[0, 13] = 2
+        raw[1, 26] = 2
+        raw[1, 7] = 20
+        term.process_actions(raw)
+        powers, torques = [], []
+        for velocity in (1., 10.):
+            dq.fill_(velocity)
+            term.apply_actions()
+            motor.compute(command_type(robot.target, zeros, zeros), q, dq)
+            stock.compute(command_type(robot.target, zeros, zeros), q, dq)
+            expected = stock.computed_effort.clone()
+            expected[0, 1] += .2
+            expected[1, 2] -= velocity
+            torch.testing.assert_close(motor.computed_effort, expected)
+            self.assertGreater(expected[1, 7], motor.applied_effort[1, 7])
+            self.assertAlmostEqual(motor.applied_effort[1, 7].item(), 23.5 * (1 - velocity/30), places=4)
+            powers.append((motor.applied_effort * dq).abs().mean(1))
+            torques.append(motor.applied_effort.abs().mean(1))
+        action.joint_power(env)
+        snapshot = env.extras["gain_metrics"]
+        torch.testing.assert_close(snapshot["mean_joint_power"], torch.stack(powers).mean(0))
+        torch.testing.assert_close(snapshot["mean_abs_torque"], torch.stack(torques).mean(0))
+        term.reset(torch.tensor([0]))
+        self.assertEqual(motor.stiffness[0, 1], 25.)
+        self.assertEqual(snapshot["kp"][0, 1], 26.)
+        self.assertEqual(motor.damping[1, 2], 1.5)
+        self.assertEqual(term.raw_actions[0].abs().sum(), 0)
+        self.assertEqual(term.raw_actions[1, 26], 2.)
+        term.process_actions(torch.zeros_like(raw))
+        self.assertEqual(motor.substeps, 0)
+        self.assertEqual(motor.power_sum.sum(), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
