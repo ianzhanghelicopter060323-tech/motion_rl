@@ -1,6 +1,7 @@
 """Train or resume the Go2 flat-ground dual-actor policy."""
 
 import argparse
+import math
 import sys
 import traceback
 from importlib import metadata
@@ -10,6 +11,13 @@ from gain_run import (
     ROOT, launch, make_env, new_directory, positive_int, restore_configs,
     save_configs, save_json, simulation_arguments,
 )
+
+
+def nonnegative_float(text):
+    value = float(text)
+    if not math.isfinite(value) or value < 0:
+        raise argparse.ArgumentTypeError("expected a finite nonnegative number")
+    return value
 
 
 def training_parser(description=__doc__):
@@ -22,6 +30,8 @@ def training_parser(description=__doc__):
     parser.add_argument("--resume", type=Path, help="Checkpoint with its original sibling params/ directory.")
     parser.add_argument("--action-rate", choices=("effective", "raw"),
                         help="Action-rate reward (fresh: effective; resume: keep the saved reward).")
+    parser.add_argument("--entropy-coef", type=nonnegative_float,
+                        help="PPO entropy coefficient (fresh: 0.01; resume: keep the saved coefficient).")
     simulation_arguments(parser)
     return parser
 
@@ -43,6 +53,8 @@ def train(args):
         cfg.scene.num_envs = args.num_envs
     if args.save_interval is not None:
         agent_cfg["save_interval"] = args.save_interval
+    if args.entropy_coef is not None:
+        agent_cfg["algorithm"]["entropy_coef"] = args.entropy_coef
     if cfg.scene.num_envs * agent_cfg["num_steps_per_env"] < agent_cfg["algorithm"]["num_mini_batches"]:
         raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
     cfg.sim.device = args.device
@@ -61,6 +73,7 @@ def train(args):
         "task": TASK_ID, "argv": sys.argv, "versions": versions, "seed": cfg.seed,
         "num_envs": cfg.scene.num_envs, "max_iterations": args.max_iterations,
         "action_rate": action_rate,
+        "entropy_coef": agent_cfg["algorithm"]["entropy_coef"],
         "resume": str(args.resume) if args.resume else None,
     })
     env = make_env(cfg)
