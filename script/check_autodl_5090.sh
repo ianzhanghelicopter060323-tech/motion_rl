@@ -1,5 +1,12 @@
 #!/usr/bin/env bash
 # Verify the migrated Isaac Lab environment and the checkpoint for the A/B run.
+
+if [[ ${BASH_SOURCE[0]} != "$0" ]]; then
+    printf 'Run the check with: bash "%s" /path/to/model_750.pt\n' "${BASH_SOURCE[0]}" >&2
+    printf 'To activate the current shell, source its_go.sh from the repository root.\n' >&2
+    return 0
+fi
+
 set -e
 
 if [[ $# -ne 1 ]]; then
