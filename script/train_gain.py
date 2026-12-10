@@ -20,13 +20,15 @@ def training_parser(description=__doc__):
     parser.add_argument("--save_interval", type=positive_int, help="Checkpoint interval in PPO updates.")
     parser.add_argument("--log_dir", type=Path, help="Empty run directory (default: runs/go2_gain/<timestamp>).")
     parser.add_argument("--resume", type=Path, help="Checkpoint with its original sibling params/ directory.")
+    parser.add_argument("--action-rate", choices=("effective", "raw"),
+                        help="Action-rate reward (fresh: effective; resume: keep the saved reward).")
     simulation_arguments(parser)
     return parser
 
 
-def train(args, configure_env=None):
+def train(args):
     from go2_gain import TASK_ID
-    from go2_gain.env import Go2GainFlatEnvCfg
+    from go2_gain.env import Go2GainFlatEnvCfg, configure_action_rate
     from go2_gain.learning import GainRunner, runner_config
 
     if args.resume:
@@ -44,8 +46,7 @@ def train(args, configure_env=None):
     if cfg.scene.num_envs * agent_cfg["num_steps_per_env"] < agent_cfg["algorithm"]["num_mini_batches"]:
         raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
     cfg.sim.device = args.device
-    if configure_env is not None:
-        configure_env(cfg, args)
+    action_rate = configure_action_rate(cfg, args.action_rate)
     run = new_directory(args.log_dir, ROOT / "runs" / "go2_gain")
     cfg.log_dir = str(run)
     print(f"Training output: {run}", flush=True)
@@ -59,6 +60,7 @@ def train(args, configure_env=None):
     save_json(run / "run.json", {
         "task": TASK_ID, "argv": sys.argv, "versions": versions, "seed": cfg.seed,
         "num_envs": cfg.scene.num_envs, "max_iterations": args.max_iterations,
+        "action_rate": action_rate,
         "resume": str(args.resume) if args.resume else None,
     })
     env = make_env(cfg)
@@ -76,10 +78,10 @@ def train(args, configure_env=None):
         env.close()
 
 
-def run(args, configure_env=None):
+def run(args):
     launcher = launch(args)
     try:
-        train(args, configure_env)
+        train(args)
     except Exception:
         # Kit can exit the process during app.close(), hiding the exception and status.
         traceback.print_exc()

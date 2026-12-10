@@ -6,6 +6,7 @@ replaces the simulator/manager bindings only. No USD, PhysX, or Kit is launched.
 
 import importlib.util
 import os
+import pickle
 import sys
 import unittest
 from pathlib import Path
@@ -13,6 +14,8 @@ from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 
 import torch
+
+from go2_gain.rewards import effective_action_rate
 
 
 def load_module(name, path):
@@ -32,6 +35,13 @@ class ActionBinding:
 
 
 class ActuatorPathTest(unittest.TestCase):
+    def test_legacy_reward_reference_resolves(self):
+        scripts = Path(__file__).resolve().parents[1] / "script"
+        with patch.object(sys, "path", [str(scripts), *sys.path]):
+            # Standard global reference used by the prior cloudpickle environment.
+            reward = pickle.loads(b"caction_rate_ablation\neffective_action_rate\n.")
+        self.assertIs(reward, effective_action_rate)
+
     def test_substeps_reset_and_terminal_snapshot(self):
         root = Path(__file__).resolve().parents[1]
         lab = Path(os.environ.get("ISAACLAB_PATH", root.parent / "IsaacLab"))
@@ -124,6 +134,21 @@ class ActuatorPathTest(unittest.TestCase):
         term.process_actions(torch.zeros_like(raw))
         self.assertEqual(motor.substeps, 0)
         self.assertEqual(motor.power_sum.sum(), 0)
+
+        previous = torch.zeros_like(raw)
+        previous[0, 0], previous[0, 24] = 100, 10
+        current = previous.clone()
+        current[0, 0], current[0, 24] = 200, 30
+        current[1, 0], current[1, 12], current[1, 24] = .5, 1, 2
+        env.action_manager.prev_action = previous
+        term.process_actions(current)
+        # Same saturated target and damping incur zero cost. Inside the physical
+        # limits the cost equals the squared difference in the sampled actions.
+        torch.testing.assert_close(effective_action_rate(env), torch.tensor([0., 5.25]))
+        torch.testing.assert_close(term.raw_actions, current)
+        env.action_manager.prev_action[1].zero_()
+        term.reset(torch.tensor([1]))
+        torch.testing.assert_close(effective_action_rate(env), torch.zeros(2))
 
 
 if __name__ == "__main__":
