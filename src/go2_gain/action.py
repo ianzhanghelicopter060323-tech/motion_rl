@@ -70,15 +70,19 @@ class JointGainAction(ActionTerm):
         self.motor.damping[ids] = self.kd[ids]
         self.gain_change[ids] = 0
 
-    def process_actions(self, actions):
-        self._raw.copy_(actions)
+    def compute_setpoints(self, actions):
         q_ref, kp, kd = joint_setpoints(
             actions, self._asset.data.default_joint_pos, self._base_kp, self._base_kd,
             self.cfg.pos_scale, self.cfg.gain_scale, self.cfg.kp_range, self.cfg.kd_range,
         )
-        self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(1))
         q_lower, q_upper = self._asset.data.soft_joint_pos_limits.unbind(dim=-1)
-        self.q_ref.copy_(q_ref.clamp(min=q_lower, max=q_upper))
+        return q_ref.clamp(min=q_lower, max=q_upper), kp, kd
+
+    def process_actions(self, actions):
+        self._raw.copy_(actions)
+        q_ref, kp, kd = self.compute_setpoints(actions)
+        self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(1))
+        self.q_ref.copy_(q_ref)
         self.kp.copy_(kp)
         self.kd.copy_(kd)
         self.motor.stiffness.copy_(kp)

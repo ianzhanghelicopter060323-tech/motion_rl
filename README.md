@@ -51,6 +51,8 @@
 
 在仓库根目录、已安装上述训练栈的环境中运行。默认首轮使用 2,048 个环境、种子 42；3,000 次为初始预算，收敛情况由评估判断。训练和评估各使用新目录。恢复训练和回放都需要保留 checkpoint 同级的 params/。
 
+新任务默认用限幅后的关节目标和 PD 增益计算动作变化惩罚（`--action-rate effective`）。用 `--action-rate raw` 可运行原始动作对照。续训默认沿用 checkpoint 的环境配置。如果从 raw checkpoint 切换到有效命令，显式传入 `--action-rate effective`。运行目录的 run.json 记录生效的模式。
+
 ~~~bash
 python script/train_gain.py --headless --num_envs 2048 --seed 42 \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42

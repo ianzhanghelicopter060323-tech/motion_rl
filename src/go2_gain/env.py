@@ -11,6 +11,10 @@ from isaaclab_tasks.manager_based.locomotion.velocity import mdp
 from isaaclab_tasks.manager_based.locomotion.velocity.config.go2.flat_env_cfg import UnitreeGo2FlatEnvCfg
 
 from .action import JointGainAction, MeasuredDCMotor, joint_power
+from .rewards import effective_action_rate
+
+
+ACTION_RATE_FUNCTIONS = {"effective": effective_action_rate, "raw": mdp.action_rate_l2}
 
 
 @configclass
@@ -80,7 +84,7 @@ class RewardsCfg:
     lin_vel_z = RewTerm(func=mdp.lin_vel_z_l2, weight=-2.)
     ang_vel_xy = RewTerm(func=mdp.ang_vel_xy_l2, weight=-0.05)
     power = RewTerm(func=joint_power, weight=-0.0001)
-    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-0.01)
+    action_rate = RewTerm(func=effective_action_rate, weight=-0.01)
     height = RewTerm(func=mdp.base_height_l2, weight=-10., params={"target_height": 0.34})
     clearance = RewTerm(func=foot_clearance, weight=-0.4, params={
         "asset_cfg": SceneEntityCfg("robot", body_names=".*_foot"),
@@ -103,6 +107,14 @@ class Go2GainFlatEnvCfg(UnitreeGo2FlatEnvCfg):
         self.scene.robot.actuators["base_legs"].class_type = MeasuredDCMotor
         self.commands.base_velocity.ranges.lin_vel_x = (0.0, 2.0)
         self.commands.base_velocity.debug_vis = False
+
+
+def configure_action_rate(cfg, mode=None):
+    """Override the reward when requested and report the mode stored in the config."""
+    term = cfg.rewards.action_rate
+    if mode is not None:
+        term.func = ACTION_RATE_FUNCTIONS[mode]
+    return next((name for name, func in ACTION_RATE_FUNCTIONS.items() if term.func is func), "custom")
 
 
 def configure_evaluation(cfg, speed: float, duration_s: float):
