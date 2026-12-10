@@ -1,9 +1,10 @@
 """CPU acceptance against the real rsl_rl runner, optimizer and storage."""
 
+import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import torch
 from tensordict import TensorDict
@@ -28,6 +29,15 @@ class SyntheticEnv:
 
 
 class LearningTest(unittest.TestCase):
+    def test_zero_entropy_default_and_explicit_override(self):
+        scripts = Path(__file__).resolve().parents[1] / "script"
+        with patch.object(sys, "path", [str(scripts), *sys.path]):
+            from train_gain import training_parser
+
+        parser = training_parser()
+        self.assertEqual(parser.parse_args(["--resume", "model_90.pt"]).entropy_coef, 0)
+        self.assertEqual(parser.parse_args(["--entropy-coef", "0.001"]).entropy_coef, .001)
+
     def test_large_observations_are_clipped_before_the_networks(self):
         env = SyntheticEnv()
         policy = GainRunner(env, runner_config(), None, "cpu").alg.policy

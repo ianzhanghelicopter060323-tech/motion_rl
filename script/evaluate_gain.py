@@ -97,6 +97,7 @@ def evaluate(args, app):
     for i, speed in enumerate(args.speeds):
         if i:
             create_new_stage()
+        print(f"Evaluating {speed:g} m/s with {args.num_envs} environments", flush=True)
         speed_dir = directory / f"speed_{speed}"
         summaries.append(evaluate_speed(args, speed, speed_dir, app))
     comparison = compare_with_go1_nc(summaries)

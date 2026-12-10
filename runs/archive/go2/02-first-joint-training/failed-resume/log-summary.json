@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/runs/go2_gain/seed42-resume-20261210-014723.log",
+  "iterations": 369,
+  "first": 882,
+  "last": 1250,
+  "peak_iteration": 1239,
+  "peak_reward": -0.24,
+  "minimum_iteration": 972,
+  "minimum_reward": -4745.59
+}

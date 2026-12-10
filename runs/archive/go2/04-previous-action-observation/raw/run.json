@@ -1,0 +1,33 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "argv": [
+    "script/train_gain.py",
+    "--headless",
+    "--num_envs",
+    "2048",
+    "--seed",
+    "42",
+    "--max_iterations",
+    "3000",
+    "--save_interval",
+    "50",
+    "--action-rate",
+    "effective",
+    "--entropy-coef",
+    "0",
+    "--log_dir",
+    "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-20261210-195241.0rNHW6"
+  ],
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "action_rate": "effective",
+  "entropy_coef": 0.0,
+  "resume": null
+}

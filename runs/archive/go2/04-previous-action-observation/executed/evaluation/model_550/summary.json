@@ -1,0 +1,56 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-executed-observation-20261210-202747.LKBjZN/model_550.pt",
+  "argv": [
+    "script/evaluate_gain.py",
+    "--headless",
+    "--checkpoint",
+    "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-executed-observation-20261210-202747.LKBjZN/model_550.pt",
+    "--num_envs",
+    "32",
+    "--seed",
+    "42",
+    "--duration_s",
+    "20",
+    "--speeds",
+    "1",
+    "2",
+    "--output_dir",
+    "/root/autodl-tmp/motion_ws/runs/go2-peak550-eval.aN1I6l/results"
+  ],
+  "seed": 42,
+  "joint": "FL_calf_joint",
+  "requested_duration_s": 20.0,
+  "aggregation": "pooled first-episode control steps including startup and terminal samples",
+  "comparison_reference": "GainAdaptor, Table IV, Go1 NC (arXiv:2412.09520)",
+  "results": [
+    {
+      "command_m_s": 1.0,
+      "num_envs": 32,
+      "falls": 0,
+      "completed": 32,
+      "completion_rate": 1.0,
+      "mean_duration_s": 20.0,
+      "control_dt_s": 0.02,
+      "effective_horizon_s": 20.0,
+      "steps": 32000,
+      "speed_rmse_m_s": 0.10804498859468986,
+      "mean_abs_torque_nm": 3.6246235054507854,
+      "mean_joint_power_w": 6.974499991804361
+    },
+    {
+      "command_m_s": 2.0,
+      "num_envs": 32,
+      "falls": 0,
+      "completed": 32,
+      "completion_rate": 1.0,
+      "mean_duration_s": 20.0,
+      "control_dt_s": 0.02,
+      "effective_horizon_s": 20.0,
+      "steps": 32000,
+      "speed_rmse_m_s": 0.24285427335794202,
+      "mean_abs_torque_nm": 5.232287854086608,
+      "mean_joint_power_w": 19.557519611999393
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+                               ETA: 00:00:32
+
+RATIO_DEBUG {'bad': 17, 'old_logp': -68.87032318115234, 'new_logp': -87.218017578125, 'expected_logp': -68.87032318115234, 'ratio': 1.0757158719343352e-08, 'action_max': 65901968.0, 'mean_max': 65901964.0, 'old_mean_max': 65901968.0, 'mean_delta': 4.0, 'std_delta': 0.0, 'raw_policy_max': 38371140.0, 'raw_history_max': 38371140.0, 'norm_history_max': 16158578.0, 'matmul_precision': 'highest'}
+Traceback (most recent call last):
+  File "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/code/script/train_gain.py", line 80, in <module>
+    train(args)
+  File "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/code/script/train_gain.py", line 71, in train
+    runner.learn(num_learning_iterations=remaining, init_at_random_ep_len=True)
+  File "/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/rsl_rl/runners/on_policy_runner.py", line 149, in learn
+    loss_dict = self.alg.update()
+                ^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/code/src/go2_gain/learning.py", line 159, in update
+    raise RuntimeError(f"PPO action probability changed before update: max |ratio-1|={ratio_error}")
+RuntimeError: PPO action probability changed before update: max |ratio-1|=1.0

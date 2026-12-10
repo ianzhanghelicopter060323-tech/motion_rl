@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/verified.log",
+  "iterations": 2,
+  "first": 880,
+  "last": 881,
+  "peak_iteration": 880,
+  "peak_reward": -1.14,
+  "minimum_iteration": 881,
+  "minimum_reward": -2.7
+}

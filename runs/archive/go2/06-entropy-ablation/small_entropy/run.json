@@ -1,0 +1,39 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "argv": [
+    "script/train_gain.py",
+    "--headless",
+    "--resume",
+    "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/capped/model_600.pt",
+    "--max_iterations",
+    "3000",
+    "--entropy-coef",
+    "0.001",
+    "--action-rate",
+    "effective",
+    "--previous-action",
+    "executed",
+    "--gain-rate-limit",
+    "1.0",
+    "0.1",
+    "--log_dir",
+    "/root/autodl-tmp/motion_ws/runs/gain-entropy-test/20261210-224323/small_entropy"
+  ],
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "action_rate": "effective",
+  "previous_action": "executed",
+  "gain_rate_limit": [
+    1.0,
+    0.1
+  ],
+  "entropy_coef": 0.001,
+  "resume": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/capped/model_600.pt"
+}

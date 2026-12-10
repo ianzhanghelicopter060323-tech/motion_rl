@@ -1,0 +1,359 @@
+# Run startup (first 65 lines)
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /root/autodl-tmp/motion_rl/repos/IsaacLab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261210_211817.log
+2026-12-10T13:18:17Z [99ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-10T13:18:18Z [457ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-10T13:18:18Z [568ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-10T13:18:18Z [738ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.76.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5090          | Yes: 0 |     | 32853   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2b85      | ae4ea1fd.. |
+|     |                                  |        |     |            | ab        |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-119-generic
+| Processor: Intel(R) Xeon(R) Gold 6459C
+| Bare Metal Cores: 64 | Bare Metal Logical Cores: 128
+| Core Usage Quota: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 92160 | Free Memory: 88686
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+Training output: /root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/uncapped
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-10T13:18:30Z [12,748ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 10.208572 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 2048
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 2.618542 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
+|    1     | add_base_mass             |
++----------+---------------------------+
++---------------------------------------+
+
+# Iteration 551
+Learning iteration 551/3000                       
+
+                       Computation: 18352 steps/s (collection: 2.256s, learning 0.422s)
+             Mean action noise std: 0.24
+               Mean surrogate loss: 0.1360
+          Mean value_function loss: 0.0819
+                 Mean entropy loss: -1.3024
+            Mean velocity_mse loss: 0.0114
+               Mean latent_kl loss: 0.2429
+           Mean grad_position loss: 0.5918
+               Mean grad_gain loss: 0.3530
+            Mean std_position loss: 0.2333
+        Mean entropy_position loss: -0.8305
+                Mean std_gain loss: 0.2383
+            Mean entropy_gain loss: -0.4718
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: 0.30
+               Mean episode length: 11.69
+           Episode_Reward/track_xy: 0.0093
+          Episode_Reward/track_yaw: 0.0137
+          Episode_Reward/lin_vel_z: -0.0048
+         Episode_Reward/ang_vel_xy: -0.0011
+              Episode_Reward/power: -0.0002
+        Episode_Reward/action_rate: -0.0013
+             Episode_Reward/height: -0.0002
+          Episode_Reward/clearance: -0.0000
+           Episode_Reward/tracking: 0.0017
+        Episode_Reward/gain_change: -0.0001
+Metrics/base_velocity/error_vel_xy: 0.0197
+Metrics/base_velocity/error_vel_yaw: 0.0060
+      Episode_Termination/time_out: 0.0146
+  Episode_Termination/base_contact: 0.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 49152
+                    Iteration time: 2.68s
+                      Time elapsed: 00:00:02
+                               ETA: 01:49:19
+
+Could not find git repository in /root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/rsl_rl/__init__.py. Skipping.
+################################################################################
+                      
+
+# Iteration 692
+Learning iteration 692/3000                       
+
+                       Computation: 46664 steps/s (collection: 0.773s, learning 0.280s)
+             Mean action noise std: 0.23
+               Mean surrogate loss: 0.0213
+          Mean value_function loss: 0.0153
+                 Mean entropy loss: -1.7471
+            Mean velocity_mse loss: 0.0029
+               Mean latent_kl loss: 0.0332
+           Mean grad_position loss: 0.7815
+               Mean grad_gain loss: 0.4608
+            Mean std_position loss: 0.2199
+        Mean entropy_position loss: -1.4396
+                Mean std_gain loss: 0.2399
+            Mean entropy_gain loss: -0.3075
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: 83.37
+               Mean episode length: 1000.00
+           Episode_Reward/track_xy: 2.8097
+          Episode_Reward/track_yaw: 1.4315
+          Episode_Reward/lin_vel_z: -0.0459
+         Episode_Reward/ang_vel_xy: -0.0428
+              Episode_Reward/power: -0.0133
+        Episode_Reward/action_rate: -0.0889
+             Episode_Reward/height: -0.0028
+          Episode_Reward/clearance: -0.0015
+           Episode_Reward/tracking: 0.1472
+        Episode_Reward/gain_change: -0.0082
+Metrics/base_velocity/error_vel_xy: 0.2152
+Metrics/base_velocity/error_vel_yaw: 0.1724
+      Episode_Termination/time_out: 0.9934
+  Episode_Termination/base_contact: 0.0066
+--------------------------------------------------------------------------------
+                   Total timesteps: 6979584
+                    Iteration time: 1.05s
+                      Time elapsed: 00:02:35
+                               ETA: 00:42:00
+
+################################################################################
+                      
+
+# Iteration 950
+Learning iteration 950/3000                       
+
+                       Computation: 36677 steps/s (collection: 1.042s, learning 0.298s)
+             Mean action noise std: 0.27
+               Mean surrogate loss: 0.1935
+          Mean value_function loss: 1.7109
+                 Mean entropy loss: 2.8609
+            Mean velocity_mse loss: 0.0212
+               Mean latent_kl loss: 0.1823
+           Mean grad_position loss: 0.4999
+               Mean grad_gain loss: 0.2540
+            Mean std_position loss: 0.2475
+        Mean entropy_position loss: -0.0014
+                Mean std_gain loss: 0.2740
+            Mean entropy_gain loss: 2.8623
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: 0.10
+               Mean episode length: 43.42
+           Episode_Reward/track_xy: 0.1328
+          Episode_Reward/track_yaw: 0.0707
+          Episode_Reward/lin_vel_z: -0.0365
+         Episode_Reward/ang_vel_xy: -0.0284
+              Episode_Reward/power: -0.0016
+        Episode_Reward/action_rate: -0.0206
+             Episode_Reward/height: -0.0038
+          Episode_Reward/clearance: -0.0011
+           Episode_Reward/tracking: 0.0105
+        Episode_Reward/gain_change: -0.0011
+Metrics/base_velocity/error_vel_xy: 0.0711
+Metrics/base_velocity/error_vel_yaw: 0.0882
+      Episode_Termination/time_out: 0.0158
+  Episode_Termination/base_contact: 0.9842
+--------------------------------------------------------------------------------
+                   Total timesteps: 19660800
+                    Iteration time: 1.34s
+                      Time elapsed: 00:07:20
+                               ETA: 00:37:36
+
+################################################################################
+                      
+
+# Iteration 951
+Learning iteration 951/3000                       
+
+                       Computation: 44376 steps/s (collection: 0.822s, learning 0.286s)
+             Mean action noise std: 0.27
+               Mean surrogate loss: 0.1654
+          Mean value_function loss: 1.2797
+                 Mean entropy loss: 2.9262
+            Mean velocity_mse loss: 0.0182
+               Mean latent_kl loss: 0.1098
+           Mean grad_position loss: 0.4755
+               Mean grad_gain loss: 0.2814
+            Mean std_position loss: 0.2481
+        Mean entropy_position loss: 0.0260
+                Mean std_gain loss: 0.2745
+            Mean entropy_gain loss: 2.9001
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: -0.81
+               Mean episode length: 34.60
+           Episode_Reward/track_xy: 0.0325
+          Episode_Reward/track_yaw: 0.0225
+          Episode_Reward/lin_vel_z: -0.0370
+         Episode_Reward/ang_vel_xy: -0.0259
+              Episode_Reward/power: -0.0013
+        Episode_Reward/action_rate: -0.0186
+             Episode_Reward/height: -0.0042
+          Episode_Reward/clearance: -0.0011
+           Episode_Reward/tracking: 0.0048
+        Episode_Reward/gain_change: -0.0008
+Metrics/base_velocity/error_vel_xy: 0.0730
+Metrics/base_velocity/error_vel_yaw: 0.0814
+      Episode_Termination/time_out: 0.0112
+  Episode_Termination/base_contact: 0.9888
+--------------------------------------------------------------------------------
+                   Total timesteps: 19709952
+                    Iteration time: 1.11s
+                      Time elapsed: 00:07:21
+                               ETA: 00:37:35
+
+################################################################################
+                      
+
+# Iteration 952
+Learning iteration 952/3000                       
+
+                       Computation: 46787 steps/s (collection: 0.789s, learning 0.262s)
+             Mean action noise std: 0.27
+               Mean surrogate loss: 0.1777
+          Mean value_function loss: 1.6365
+                 Mean entropy loss: 2.9759
+            Mean velocity_mse loss: 0.0193
+               Mean latent_kl loss: 0.2343
+           Mean grad_position loss: 0.7281
+               Mean grad_gain loss: 0.4048
+            Mean std_position loss: 0.2487
+        Mean entropy_position loss: 0.0531
+                Mean std_gain loss: 0.2748
+            Mean entropy_gain loss: 2.9227
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: -1.18
+               Mean episode length: 28.03
+           Episode_Reward/track_xy: 0.0218
+          Episode_Reward/track_yaw: 0.0177
+          Episode_Reward/lin_vel_z: -0.0368
+         Episode_Reward/ang_vel_xy: -0.0278
+              Episode_Reward/power: -0.0013
+        Episode_Reward/action_rate: -0.0181
+             Episode_Reward/height: -0.0038
+          Episode_Reward/clearance: -0.0012
+           Episode_Reward/tracking: 0.0043
+        Episode_Reward/gain_change: -0.0008
+Metrics/base_velocity/error_vel_xy: 0.0776
+Metrics/base_velocity/error_vel_yaw: 0.0823
+      Episode_Termination/time_out: 0.0103
+  Episode_Termination/base_contact: 0.9897
+--------------------------------------------------------------------------------
+                   Total timesteps: 19759104
+                    Iteration time: 1.05s
+                      Time elapsed: 00:07:22
+                               ETA: 00:37:34
+
+################################################################################
+                      
+
+# Iteration 1704
+Learning iteration 1704/3000                      
+
+                       Computation: 40686 steps/s (collection: 0.922s, learning 0.286s)
+             Mean action noise std: 0.30
+               Mean surrogate loss: 0.3079
+          Mean value_function loss: 1289.6270
+                 Mean entropy loss: 7.2505
+            Mean velocity_mse loss: 0.0421
+               Mean latent_kl loss: 6.7740
+           Mean grad_position loss: 0.0028
+               Mean grad_gain loss: 0.0095
+            Mean std_position loss: 0.2557
+        Mean entropy_position loss: 0.3131
+                Mean std_gain loss: 0.3259
+            Mean entropy_gain loss: 6.9374
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: -9458.21
+               Mean episode length: 1000.00
+           Episode_Reward/track_xy: 0.2900
+          Episode_Reward/track_yaw: 0.3971
+          Episode_Reward/lin_vel_z: -0.0937
+         Episode_Reward/ang_vel_xy: -1.5728
+              Episode_Reward/power: -0.1469
+        Episode_Reward/action_rate: -359.7032
+             Episode_Reward/height: -0.4868
+          Episode_Reward/clearance: -0.0166
+           Episode_Reward/tracking: 0.0349
+        Episode_Reward/gain_change: -89.3307
+Metrics/base_velocity/error_vel_xy: 2.4528
+Metrics/base_velocity/error_vel_yaw: 1.7866
+      Episode_Termination/time_out: 0.8500
+  Episode_Termination/base_contact: 0.1500
+--------------------------------------------------------------------------------
+                   Total timesteps: 56721408
+                    Iteration time: 1.21s
+                      Time elapsed: 00:21:30
+                               ETA: 00:24:09
+
+################################################################################
+                      
+
+# Iteration 2999
+Learning iteration 2999/3000                      
+
+                       Computation: 27020 steps/s (collection: 1.324s, learning 0.495s)
+             Mean action noise std: 0.31
+               Mean surrogate loss: 0.3254
+          Mean value_function loss: 2797.7293
+                 Mean entropy loss: 8.2286
+            Mean velocity_mse loss: 0.0470
+               Mean latent_kl loss: 5.0018
+           Mean grad_position loss: 0.0004
+               Mean grad_gain loss: 0.0002
+            Mean std_position loss: 0.2669
+        Mean entropy_position loss: 0.7735
+                Mean std_gain loss: 0.3351
+            Mean entropy_gain loss: 7.4552
+ Mean initial_ratio_max_error loss: 0.0000
+                       Mean reward: -166.66
+               Mean episode length: 12.56
+           Episode_Reward/track_xy: 0.0025
+          Episode_Reward/track_yaw: 0.0032
+          Episode_Reward/lin_vel_z: -0.0374
+         Episode_Reward/ang_vel_xy: -0.0224
+              Episode_Reward/power: -0.0020
+        Episode_Reward/action_rate: -6.6902
+             Episode_Reward/height: -0.0019
+          Episode_Reward/clearance: -0.0003
+           Episode_Reward/tracking: 0.0000
+        Episode_Reward/gain_change: -1.6444
+Metrics/base_velocity/error_vel_xy: 0.0353
+Metrics/base_velocity/error_vel_yaw: 0.0313
+      Episode_Termination/time_out: 0.0000
+  Episode_Termination/base_contact: 1.0000
+--------------------------------------------------------------------------------
+                   Total timesteps: 120373248
+                    Iteration time: 1.82s
+                      Time elapsed: 00:46:04
+                               ETA: 00:00:01
+

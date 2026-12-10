@@ -69,17 +69,6 @@ bash script/train_gain.sh --headless --resume runs/go2_gain/seed42/model_1500.pt
   --max_iterations 3000 --log_dir runs/go2_gain/seed42_resume
 ~~~
 
-### 定期评估与分支续训
-
-~~~
-bash script/train_gain_branches.sh --reference /path/to/model_700.pt \
-  --output-dir runs/go2_branches/seed42
-~~~
-
-主线从第 0 轮新训。`--reference` 提供固定的评估参照，恢复分支的候选来自本次训练。每次训练最多推进 100 次更新，再以同一种子回放 1.0 和 2.0 m/s，每档 32 个环境、20 秒。两档全部完成且各自的速度 RMSE 不超过固定参照的 110% 才能参与排名。两档相对机械功率等权平均，同分时选平均 RMSE 更低的模型。
-
-已有合格模型后，评估不达标或功率评分比最佳高出 10% 以上，都计为一次退化。连续三次退化后暂停当前主线，并从已评估的最佳 checkpoint 启动一条恢复分支。两条分支串行训练，各自的迭代编号上限为 2,999。每段续训恢复模型、优化器和归一化统计，重新初始化仿真。best.json 指向已保存的最佳 checkpoint，progress.json 记录各分支与实际执行的更新数。
-
 本地 CPU 验证（从仓库根目录，使用装有 PyTorch 和 rsl-rl-lib 3.0.1 的解释器）：
 
 ~~~bash
@@ -100,3 +89,44 @@ bash script/plot_gain.sh runs/go2_eval/seed42/speed_2.0/joint_trace.csv
 若训练日志出现 PPO_RATIO_DIAGNOSTICS，该行记录首个 minibatch 里偏差最大的样本，包括采样时和更新前重算的对数概率、动作均值与标准差、原始及归一化观测的幅度和非有限值计数。训练会保留 Python traceback 并返回非零状态。日志里的 env 错误或回合终止指标用于描述环境，程序退出要结合 traceback 和 checkpoint 编号判断。
 
 Go2 首轮曾遇到千万量级的有限观测与动作，使同一网络以不同批大小计算时产生足以改变概率比的 FP32 舍入差。Actor 与 Critic 的归一化输入现限于 ±10，关节位置目标限制在 Go2 的软关节限位内。PPO 继续保存原始采样，概率一致性阈值仍为 0.03。断点可加载原 checkpoint 的网络和优化器。
+
+## 候选策略复现
+
+目前的候选来自同一轮零熵与小熵对照。两组都从先前限速组的 `model_600.pt` 续训，继续使用种子 42、2,048 个并行环境、有效动作惩罚和已执行动作观测。每关节、每个策略步的 Kp/Kd 最大变化分别为 1.0 和 0.1。两组的熵奖励系数分别为 0 和 0.001。每组从第 601 轮续训到第 2999 轮。
+
+### 重跑训练对照
+
+在已激活训练环境的 AutoDL 5090 窗格执行。原始起点需连同旁边的 `params/` 一起保留。
+
+~~~bash
+cd /root/autodl-tmp/motion_ws/repos/motion_rl
+start="/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/capped/model_600.pt"
+bash script/test_gain_entropy.sh "$start" 3000 \
+  "/root/autodl-tmp/motion_ws/runs/gain-entropy-repro/$(date +%Y%m%d-%H%M%S)"
+~~~
+
+保存的模型与归一化、优化器状态会恢复，仿真会重新初始化。复现实验按同样的预算、配置和回放协议比较各轮结果，保留每次运行自己的候选。
+
+### 回放已有候选
+
+以下三份模型在每档速度下均为 32/32 走满 20 秒。速度列按 1.0 / 2.0 m/s 排列。
+
+| 候选 | 速度 RMSE (m/s) | 平均关节力矩 (N·m) | 每关节机械功率 (W) |
+|---|---:|---:|---:|
+| 零熵 `model_650.pt`，低功率候选 | 0.1129 / 0.2413 | 3.28 / 5.08 | 6.70 / 20.27 |
+| 零熵 `model_2550.pt`，跟踪候选 | 0.0980 / 0.2318 | 3.35 / 4.60 | 8.65 / 20.38 |
+| 小熵 `model_700.pt`，当前综合候选 | 0.1108 / 0.2203 | 3.40 / 4.88 | 6.40 / 16.67 |
+
+~~~bash
+cd /root/autodl-tmp/motion_ws/repos/motion_rl
+run="/root/autodl-tmp/motion_ws/runs/gain-entropy-test/20261210-224323"
+out="/root/autodl-tmp/motion_ws/runs/gain-entropy-replay/$(date +%Y%m%d-%H%M%S)"
+for candidate in zero_entropy/model_650.pt zero_entropy/model_2550.pt small_entropy/model_700.pt; do
+  label="${candidate%%/*}-$(basename "$candidate" .pt)"
+  bash script/evaluate_gain.sh --headless --checkpoint "$run/$candidate" \
+    --speeds 1.0 2.0 --num_envs 32 --seed 42 --duration_s 20 \
+    --output_dir "$out/$label"
+done
+~~~
+
+历史回放分别位于 `/root/autodl-tmp/motion_ws/runs/go2-eval-zero-vs-capped.B2xT1L/` 和 `/root/autodl-tmp/motion_ws/runs/go2-small-entropy-eval.DtwQb6/`。评价规则见 [AGENTS.md](AGENTS.md#go2-策略评价标准)。

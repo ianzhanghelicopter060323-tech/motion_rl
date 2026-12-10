@@ -1,0 +1,23 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "argv": [
+    "script/train_gain.py",
+    "--headless",
+    "--resume",
+    "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/bounded/model_879.pt",
+    "--max_iterations",
+    "882",
+    "--log_dir",
+    "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/verified"
+  ],
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 882,
+  "resume": "/root/autodl-tmp/motion_ws/runs/gain-debug.hBhu29/bounded/model_879.pt"
+}

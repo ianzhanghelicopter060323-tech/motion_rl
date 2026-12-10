@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/runs/gain-entropy-test/20261210-224323/small_entropy.log",
+  "iterations": 2399,
+  "first": 601,
+  "last": 2999,
+  "peak_iteration": 665,
+  "peak_reward": 83.62,
+  "minimum_iteration": 2985,
+  "minimum_reward": -1.88
+}
