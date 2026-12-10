@@ -26,6 +26,7 @@ class JointGainActionCfg(ActionTermCfg):
     gain_scale: float = 0.5
     kp_range: tuple[float, float] = (1.0, 60.0)
     kd_range: tuple[float, float] = (0.05, 4.0)
+    gain_rate_limit: tuple[float, float] | None = None
 
 
 @configclass
@@ -40,7 +41,7 @@ class PolicyObs(ObservationGroupCfg):
     command = ObsTerm(func=mdp.generated_commands, params={"command_name": "base_velocity"})
     q = ObsTerm(func=mdp.joint_pos_rel)
     dq = ObsTerm(func=mdp.joint_vel_rel)
-    previous_action = ObsTerm(func=mdp.last_action)
+    previous_action = ObsTerm(func=last_executed_action)
 
 
 @configclass

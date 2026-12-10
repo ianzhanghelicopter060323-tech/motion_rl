@@ -44,20 +44,20 @@
 | 动作与电机 | 12 个位置、12 个刚度、12 个阻尼动作。位置偏移系数 0.25，增益偏移系数 0.5，均以固定参考值为基准。Go2 基础增益 25 和 0.5 来自已跑通的电机配置。初始刚度范围 [1,60]、阻尼范围 [0.05,4] 是工程选择。物理子步沿用原电机力矩限制。 |
 | 网络输入 | 当前观测 69 维，包含机身角速度、投影重力、速度指令、相对关节位置、相对关节速度和 36 维上一动作。估计器读取 5 帧历史，预测 3 维机身线速度和 16 维潜变量。两个 Actor 读取当前帧、速度估计与潜变量均值。Critic 用 69 维当前帧和 3 维真实机身线速度，真实线速度还用于估计器监督。 |
 | 网络与采样 | 两个独立 Actor 和一个 Critic 的隐藏层均为 [512,256,128]，估计器为 [256,128]。高斯动作的初始标准差取位置 1.0、增益 0.25。联合对数概率和熵对全部 36 维求和；rollout 存原始采样动作。 |
-| 更新 | 采用表 II 的 Adam、学习率 0.001、clip 0.2、γ 0.99、GAE λ 0.95、熵系数 0.01、价值系数 1。每环境 24 步，每批 5 个 epoch、4 个 minibatch。项目选择固定学习率、辅助损失权重 1、潜变量 KL 系数 0.01；PPO 和估计器在同一个 minibatch 反传。每轮 PPO 完成后更新输入归一化统计。 |
+| 更新 | 采用表 II 的 Adam、学习率 0.001、clip 0.2、γ 0.99、GAE λ 0.95 和价值系数 1。新训练默认熵系数为 0，仍用高斯采样。每环境 24 步，每批 5 个 epoch、4 个 minibatch。项目选择固定学习率、辅助损失权重 1、潜变量 KL 系数 0.01。PPO 和估计器在同一个 minibatch 反传。每轮 PPO 完成后更新输入归一化统计。 |
 | 环境与奖励 | 前进指令训练范围覆盖 [0,2] m/s。沿用平地场景、原有控制周期和终止条件。逐项定义表 I 奖励；功率奖励对关节求和，评估报告每关节均值。足高目标按接触区分支撑 0 m、摆动 0.08 m，机身高度目标 0.34 m。这些高度和指令范围是 Go2 适配。 |
 
 ## 运行命令
 
 在仓库根目录、已安装上述训练栈的环境中运行。默认首轮使用 2,048 个环境、种子 42；3,000 次为初始预算，收敛情况由评估判断。训练和评估各使用新目录。恢复训练和回放都需要保留 checkpoint 同级的 params/。
 
-新任务默认用限幅后的关节目标和 PD 增益计算动作变化惩罚（`--action-rate effective`）。用 `--action-rate raw` 可运行原始动作对照。续训默认沿用 checkpoint 的环境配置。如果从 raw checkpoint 切换到有效命令，显式传入 `--action-rate effective`。运行目录的 run.json 记录生效的模式。
+新训练默认使用限幅后的关节目标和 PD 增益作为上一动作观测（`--previous-action executed`），以原始动作单位表示。动作变化惩罚也使用限幅后的命令（`--action-rate effective`），熵系数默认为 `0`。可分别用 `--previous-action raw`、`--action-rate raw` 或 `--entropy-coef` 指定对照。续训默认沿用 checkpoint 保存的模式和熵系数，评估与录制读取同一份环境配置。运行目录中的 run.json 记录生效配置。
 
 ~~~bash
-python script/train_gain.py --headless --num_envs 2048 --seed 42 \
+bash script/train_gain.sh --headless --num_envs 2048 --seed 42 \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42
 
-python script/evaluate_gain.py --headless \
+bash script/evaluate_gain.sh --headless \
   --checkpoint runs/go2_gain/seed42/model_2999.pt \
   --num_envs 64 --seed 42 --duration_s 20 --output_dir runs/go2_eval/seed42
 ~~~
@@ -65,21 +65,21 @@ python script/evaluate_gain.py --headless \
 中断后以实际保存的模型为准，指定目标总迭代数。例如从第 1501 次更新完成后保存的 checkpoint 继续：
 
 ~~~bash
-python script/train_gain.py --headless --resume runs/go2_gain/seed42/model_1500.pt \
+bash script/train_gain.sh --headless --resume runs/go2_gain/seed42/model_1500.pt \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42_resume
 ~~~
 
 本地 CPU 验证（从仓库根目录，使用装有 PyTorch 和 rsl-rl-lib 3.0.1 的解释器）：
 
 ~~~bash
-PYTHONPATH=src OMP_NUM_THREADS=1 python -m unittest discover -s tests -v
+bash script/test_gain.sh
 ~~~
 
 评估目录的 summary.json 汇总各速度点。comparison.csv 逐项列出 Go2 实测值、论文 Go1 NC 值与差值（Go2 减去 Go1 NC）；未发表的速度点留空参照列。speed_1.0/ 和 speed_2.0/ 各保存环境配置、逐回合 episodes.csv 和首个环境的 joint_trace.csv。可以离线生成速度、刚度、阻尼与力矩曲线：
 
 ~~~bash
-python script/plot_gain.py runs/go2_eval/seed42/speed_1.0/joint_trace.csv
-python script/plot_gain.py runs/go2_eval/seed42/speed_2.0/joint_trace.csv
+bash script/plot_gain.sh runs/go2_eval/seed42/speed_1.0/joint_trace.csv
+bash script/plot_gain.sh runs/go2_eval/seed42/speed_2.0/joint_trace.csv
 ~~~
 
 图像默认写到 CSV 同目录的 joint_trace.png。CPU 测试从相邻的 ../IsaacLab 加载真实 v2.3.0 电机源码；源码在其他目录时请设置 ISAACLAB_PATH。续训恢复模型、归一化统计、优化器与迭代编号，重新初始化仿真场景。

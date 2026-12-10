@@ -140,7 +140,7 @@ class ActuatorPathTest(unittest.TestCase):
         current = previous.clone()
         current[0, 0], current[0, 24] = 200, 30
         current[1, 0], current[1, 12], current[1, 24] = .5, 1, 2
-        env.action_manager.prev_action = previous
+        term.process_actions(previous)
         term.process_actions(current)
         # Same saturated target and damping incur zero cost. Inside the physical
         # limits the cost equals the squared difference in the sampled actions.
@@ -151,13 +151,28 @@ class ActuatorPathTest(unittest.TestCase):
         torch.testing.assert_close(executed[1], current[1])
         self.assertEqual(executed[0, 0].item(), 8.)
         self.assertEqual(executed[0, 24].item(), 7.)
-        env.action_manager.prev_action[1].zero_()
         term.reset(torch.tensor([1]))
         torch.testing.assert_close(action.last_executed_action(env)[1], torch.zeros(36))
         torch.testing.assert_close(effective_action_rate(env), torch.zeros(2))
         current[0, 12] = 1e7
         term.process_actions(current)
         self.assertEqual(action.last_executed_action(env)[0, 12].item(), 70.)
+
+        # Opposite requests in two environments test both directions of the cap.
+        cfg.gain_rate_limit = (1., .125)
+        term.reset()
+        requested = torch.zeros_like(raw)
+        requested[:, 12] = requested[:, 24] = torch.tensor([20., -20.])
+        for step in (1, 2):
+            term.process_actions(requested)
+            torch.testing.assert_close(motor.stiffness[:, 0], torch.tensor([25. + step, 25. - step]))
+            torch.testing.assert_close(motor.damping[:, 0], torch.tensor([.5 + .125 * step, .5 - .125 * step]))
+            torch.testing.assert_close(effective_action_rate(env), torch.full((2,), 4.0625))
+            torch.testing.assert_close(term.raw_actions, requested)
+        torch.testing.assert_close(action.last_executed_action(env)[:, 12], torch.tensor([4., -4.]))
+        term.reset(torch.tensor([0]))
+        term.process_actions(requested)
+        torch.testing.assert_close(motor.stiffness[:, 0], torch.tensor([26., 22.]))
 
 
 if __name__ == "__main__":

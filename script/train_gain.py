@@ -8,7 +8,7 @@ from importlib import metadata
 from pathlib import Path
 
 from gain_run import (
-    ROOT, launch, make_env, new_directory, positive_int, restore_configs,
+    ROOT, launch, make_env, new_directory, positive_float, positive_int, restore_configs,
     save_configs, save_json, simulation_arguments,
 )
 
@@ -31,9 +31,14 @@ def training_parser(description=__doc__):
     parser.add_argument("--action-rate", choices=("effective", "raw"),
                         help="Action-rate reward (fresh: effective; resume: keep the saved reward).")
     parser.add_argument("--entropy-coef", type=nonnegative_float,
-                        help="PPO entropy coefficient (fresh: 0.01; resume: keep the saved coefficient).")
+                        help="PPO entropy coefficient (fresh: 0; resume: keep the saved coefficient).")
     parser.add_argument("--previous-action", choices=("raw", "executed"),
-                        help="Previous-action observation (fresh: raw; resume: keep the saved source).")
+                        help="Previous-action observation (fresh: executed; resume: keep the saved source).")
+    gain_rate = parser.add_mutually_exclusive_group()
+    gain_rate.add_argument("--gain-rate-limit", nargs=2, type=positive_float, metavar=("KP", "KD"),
+                           help="Maximum absolute Kp and Kd change per joint per policy step.")
+    gain_rate.add_argument("--no-gain-rate-limit", action="store_true",
+                           help="Disable caps, including any saved in the resumed checkpoint.")
     simulation_arguments(parser)
     return parser
 
@@ -62,6 +67,11 @@ def train(args):
     cfg.sim.device = args.device
     action_rate = configure_action_rate(cfg, args.action_rate)
     previous_action = configure_previous_action(cfg, args.previous_action)
+    joint_gain = cfg.actions.joint_gain
+    if args.gain_rate_limit is not None:
+        joint_gain.gain_rate_limit = tuple(args.gain_rate_limit)
+    elif args.no_gain_rate_limit:
+        joint_gain.gain_rate_limit = None
     run = new_directory(args.log_dir, ROOT / "runs" / "go2_gain")
     cfg.log_dir = str(run)
     print(f"Training output: {run}", flush=True)
@@ -77,6 +87,7 @@ def train(args):
         "num_envs": cfg.scene.num_envs, "max_iterations": args.max_iterations,
         "action_rate": action_rate,
         "previous_action": previous_action,
+        "gain_rate_limit": joint_gain.gain_rate_limit,
         "entropy_coef": agent_cfg["algorithm"]["entropy_coef"],
         "resume": str(args.resume) if args.resume else None,
     })
