@@ -51,7 +51,7 @@
 
 在仓库根目录、已安装上述训练栈的环境中运行。默认首轮使用 2,048 个环境、种子 42；3,000 次为初始预算，收敛情况由评估判断。训练和评估各使用新目录。恢复训练和回放都需要保留 checkpoint 同级的 params/。
 
-新训练默认使用限幅后的关节目标和 PD 增益作为上一动作观测（`--previous-action executed`），以原始动作单位表示。动作变化惩罚也使用限幅后的命令（`--action-rate effective`），熵系数默认为 `0`。可分别用 `--previous-action raw`、`--action-rate raw` 或 `--entropy-coef` 指定对照。续训默认沿用 checkpoint 保存的模式和熵系数，评估与录制读取同一份环境配置。运行目录中的 run.json 记录生效配置。
+新训练默认使用限幅后的关节目标和 PD 增益作为上一动作观测（`--previous-action executed`），以原始动作单位表示。动作变化惩罚也使用限幅后的命令（`--action-rate effective`）。新训和续训的熵奖励系数都默认为 `0`，小熵对照可显式传入 `--entropy-coef`。续训默认沿用 checkpoint 保存的动作变化惩罚和观测模式。运行目录中的 run.json 记录生效配置。
 
 ~~~bash
 bash script/train_gain.sh --headless --num_envs 2048 --seed 42 \
@@ -68,6 +68,17 @@ bash script/evaluate_gain.sh --headless \
 bash script/train_gain.sh --headless --resume runs/go2_gain/seed42/model_1500.pt \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42_resume
 ~~~
+
+### 定期评估与分支续训
+
+~~~
+bash script/train_gain_branches.sh --reference /path/to/model_700.pt \
+  --output-dir runs/go2_branches/seed42
+~~~
+
+主线从第 0 轮新训。`--reference` 提供固定的评估参照，恢复分支的候选来自本次训练。每次训练最多推进 100 次更新，再以同一种子回放 1.0 和 2.0 m/s，每档 32 个环境、20 秒。两档全部完成且各自的速度 RMSE 不超过固定参照的 110% 才能参与排名。两档相对机械功率等权平均，同分时选平均 RMSE 更低的模型。
+
+已有合格模型后，评估不达标或功率评分比最佳高出 10% 以上，都计为一次退化。连续三次退化后暂停当前主线，并从已评估的最佳 checkpoint 启动一条恢复分支。两条分支串行训练，各自的迭代编号上限为 2,999。每段续训恢复模型、优化器和归一化统计，重新初始化仿真。best.json 指向已保存的最佳 checkpoint，progress.json 记录各分支与实际执行的更新数。
 
 本地 CPU 验证（从仓库根目录，使用装有 PyTorch 和 rsl-rl-lib 3.0.1 的解释器）：
 

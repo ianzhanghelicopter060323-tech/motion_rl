@@ -30,8 +30,8 @@ def training_parser(description=__doc__):
     parser.add_argument("--resume", type=Path, help="Checkpoint with its original sibling params/ directory.")
     parser.add_argument("--action-rate", choices=("effective", "raw"),
                         help="Action-rate reward (fresh: effective; resume: keep the saved reward).")
-    parser.add_argument("--entropy-coef", type=nonnegative_float,
-                        help="PPO entropy coefficient (fresh: 0; resume: keep the saved coefficient).")
+    parser.add_argument("--entropy-coef", type=nonnegative_float, default=0.0,
+                        help="PPO entropy coefficient (default: 0 for fresh training and resume).")
     parser.add_argument("--previous-action", choices=("raw", "executed"),
                         help="Previous-action observation (fresh: executed; resume: keep the saved source).")
     gain_rate = parser.add_mutually_exclusive_group()
@@ -60,8 +60,7 @@ def train(args):
         cfg.scene.num_envs = args.num_envs
     if args.save_interval is not None:
         agent_cfg["save_interval"] = args.save_interval
-    if args.entropy_coef is not None:
-        agent_cfg["algorithm"]["entropy_coef"] = args.entropy_coef
+    agent_cfg["algorithm"]["entropy_coef"] = args.entropy_coef
     if cfg.scene.num_envs * agent_cfg["num_steps_per_env"] < agent_cfg["algorithm"]["num_mini_batches"]:
         raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
     cfg.sim.device = args.device
