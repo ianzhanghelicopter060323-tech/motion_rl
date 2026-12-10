@@ -32,13 +32,15 @@ def training_parser(description=__doc__):
                         help="Action-rate reward (fresh: effective; resume: keep the saved reward).")
     parser.add_argument("--entropy-coef", type=nonnegative_float,
                         help="PPO entropy coefficient (fresh: 0.01; resume: keep the saved coefficient).")
+    parser.add_argument("--previous-action", choices=("raw", "executed"),
+                        help="Previous-action observation (fresh: raw; resume: keep the saved source).")
     simulation_arguments(parser)
     return parser
 
 
 def train(args):
     from go2_gain import TASK_ID
-    from go2_gain.env import Go2GainFlatEnvCfg, configure_action_rate
+    from go2_gain.env import Go2GainFlatEnvCfg, configure_action_rate, configure_previous_action
     from go2_gain.learning import GainRunner, runner_config
 
     if args.resume:
@@ -59,6 +61,7 @@ def train(args):
         raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
     cfg.sim.device = args.device
     action_rate = configure_action_rate(cfg, args.action_rate)
+    previous_action = configure_previous_action(cfg, args.previous_action)
     run = new_directory(args.log_dir, ROOT / "runs" / "go2_gain")
     cfg.log_dir = str(run)
     print(f"Training output: {run}", flush=True)
@@ -73,6 +76,7 @@ def train(args):
         "task": TASK_ID, "argv": sys.argv, "versions": versions, "seed": cfg.seed,
         "num_envs": cfg.scene.num_envs, "max_iterations": args.max_iterations,
         "action_rate": action_rate,
+        "previous_action": previous_action,
         "entropy_coef": agent_cfg["algorithm"]["entropy_coef"],
         "resume": str(args.resume) if args.resume else None,
     })

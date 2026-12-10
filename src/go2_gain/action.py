@@ -60,6 +60,15 @@ class JointGainAction(ActionTerm):
     def processed_actions(self):
         return self._processed
 
+    @property
+    def executed_actions(self):
+        """Express the last applied setpoints in the actor's action units."""
+        return torch.cat((
+            (self.q_ref - self._asset.data.default_joint_pos) / self.cfg.pos_scale,
+            (self.kp - self._base_kp) / self.cfg.gain_scale,
+            (self.kd - self._base_kd) / self.cfg.gain_scale,
+        ), dim=-1)
+
     def reset(self, env_ids=None):
         ids = slice(None) if env_ids is None else env_ids
         self._raw[ids] = 0
@@ -91,6 +100,10 @@ class JointGainAction(ActionTerm):
 
     def apply_actions(self):
         self._asset.set_joint_position_target(self.q_ref)
+
+
+def last_executed_action(env):
+    return env.action_manager.get_term("joint_gain").executed_actions
 
 
 def joint_power(env):

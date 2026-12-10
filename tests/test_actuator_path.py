@@ -146,9 +146,18 @@ class ActuatorPathTest(unittest.TestCase):
         # limits the cost equals the squared difference in the sampled actions.
         torch.testing.assert_close(effective_action_rate(env), torch.tensor([0., 5.25]))
         torch.testing.assert_close(term.raw_actions, current)
+        executed = action.last_executed_action(env)
+        self.assertEqual(executed.shape, raw.shape)
+        torch.testing.assert_close(executed[1], current[1])
+        self.assertEqual(executed[0, 0].item(), 8.)
+        self.assertEqual(executed[0, 24].item(), 7.)
         env.action_manager.prev_action[1].zero_()
         term.reset(torch.tensor([1]))
+        torch.testing.assert_close(action.last_executed_action(env)[1], torch.zeros(36))
         torch.testing.assert_close(effective_action_rate(env), torch.zeros(2))
+        current[0, 12] = 1e7
+        term.process_actions(current)
+        self.assertEqual(action.last_executed_action(env)[0, 12].item(), 70.)
 
 
 if __name__ == "__main__":
