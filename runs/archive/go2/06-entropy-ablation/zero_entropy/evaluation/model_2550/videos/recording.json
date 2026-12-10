@@ -1,0 +1,27 @@
+{
+  "checkpoint": "/root/autodl-tmp/motion_ws/runs/gain-entropy-test/20261210-224323/zero_entropy/model_2550.pt",
+  "capture_source": "/root/autodl-tmp/motion_ws/runs/go2-zero2550-video.uRDtbm",
+  "seed": 42,
+  "videos": {
+    "go2_zero2550_1ms.mp4": {
+      "sha256": "83b9d750cc129d1598632b8d47bb7918d7e84f5fb56b50f3b33a2a4c256d6bb1",
+      "frames": 200,
+      "fps": 25.0,
+      "size": [
+        960,
+        540
+      ],
+      "duration_s": 8.0
+    },
+    "go2_zero2550_2ms.mp4": {
+      "sha256": "02b9a868def24a3f3664c4ef1e25a340fd1f851daf740a33e0eb951c35c58ad1",
+      "frames": 200,
+      "fps": 25.0,
+      "size": [
+        960,
+        540
+      ],
+      "duration_s": 8.0
+    }
+  }
+}
