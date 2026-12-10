@@ -74,13 +74,13 @@ def save_configs(directory, cfg, agent_cfg):
     save_json(params / "agent.json", agent_cfg)
 
 
-def make_env(cfg):
+def make_env(cfg, render_mode=None):
     import gymnasium as gym
     from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
     from go2_gain import TASK_ID, register_task
 
     register_task()
-    base = gym.make(TASK_ID, cfg=cfg)
+    base = gym.make(TASK_ID, cfg=cfg, render_mode=render_mode)
     try:
         return RslRlVecEnvWrapper(base)
     except BaseException:

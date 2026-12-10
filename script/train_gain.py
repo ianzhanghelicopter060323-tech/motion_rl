@@ -12,8 +12,8 @@ from gain_run import (
 )
 
 
-def parse_args():
-    parser = argparse.ArgumentParser(description=__doc__)
+def training_parser(description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--num_envs", type=positive_int, help="Parallel environments (fresh run: 2048).")
     parser.add_argument("--seed", type=int, help="Environment and training seed (fresh run: 42).")
     parser.add_argument("--max_iterations", type=positive_int, default=3000, help="Total PPO updates, including completed updates.")
@@ -21,10 +21,10 @@ def parse_args():
     parser.add_argument("--log_dir", type=Path, help="Empty run directory (default: runs/go2_gain/<timestamp>).")
     parser.add_argument("--resume", type=Path, help="Checkpoint with its original sibling params/ directory.")
     simulation_arguments(parser)
-    return parser.parse_args()
+    return parser
 
 
-def train(args):
+def train(args, configure_env=None):
     from go2_gain import TASK_ID
     from go2_gain.env import Go2GainFlatEnvCfg
     from go2_gain.learning import GainRunner, runner_config
@@ -44,6 +44,8 @@ def train(args):
     if cfg.scene.num_envs * agent_cfg["num_steps_per_env"] < agent_cfg["algorithm"]["num_mini_batches"]:
         raise ValueError("Rollout batch must contain at least one sample per PPO minibatch.")
     cfg.sim.device = args.device
+    if configure_env is not None:
+        configure_env(cfg, args)
     run = new_directory(args.log_dir, ROOT / "runs" / "go2_gain")
     cfg.log_dir = str(run)
     print(f"Training output: {run}", flush=True)
@@ -74,11 +76,10 @@ def train(args):
         env.close()
 
 
-if __name__ == "__main__":
-    args = parse_args()
+def run(args, configure_env=None):
     launcher = launch(args)
     try:
-        train(args)
+        train(args, configure_env)
     except Exception:
         # Kit can exit the process during app.close(), hiding the exception and status.
         traceback.print_exc()
@@ -86,3 +87,7 @@ if __name__ == "__main__":
         sys.exit(1)
     else:
         launcher.app.close()
+
+
+if __name__ == "__main__":
+    run(training_parser().parse_args())
