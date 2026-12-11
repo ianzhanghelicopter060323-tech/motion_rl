@@ -13,6 +13,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg imp
 class G1JointGainAction(ActionTerm):
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
+        self.learn_gains = getattr(cfg, "learn_gains", True)
         self.position_dim = self._asset.num_joints
         self.joint_ids = [
             index for index, name in enumerate(self._asset.joint_names)
@@ -27,10 +28,14 @@ class G1JointGainAction(ActionTerm):
         self.kp, self.kd = self.base_kp.clone(), self.base_kd.clone()
         self.q_ref = data.default_joint_pos.clone()
         self._raw = torch.zeros((self.num_envs, self.action_dim), device=self.device)
-        self._executed = torch.zeros_like(self._raw)
+        # Keep position and gain observations aligned across the two controls.
+        self._executed = torch.zeros((self.num_envs, self.position_dim + 2 * self.gain_joints),
+                                     device=self.device)
         self.action_change = torch.zeros(self.num_envs, device=self.device)
         self.gain_change = torch.zeros_like(self.action_change)
         self.actuator_groups = []
+        if not self.learn_gains:
+            return
         gain_indices = {self._asset.joint_names[joint]: i for i, joint in enumerate(self.joint_ids)}
         for actuator in self._asset.actuators.values():
             local = [i for i, name in enumerate(actuator.joint_names) if name in gain_indices]
@@ -44,7 +49,7 @@ class G1JointGainAction(ActionTerm):
 
     @property
     def action_dim(self):
-        return self.position_dim + 2 * self.gain_joints
+        return self.position_dim + (2 * self.gain_joints if self.learn_gains else 0)
 
     @property
     def raw_actions(self):
@@ -52,6 +57,8 @@ class G1JointGainAction(ActionTerm):
 
     @property
     def processed_actions(self):
+        if not self.learn_gains:
+            return self.q_ref
         return torch.cat((self.q_ref, self.kp, self.kd), dim=-1)
 
     @property
@@ -70,25 +77,31 @@ class G1JointGainAction(ActionTerm):
 
     def process_actions(self, actions):
         self._raw.copy_(actions)
-        position, a_kp, a_kd = actions.split((self.position_dim, self.gain_joints, self.gain_joints), dim=-1)
+        position = actions[:, :self.position_dim]
         cfg = self.cfg
         data = self._asset.data
         low, high = data.soft_joint_pos_limits.unbind(-1)
         q_ref = (data.default_joint_pos + cfg.position_scale * position).clamp(low, high)
+        self.q_ref.copy_(q_ref)
+        if self.learn_gains:
+            a_kp, a_kd = actions[:, self.position_dim:].split(self.gain_joints, dim=-1)
+            self._update_gains(a_kp, a_kd)
+        executed = torch.cat(((q_ref - data.default_joint_pos) / cfg.position_scale,
+                              (self.kp - self.base_kp) / cfg.gain_scale,
+                              (self.kd - self.base_kd) / cfg.gain_scale), dim=-1)
+        self.action_change.copy_((executed - self._executed).square().sum(-1))
+        self._executed.copy_(executed)
+
+    def _update_gains(self, a_kp, a_kd):
+        cfg = self.cfg
         lower, upper = cfg.gain_ratio_range
         kp = (self.base_kp + cfg.gain_scale * a_kp).clamp(lower * self.base_kp, upper * self.base_kp)
         kd = (self.base_kd + cfg.gain_scale * a_kd).clamp(lower * self.base_kd, upper * self.base_kd)
         kp = kp.clamp(self.kp - cfg.kp_step, self.kp + cfg.kp_step)
         kd = kd.clamp(self.kd - cfg.kd_step, self.kd + cfg.kd_step)
         self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(-1))
-        self.q_ref.copy_(q_ref)
         self.kp.copy_(kp)
         self.kd.copy_(kd)
-        executed = torch.cat(((q_ref - data.default_joint_pos) / cfg.position_scale,
-                              (kp - self.base_kp) / cfg.gain_scale,
-                              (kd - self.base_kd) / cfg.gain_scale), dim=-1)
-        self.action_change.copy_((executed - self._executed).square().sum(-1))
-        self._executed.copy_(executed)
 
         # PhysX uses its drive buffers. Isaac Lab uses the actuator buffers
         # separately when approximating effort for the official torque reward.
@@ -118,6 +131,7 @@ def gain_change(env):
 class G1JointGainActionCfg(ActionTermCfg):
     class_type: type = G1JointGainAction
     asset_name: str = "robot"
+    learn_gains: bool = True
     position_scale: float = 0.5
     gain_scale: float = 0.5
     gain_ratio_range: tuple[float, float] = (0.5, 1.5)

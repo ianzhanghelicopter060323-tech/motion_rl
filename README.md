@@ -49,6 +49,17 @@ bash script/g1_gain.sh train --resume "$run/model_600.pt" --max_iterations 3000 
 bash script/train_g1_from200.sh
 ```
 
+### G1 固定 PD 对照
+
+联合训练在约第 410–479 轮出现过步态退化。对照组从头训练，使用同样的 G1 平地奖励、指令、位置动作、五帧估计器、零熵 PPO、种子和预算。原生 `Kp/Kd` 固定，策略及 PPO 只处理 37 维位置动作，上一动作观测中的 24 维增益偏移保持为零。官方 200 轮基线仍可用于环境验证。
+
+```bash
+control="runs/g1_fixed_pd_control/seed42_$(date +%Y%m%d-%H%M%S)"
+bash script/g1_gain.sh train --fixed-pd --max_iterations 3000 --output_dir "$control"
+```
+
+对照组与首跑联合组按相同累计轮次比较，重点检查第 350–500 轮。两组都用 `g1_gain.sh evaluate` 回放，每档 32 个环境、20 秒，速度为 0.5 和 1.0 m/s。比较回合长度、躯干触地率和速度跟踪。若只有可变增益组退化，再检查实际增益、变化限幅和踝部力矩饱和。
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。

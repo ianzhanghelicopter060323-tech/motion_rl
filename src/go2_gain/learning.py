@@ -66,9 +66,10 @@ class DualActorCritic(nn.Module):
         self.position_dim = position_dim
         self.gain_dim = gain_dim
         self.position_actor = MLP(actor_dim, position_dim, actor_hidden_dims)
-        self.gain_actor = MLP(actor_dim, gain_dim, actor_hidden_dims)
-        nn.init.zeros_(self.gain_actor[-1].weight)
-        nn.init.zeros_(self.gain_actor[-1].bias)
+        self.gain_actor = MLP(actor_dim, gain_dim, actor_hidden_dims) if gain_dim else None
+        if self.gain_actor is not None:
+            nn.init.zeros_(self.gain_actor[-1].weight)
+            nn.init.zeros_(self.gain_actor[-1].bias)
         self.critic = MLP(critic_dim, 1, critic_hidden_dims)
         std = torch.tensor([position_std] * position_dim + [gain_std] * gain_dim)
         self.log_std = nn.Parameter(std.log())
@@ -79,7 +80,9 @@ class DualActorCritic(nn.Module):
         estimated = self.estimator(history)
         velocity, mean, log_variance = estimated.split((3, self.latent_dim, self.latent_dim), dim=-1)
         features = torch.cat((self.normalize_frames(obs["policy"]), velocity, mean), dim=-1)
-        action_mean = torch.cat((self.position_actor(features), self.gain_actor(features)), dim=-1)
+        action_mean = self.position_actor(features)
+        if self.gain_actor is not None:
+            action_mean = torch.cat((action_mean, self.gain_actor(features)), dim=-1)
         return action_mean, velocity, mean, log_variance
 
     def normalize_frames(self, frames):
@@ -173,10 +176,13 @@ class GainPPO(PPO):
             self.optimizer.step()
             values = {"surrogate": surrogate, "value_function": value_loss, "entropy": entropy,
                       "velocity_mse": velocity_mse, "latent_kl": latent_kl,
-                      "grad_position": self.gradient_norm(self.policy.position_actor),
-                      "grad_gain": self.gradient_norm(self.policy.gain_actor)}
+                      "grad_position": self.gradient_norm(self.policy.position_actor)}
             split = self.policy.position_dim
-            for name, group in (("position", slice(None, split)), ("gain", slice(split, None))):
+            groups = {"position": slice(None, split)}
+            if self.policy.gain_actor is not None:
+                values["grad_gain"] = self.gradient_norm(self.policy.gain_actor)
+                groups["gain"] = slice(split, None)
+            for name, group in groups.items():
                 values[f"std_{name}"] = self.policy.action_std[0, group].mean()
                 values[f"entropy_{name}"] = self.policy.distribution.entropy()[0, group].sum()
             for key, item in values.items():

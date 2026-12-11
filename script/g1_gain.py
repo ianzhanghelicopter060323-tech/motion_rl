@@ -21,7 +21,9 @@ def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
     train = modes.add_parser("train")
-    train.add_argument("--resume", type=Path, help="Joint-training checkpoint alongside its params directory.")
+    train.add_argument("--resume", type=Path, help="G1 gain or fixed-PD checkpoint alongside its params directory.")
+    train.add_argument("--fixed-pd", action="store_true",
+                       help="Train a position policy with native fixed gains. Resume keeps the saved mode.")
     train.add_argument("--max_iterations", type=positive_int, default=3000,
                        help="Total PPO updates including those completed in the checkpoint.")
     train.add_argument("--num_envs", type=positive_int)
@@ -49,25 +51,33 @@ def train(args):
         args.resume = args.resume.expanduser().resolve(strict=True)
         cfg, agent = restore_configs(args.resume)
         if type(cfg) is not G1GainFlatEnvCfg:
-            raise ValueError("Resume requires a G1 joint-training checkpoint.")
+            raise ValueError("Resume requires a checkpoint from g1_gain.sh.")
+        action_cfg = cfg.actions.joint_gain
+        action_cfg.learn_gains = getattr(action_cfg, "learn_gains", True)
+        if args.fixed_pd and action_cfg.learn_gains:
+            raise ValueError("Cannot resume a variable-gain checkpoint as fixed PD.")
     else:
         cfg, agent = G1GainFlatEnvCfg(), runner_config()
         cfg.scene.num_envs, cfg.seed = 2048, 42
-        agent["policy"].update(position_dim=37, gain_dim=24)
+        cfg.actions.joint_gain.learn_gains = not args.fixed_pd
+        agent["policy"].update(position_dim=37, gain_dim=0 if args.fixed_pd else 24)
 
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
     cfg.scene.num_envs, cfg.seed, cfg.sim.device = args.num_envs, args.seed, args.device
-    directory = new_directory(args.output_dir, ROOT / "runs" / "g1_gain")
+    learn_gains = cfg.actions.joint_gain.learn_gains
+    mode = "variable_gain" if learn_gains else "fixed_pd"
+    default_parent = ROOT / "runs" / ("g1_gain" if learn_gains else "g1_fixed_pd_control")
+    directory = new_directory(args.output_dir, default_parent)
     cfg.log_dir = str(directory)
     save_configs(directory, cfg, agent)
     save_json(directory / "run.json", {
-        "task": TASK, "seed": args.seed, "num_envs": args.num_envs,
+        "task": TASK, "control_mode": mode, "seed": args.seed, "num_envs": args.num_envs,
         "max_iterations": args.max_iterations, "entropy_coef": agent["algorithm"]["entropy_coef"],
         "resume": str(args.resume) if args.resume else None,
         "versions": {package: version(package) for package in ("isaaclab", "isaacsim", "rsl-rl-lib", "torch")},
     })
-    print(f"G1 joint-training output: {directory}", flush=True)
+    print(f"G1 {mode} training output: {directory}", flush=True)
     env = make_env(args, cfg, agent)
     try:
         runner = G1TrainingRunner(env, agent, log_dir=str(directory), device=args.device)
@@ -151,7 +161,7 @@ def evaluate(args, app):
         args.checkpoint = checkpoint
         cfg, _ = restore_configs(checkpoint)
         if type(cfg) is not G1GainFlatEnvCfg:
-            raise ValueError(f"Expected a G1 joint-training checkpoint: {checkpoint}")
+            raise ValueError(f"Expected a checkpoint from g1_gain.sh: {checkpoint}")
         results = []
         for speed in SPEEDS:
             if i or results:
