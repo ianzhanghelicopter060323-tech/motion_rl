@@ -28,14 +28,16 @@ def parse_args():
     return parser.parse_args()
 
 
-def make_env(args, cfg, agent):
+def make_env(args, cfg, agent, render_mode=None):
     import gymnasium as gym
     from isaaclab_rl.rsl_rl import RslRlVecEnvWrapper
 
     cfg.seed = args.seed
     cfg.sim.device = args.device
     cfg.scene.num_envs = args.num_envs
-    return RslRlVecEnvWrapper(gym.make(TASK, cfg=cfg), clip_actions=agent["clip_actions"])
+    return RslRlVecEnvWrapper(
+        gym.make(TASK, cfg=cfg, render_mode=render_mode), clip_actions=agent.get("clip_actions"),
+    )
 
 
 def train(args):
@@ -91,25 +93,29 @@ def sample_forward_speed(env):
     return vx.new_zeros(vx.shape)
 
 
-def evaluate_speed(args, speed, app):
-    import torch
-    from isaaclab.managers import RewardTermCfg
-    from rsl_rl.runners import OnPolicyRunner
-
-    cfg, agent = restore_configs(args.checkpoint)
+def configure_forward_replay(cfg, speed, duration_s):
     cfg.observations.policy.enable_corruption = False
-    cfg.episode_length_s = 20.0
+    cfg.episode_length_s = duration_s
     cmd = cfg.commands.base_velocity
     cmd.heading_command = False
     cmd.ranges.heading = None
     cmd.rel_standing_envs = cmd.rel_heading_envs = 0.0
     cmd.ranges.lin_vel_x = (speed, speed)
     cmd.ranges.lin_vel_y = cmd.ranges.ang_vel_z = (0.0, 0.0)
-    cmd.resampling_time_range = (21.0, 21.0)
+    cmd.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)
+
+
+def evaluate_speed(args, speed, app, runner_type=None, trace_path=None):
+    import torch
+    from isaaclab.managers import RewardTermCfg
+    from rsl_rl.runners import OnPolicyRunner
+
+    cfg, agent = restore_configs(args.checkpoint)
+    configure_forward_replay(cfg, speed, 20.0)
     cfg.rewards.evaluation_sample = RewardTermCfg(func=sample_forward_speed, weight=1.0)
     env = make_env(args, cfg, agent)
     try:
-        runner = OnPolicyRunner(env, agent, log_dir=None, device=args.device)
+        runner = (runner_type or OnPolicyRunner)(env, agent, log_dir=None, device=args.device)
         runner.load(str(args.checkpoint), load_optimizer=False, map_location=args.device)
         policy = runner.get_inference_policy(device=args.device)
         obs = env.get_observations()
@@ -117,12 +123,16 @@ def evaluate_speed(args, speed, app):
         steps = torch.zeros_like(active, dtype=torch.long)
         error = torch.zeros_like(active, dtype=torch.float64)
         fell = torch.zeros_like(active)
+        trace = []
         with torch.inference_mode():
             for _ in range(env.max_episode_length):
                 if not app.is_running():
                     raise RuntimeError("Simulator closed during evaluation")
                 obs, _, done, extras = env.step(policy(obs))
-                error[active] += (extras["evaluation_vx"][active] - speed).square().double()
+                vx = extras["evaluation_vx"][active]
+                error[active] += (vx - speed).square().double()
+                if trace_path is not None:
+                    trace.append(torch.stack((active.sum().float(), vx.mean())))
                 steps += active
                 fell |= active & env.unwrapped.reset_terminated
                 active &= ~done.bool()
@@ -130,6 +140,14 @@ def evaluate_speed(args, speed, app):
                     break
         if active.any():
             raise RuntimeError("First episodes exceeded configured time limit")
+        if trace_path is not None:
+            import csv
+
+            with trace_path.open("w", newline="") as output:
+                writer = csv.writer(output)
+                writer.writerow(("time_s", "command_m_s", "active_envs", "mean_vx_m_s"))
+                for i, (count, mean_vx) in enumerate(torch.stack(trace).tolist(), 1):
+                    writer.writerow((i * env.unwrapped.step_dt, speed, int(count), mean_vx))
         return dict(speed_m_s=speed, completed=(~fell).sum().item(), falls=fell.sum().item(),
                     completion_rate=(~fell).float().mean().item(),
                     mean_duration_s=steps.float().mean().item() * env.unwrapped.step_dt,

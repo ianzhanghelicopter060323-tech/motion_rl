@@ -16,6 +16,33 @@ bash script/g1_baseline.sh train --max_iterations 200 --output_dir runs/g1_fixed
 bash script/g1_baseline.sh evaluate --checkpoint runs/g1_fixed_pd/pro6000_baseline_200/model_199.pt
 ```
 
+## G1 零熵联合训练
+
+从随机初始化开始，沿用 Go2 零熵组的 PPO 配置、五帧状态估计器和双 Actor。G1 策略输出 37 维关节位置和 24 维下肢增益偏移。髋、膝、踝的增益以原生隐式 PD 为中心，限制在各自原生值的 0.5–1.5 倍，每策略步的 `Kp/Kd` 变化上限为 1.0/0.1。保留 G1 平地任务的指令和跌倒条件。动作变化惩罚使用实际执行动作，另加入增益变化惩罚。
+
+在 `bash lets_go.sh` 启动的环境里先做一次 32 环境的 PPO 冒烟，再启动正式训练。正式训练默认 2,048 个环境、种子 42，每 50 轮保存一次。
+
+```bash
+bash script/g1_gain.sh train --num_envs 32 --max_iterations 1
+run=runs/g1_gain/zero_entropy_3000
+bash script/g1_gain.sh train --max_iterations 3000 --output_dir "$run"
+bash script/g1_gain.sh candidates --run_dir "$run"
+```
+
+候选脚本用 50 轮滑动回报中位数寻找持续约 100 轮的高台，给出高台前段的 2–3 个 checkpoint，并排除躯干触地终止率中位数上升超过 5 个百分点的窗口。把输出的模型路径交给回放脚本。以下 checkpoint 轮次和两档 RMSE 上限为示例，实验前应确定上限。回放写出各档的汇总和实际速度时序，并报告双档均通过的最早候选。
+
+```bash
+bash script/g1_gain.sh evaluate --checkpoint "$run/model_600.pt" "$run/model_650.pt" \
+  --max-rmse 0.20 0.30
+```
+
+用通过回放的联合训练 checkpoint 续训。保留原 checkpoint 同级的 `params/`。续训恢复优化器和归一化统计，重新启动仿真，`--max_iterations 3000` 表示总共 3000 次更新。
+
+```bash
+bash script/g1_gain.sh train --resume "$run/model_600.pt" --max_iterations 3000 \
+  --output_dir runs/g1_gain/zero_entropy_branch_3000
+```
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。

@@ -52,7 +52,7 @@ class DualActorCritic(nn.Module):
     is_recurrent = False
 
     def __init__(self, obs, actor_hidden_dims, critic_hidden_dims, estimator_hidden_dims,
-                 latent_dim, position_std, gain_std):
+                 latent_dim, position_std, gain_std, position_dim=12, gain_dim=24):
         super().__init__()
         history_len, frame_dim = obs["history"].shape[1:]
         if obs["policy"].shape[1:] != (frame_dim,) or obs["velocity_target"].shape[1:] != (3,):
@@ -63,12 +63,14 @@ class DualActorCritic(nn.Module):
         self.latent_dim = latent_dim
         self.estimator = MLP(history_len * frame_dim, 3 + 2 * latent_dim, estimator_hidden_dims)
         actor_dim = frame_dim + 3 + latent_dim
-        self.position_actor = MLP(actor_dim, 12, actor_hidden_dims)
-        self.gain_actor = MLP(actor_dim, 24, actor_hidden_dims)
+        self.position_dim = position_dim
+        self.gain_dim = gain_dim
+        self.position_actor = MLP(actor_dim, position_dim, actor_hidden_dims)
+        self.gain_actor = MLP(actor_dim, gain_dim, actor_hidden_dims)
         nn.init.zeros_(self.gain_actor[-1].weight)
         nn.init.zeros_(self.gain_actor[-1].bias)
         self.critic = MLP(critic_dim, 1, critic_hidden_dims)
-        std = torch.tensor([position_std] * 12 + [gain_std] * 24)
+        std = torch.tensor([position_std] * position_dim + [gain_std] * gain_dim)
         self.log_std = nn.Parameter(std.log())
         self.distribution = None
 
@@ -173,7 +175,8 @@ class GainPPO(PPO):
                       "velocity_mse": velocity_mse, "latent_kl": latent_kl,
                       "grad_position": self.gradient_norm(self.policy.position_actor),
                       "grad_gain": self.gradient_norm(self.policy.gain_actor)}
-            for name, group in (("position", slice(0, 12)), ("gain", slice(12, 36))):
+            split = self.policy.position_dim
+            for name, group in (("position", slice(None, split)), ("gain", slice(split, None))):
                 values[f"std_{name}"] = self.policy.action_std[0, group].mean()
                 values[f"entropy_{name}"] = self.policy.distribution.entropy()[0, group].sum()
             for key, item in values.items():
@@ -233,9 +236,9 @@ class GainPPO(PPO):
 
 class GainRunner(OnPolicyRunner):
     def _construct_algorithm(self, obs):
-        if self.env.num_actions != 36:
-            raise ValueError("Go2 dual actors require 12 position and 24 gain actions")
         policy = DualActorCritic(obs, **self.policy_cfg).to(self.device)
+        if self.env.num_actions != policy.position_dim + policy.gain_dim:
+            raise ValueError("Configured actor output dimensions do not match the environment")
         algorithm = GainPPO(policy, device=self.device, multi_gpu_cfg=self.multi_gpu_cfg, **self.alg_cfg)
-        algorithm.init_storage("rl", self.env.num_envs, self.num_steps_per_env, obs, [36])
+        algorithm.init_storage("rl", self.env.num_envs, self.num_steps_per_env, obs, [self.env.num_actions])
         return algorithm
