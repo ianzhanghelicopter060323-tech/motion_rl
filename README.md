@@ -43,7 +43,7 @@ bash script/g1_gain.sh train --resume "$run/model_600.pt" --max_iterations 3000 
   --output_dir runs/g1_gain/zero_entropy_branch_3000
 ```
 
-已通过两档固定指令回放的第 200 轮模型有专用续训入口。续训从第 201 轮跑到第 2999 轮，每轮终端日志末尾显示累计完成的 PPO 更新次数。
+已通过两档固定指令回放的第 200 轮模型有专用续训入口。续训从第 201 轮跑到第 2999 轮，每轮终端日志末尾显示累计完成的 PPO 更新次数。每次启动默认使用新的 `runs/g1_gain/zero_entropy_from200_3000_<时间戳>/`，也可用 `--output_dir` 指定空目录。
 
 ```bash
 bash script/train_g1_from200.sh
