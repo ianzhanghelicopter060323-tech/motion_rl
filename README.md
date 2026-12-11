@@ -43,6 +43,12 @@ bash script/g1_gain.sh train --resume "$run/model_600.pt" --max_iterations 3000 
   --output_dir runs/g1_gain/zero_entropy_branch_3000
 ```
 
+已通过两档固定指令回放的第 200 轮模型有专用续训入口。续训从第 201 轮跑到第 2999 轮，每轮终端日志末尾显示累计完成的 PPO 更新次数。
+
+```bash
+bash script/train_g1_from200.sh
+```
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。

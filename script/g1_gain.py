@@ -43,7 +43,7 @@ def parse_args():
 
 def train(args):
     from go2_gain.g1_env import G1GainFlatEnvCfg
-    from go2_gain.learning import GainRunner, runner_config
+    from go2_gain.learning import G1TrainingRunner, runner_config
 
     if args.resume:
         args.resume = args.resume.expanduser().resolve(strict=True)
@@ -70,14 +70,17 @@ def train(args):
     print(f"G1 joint-training output: {directory}", flush=True)
     env = make_env(args, cfg, agent)
     try:
-        runner = GainRunner(env, agent, log_dir=str(directory), device=args.device)
+        runner = G1TrainingRunner(env, agent, log_dir=str(directory), device=args.device)
         runner.add_git_repo_to_log(__file__)
         if args.resume:
             runner.load(str(args.resume), load_optimizer=True, map_location=args.device)
             runner.current_learning_iteration += 1
-        remaining = args.max_iterations - runner.current_learning_iteration
+        first = runner.current_learning_iteration
+        remaining = args.max_iterations - first
         if remaining < 1:
             raise ValueError("Checkpoint already reached the requested total updates.")
+        print(f"[G1] Starting iterations {first}–{args.max_iterations - 1} "
+              f"({remaining} PPO updates)", flush=True)
         runner.learn(num_learning_iterations=remaining, init_at_random_ep_len=True)
     finally:
         env.close()
