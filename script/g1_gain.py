@@ -22,8 +22,10 @@ def parse_args():
     modes = parser.add_subparsers(dest="mode", required=True)
     train = modes.add_parser("train")
     train.add_argument("--resume", type=Path, help="G1 gain or fixed-PD checkpoint alongside its params directory.")
-    train.add_argument("--fixed-pd", action="store_true",
-                       help="Train a position policy with native fixed gains. Resume keeps the saved mode.")
+    scope = train.add_mutually_exclusive_group()
+    scope.add_argument("--fixed-pd", action="store_true", help="Use the legacy fixed-PD observation layout.")
+    scope.add_argument("--gain-scope", choices=("fixed", "lower", "full"),
+                       help="Start a matched comparison run with full gain observations.")
     train.add_argument("--max_iterations", type=positive_int, default=3000,
                        help="Total PPO updates including those completed in the checkpoint.")
     train.add_argument("--num_envs", type=positive_int)
@@ -48,36 +50,46 @@ def train(args):
     from go2_gain.learning import G1TrainingRunner, runner_config
 
     if args.resume:
+        if args.gain_scope is not None:
+            raise ValueError("Run --resume without --gain-scope to use the saved action and observation layout.")
         args.resume = args.resume.expanduser().resolve(strict=True)
         cfg, agent = restore_configs(args.resume)
         if type(cfg) is not G1GainFlatEnvCfg:
             raise ValueError("Resume requires a checkpoint from g1_gain.sh.")
         action_cfg = cfg.actions.joint_gain
         action_cfg.learn_gains = getattr(action_cfg, "learn_gains", True)
+        action_cfg.full_gain_scope = getattr(action_cfg, "full_gain_scope", False)
+        action_cfg.full_gain_observation = getattr(action_cfg, "full_gain_observation", False)
         if args.fixed_pd and action_cfg.learn_gains:
             raise ValueError("Cannot resume a variable-gain checkpoint as fixed PD.")
     else:
         cfg, agent = G1GainFlatEnvCfg(), runner_config()
         cfg.scene.num_envs, cfg.seed = 2048, 42
-        cfg.actions.joint_gain.learn_gains = not args.fixed_pd
-        agent["policy"].update(position_dim=37, gain_dim=0 if args.fixed_pd else 24)
+        action_cfg = cfg.actions.joint_gain
+        action_cfg.learn_gains = not (args.fixed_pd or args.gain_scope == "fixed")
+        action_cfg.full_gain_scope = args.gain_scope == "full"
+        action_cfg.full_gain_observation = args.gain_scope is not None
+        gain_dim = 74 if action_cfg.full_gain_scope else 24
+        agent["policy"].update(position_dim=37, gain_dim=gain_dim if action_cfg.learn_gains else 0)
 
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
     cfg.scene.num_envs, cfg.seed, cfg.sim.device = args.num_envs, args.seed, args.device
-    learn_gains = cfg.actions.joint_gain.learn_gains
-    mode = "variable_gain" if learn_gains else "fixed_pd"
-    default_parent = ROOT / "runs" / ("g1_gain" if learn_gains else "g1_fixed_pd_control")
+    scope = ("full" if action_cfg.full_gain_scope else "lower") if action_cfg.learn_gains else "fixed"
+    action_dim = agent["policy"]["position_dim"] + agent["policy"]["gain_dim"]
+    default_parent = ROOT / "runs" / ("g1_gain" if action_cfg.learn_gains else "g1_fixed_pd_control")
     directory = new_directory(args.output_dir, default_parent)
     cfg.log_dir = str(directory)
     save_configs(directory, cfg, agent)
     save_json(directory / "run.json", {
-        "task": TASK, "control_mode": mode, "seed": args.seed, "num_envs": args.num_envs,
+        "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
+        "gain_scope": scope, "full_gain_observation": action_cfg.full_gain_observation,
+        "seed": args.seed, "num_envs": args.num_envs,
         "max_iterations": args.max_iterations, "entropy_coef": agent["algorithm"]["entropy_coef"],
         "resume": str(args.resume) if args.resume else None,
         "versions": {package: version(package) for package in ("isaaclab", "isaacsim", "rsl-rl-lib", "torch")},
     })
-    print(f"G1 {mode} training output: {directory}", flush=True)
+    print(f"G1 {scope} gain scope, {action_dim} actions, output: {directory}", flush=True)
     env = make_env(args, cfg, agent)
     try:
         runner = G1TrainingRunner(env, agent, log_dir=str(directory), device=args.device)
@@ -149,7 +161,7 @@ def shortlist(args):
 
 
 def evaluate(args, app):
-    from go2_gain.g1_env import G1GainFlatEnvCfg
+    from go2_gain.g1_env import G1GainFlatEnvCfg, sample_gain_replay
     from go2_gain.learning import GainRunner
     from isaacsim.core.utils.stage import create_new_stage
 
@@ -167,7 +179,8 @@ def evaluate(args, app):
             if i or results:
                 create_new_stage()
             trace = directory / f"{i + 1}_{checkpoint.stem}_{speed}_mps.csv"
-            results.append(evaluate_speed(args, speed, app, runner_type=GainRunner, trace_path=trace))
+            results.append(evaluate_speed(args, speed, app, runner_type=GainRunner,
+                                          trace_path=trace, sample_func=sample_gain_replay))
         candidate = {"checkpoint": str(checkpoint), "results": results}
         if args.max_rmse is not None:
             candidate["passed"] = all(

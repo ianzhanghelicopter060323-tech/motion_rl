@@ -60,6 +60,20 @@ bash script/g1_gain.sh train --fixed-pd --max_iterations 3000 --output_dir "$con
 
 对照组与首跑联合组按相同累计轮次比较，重点检查第 350–500 轮。两组都用 `g1_gain.sh evaluate` 回放，每档 32 个环境、20 秒，速度为 0.5 和 1.0 m/s。比较回合长度、躯干触地率和速度跟踪。若只有可变增益组退化，再检查实际增益、变化限幅和踝部力矩饱和。
 
+### G1 全关节增益对照
+
+三组共用 111 维上一动作观测，固定关节的增益偏移填零。调用 `--gain-scope` 选择固定 PD（37 维动作）、下肢可变增益（61 维）或全关节可变增益（111 维）。全关节组覆盖双腿、躯干、肩、肘和手指。各关节以原生增益为中心，范围为原生值的 0.5–1.5 倍，每步变化上限为 `Kp/Kd=1.0/0.1`。旧 checkpoint 使用原有观测布局，续训从 checkpoint 同级的 `params/` 恢复布局和控制范围。
+
+```bash
+study="runs/g1_gain_scope/seed42_$(date +%Y%m%d-%H%M%S)"
+for scope in fixed lower full; do
+    bash script/g1_gain.sh train --gain-scope "$scope" --max_iterations 3000 \
+      --output_dir "$study/$scope" || break
+done
+```
+
+运行 `g1_gain.sh evaluate --checkpoint` 评测各组的同轮 checkpoint。双档完成率与前向 RMSE 沿用此前标准。汇总还会记录各关节组的实际增益均值、偏移绝对值均值、增益边界占比，以及策略步末估计力矩请求达到执行器上限的比例。
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。

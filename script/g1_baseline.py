@@ -105,14 +105,14 @@ def configure_forward_replay(cfg, speed, duration_s):
     cmd.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)
 
 
-def evaluate_speed(args, speed, app, runner_type=None, trace_path=None):
+def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_func=sample_forward_speed):
     import torch
     from isaaclab.managers import RewardTermCfg
     from rsl_rl.runners import OnPolicyRunner
 
     cfg, agent = restore_configs(args.checkpoint)
     configure_forward_replay(cfg, speed, 20.0)
-    cfg.rewards.evaluation_sample = RewardTermCfg(func=sample_forward_speed, weight=1.0)
+    cfg.rewards.evaluation_sample = RewardTermCfg(func=sample_func, weight=1.0)
     env = make_env(args, cfg, agent)
     try:
         runner = (runner_type or OnPolicyRunner)(env, agent, log_dir=None, device=args.device)
@@ -124,6 +124,7 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None):
         error = torch.zeros_like(active, dtype=torch.float64)
         fell = torch.zeros_like(active)
         trace = []
+        control_totals = {}
         with torch.inference_mode():
             for _ in range(env.max_episode_length):
                 if not app.is_running():
@@ -131,6 +132,8 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None):
                 obs, _, done, extras = env.step(policy(obs))
                 vx = extras["evaluation_vx"][active]
                 error[active] += (vx - speed).square().double()
+                for name, value in extras.get("evaluation_control", {}).items():
+                    control_totals[name] = control_totals.get(name, 0) + value[active].sum()
                 if trace_path is not None:
                     trace.append(torch.stack((active.sum().float(), vx.mean())))
                 steps += active
@@ -148,10 +151,15 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None):
                 writer.writerow(("time_s", "command_m_s", "active_envs", "mean_vx_m_s"))
                 for i, (count, mean_vx) in enumerate(torch.stack(trace).tolist(), 1):
                     writer.writerow((i * env.unwrapped.step_dt, speed, int(count), mean_vx))
-        return dict(speed_m_s=speed, completed=(~fell).sum().item(), falls=fell.sum().item(),
-                    completion_rate=(~fell).float().mean().item(),
-                    mean_duration_s=steps.float().mean().item() * env.unwrapped.step_dt,
-                    valid_steps=steps.sum().item(), vx_rmse_m_s=(error.sum()/steps.sum()).sqrt().item())
+        valid_steps = steps.sum().item()
+        summary = dict(speed_m_s=speed, completed=(~fell).sum().item(), falls=fell.sum().item(),
+                       completion_rate=(~fell).float().mean().item(),
+                       mean_duration_s=steps.float().mean().item() * env.unwrapped.step_dt,
+                       valid_steps=valid_steps, vx_rmse_m_s=(error.sum() / valid_steps).sqrt().item())
+        if control_totals:
+            names, totals = zip(*control_totals.items())
+            summary["control_diagnostics"] = dict(zip(names, (torch.stack(totals) / valid_steps).tolist()))
+        return summary
     finally:
         env.close()
 
