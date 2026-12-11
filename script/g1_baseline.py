@@ -15,6 +15,8 @@ def parse_args():
     modes = parser.add_subparsers(dest="mode", required=True)
     train = modes.add_parser("train")
     train.add_argument("--max_iterations", type=positive_int, default=200)
+    train.add_argument("--preflight", action="store_true",
+                       help="Initialize the G1 task and run one inference step without training.")
     evaluate = modes.add_parser("evaluate")
     evaluate.add_argument("--checkpoint", type=Path, required=True)
     for mode, count in ((train, 2048), (evaluate, 32)):
@@ -42,9 +44,12 @@ def train(args):
 
     cfg = load_cfg_from_registry(TASK, "env_cfg_entry_point")
     agent = load_cfg_from_registry(TASK, "rsl_rl_cfg_entry_point").to_dict()
+    agent.update(seed=args.seed, device=args.device, max_iterations=args.max_iterations)
+    if args.preflight:
+        preflight(args, cfg, agent)
+        return
     directory = new_directory(args.output_dir, ROOT / "runs" / "g1_fixed_pd")
     print(f"Training output: {directory}", flush=True)
-    agent.update(seed=args.seed, device=args.device, max_iterations=args.max_iterations)
     cfg.log_dir = str(directory)
     cfg.seed, cfg.sim.device, cfg.scene.num_envs = args.seed, args.device, args.num_envs
     save_configs(directory, cfg, agent)
@@ -52,6 +57,29 @@ def train(args):
     try:
         runner = OnPolicyRunner(env, agent, log_dir=str(directory), device=args.device)
         runner.learn(num_learning_iterations=args.max_iterations, init_at_random_ep_len=True)
+    finally:
+        env.close()
+
+
+def preflight(args, cfg, agent):
+    import torch
+    from rsl_rl.runners import OnPolicyRunner
+
+    if torch.device(args.device).type != "cuda":
+        raise ValueError("GPU preflight requires a CUDA device")
+    print(f"PyTorch {torch.__version__}, CUDA {torch.version.cuda}, "
+          f"{torch.cuda.get_device_name(args.device)}, "
+          f"capability {torch.cuda.get_device_capability(args.device)}", flush=True)
+    env = make_env(args, cfg, agent)
+    try:
+        runner = OnPolicyRunner(env, agent, log_dir=None, device=args.device)
+        policy = runner.get_inference_policy(device=args.device)
+        with torch.inference_mode():
+            actions = policy(env.get_observations())
+            obs, rewards, _, _ = env.step(actions)
+            if not all(torch.isfinite(value).all().item() for value in (actions, rewards, *obs.values())):
+                raise RuntimeError("G1 preflight produced non-finite output")
+        print(f"G1 preflight passed: {env.num_envs} environments, {env.num_actions} actions", flush=True)
     finally:
         env.close()
 

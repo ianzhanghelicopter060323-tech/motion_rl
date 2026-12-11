@@ -7,17 +7,17 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
         exit 2
     fi
     script_path=$(realpath -e -- "${BASH_SOURCE[0]}") || exit 1
-    export MOTION_RL_5090_START_SHELL=1
+    export MOTION_RL_AUTODL_START_SHELL=1
     exec bash --rcfile "$script_path" -i
 fi
 
-if [[ ${MOTION_RL_5090_START_SHELL:-} != 1 ]]; then
+if [[ ${MOTION_RL_AUTODL_START_SHELL:-} != 1 ]]; then
     printf 'Run this script with: bash "%s"\n' "${BASH_SOURCE[0]}" >&2
     return 0
 fi
-unset MOTION_RL_5090_START_SHELL
+unset MOTION_RL_AUTODL_START_SHELL
 
-_motion_rl_5090_setup() {
+_motion_rl_autodl_setup() {
     local repo conda_init conda_env vulkan_icd
     repo=$(dirname -- "${BASH_SOURCE[0]}")
     conda_init=${MOTION_RL_CONDA_INIT:-/root/miniconda3/etc/profile.d/conda.sh}
@@ -32,12 +32,17 @@ _motion_rl_5090_setup() {
     source "$conda_init" || return 1
     conda activate "$conda_env" || return 1
     export VK_ICD_FILENAMES="$vulkan_icd" OMNI_KIT_ALLOW_ROOT=1
+    # The NVIDIA ICD can enumerate headless without an X server.
+    if [[ -z ${DISPLAY:-} ]]; then
+        export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/motion-rl-runtime-$UID}"
+        mkdir -p -m 700 -- "$XDG_RUNTIME_DIR" || return 1
+    fi
     cd -- "$repo"
 }
 
-if ! _motion_rl_5090_setup; then
+if ! _motion_rl_autodl_setup; then
     printf 'Training setup failed. Returning to the original shell.\n' >&2
     exit 1
 fi
-unset -f _motion_rl_5090_setup
+unset -f _motion_rl_autodl_setup
 printf 'Training environment ready in %s\nPython: %s\n' "$PWD" "$(command -v python)"

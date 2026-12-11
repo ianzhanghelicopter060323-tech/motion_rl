@@ -1,5 +1,21 @@
 # Go2 平地步态与 PD 增益联合训练
 
+## AutoDL RTX PRO 6000 上的 G1 固定 PD 基线
+
+克隆 5090 实例后沿用 `motion_ws/env`、同级 IsaacLab v2.3.0 工作树和 NVIDIA 无头 Vulkan ICD。进入训练 Shell 后先运行预检。预检初始化 2048 个官方 G1 平地环境，执行一次策略推理和仿真步，然后退出。
+
+```bash
+bash lets_go.sh
+bash script/check_autodl_pro6000.sh
+bash script/g1_baseline.sh train --max_iterations 200 --output_dir runs/g1_fixed_pd/pro6000_baseline_200
+```
+
+训练输出目录需要尚未创建或为空。评测使用同一 checkpoint 跑 0.5 和 1.0 m/s 两档直行。
+
+```bash
+bash script/g1_baseline.sh evaluate --checkpoint runs/g1_fixed_pd/pro6000_baseline_200/model_199.pt
+```
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。
