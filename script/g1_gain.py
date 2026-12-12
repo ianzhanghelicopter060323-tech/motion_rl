@@ -69,13 +69,14 @@ def parse_args():
 
 def train(args):
     from g1_gain.env import G1GainFlatEnvCfg, configure_alternation, configure_gait
-    from g1_gain.learning import G1TrainingRunner, runner_config
+    from g1_gain.learning import G1TrainingRunner, configure_policy_mean_limits, runner_config
 
     if args.resume:
         if args.gain_scope is not None:
             raise ValueError("Run --resume without --gain-scope to use the saved action and observation layout.")
         args.resume = args.resume.expanduser().resolve(strict=True)
         cfg, agent = restore_configs(args.resume)
+        configure_policy_mean_limits(agent)
         if type(cfg) is not G1GainFlatEnvCfg:
             raise ValueError("Resume requires a checkpoint from g1_gain.sh.")
         action_cfg = cfg.actions.joint_gain

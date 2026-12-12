@@ -74,6 +74,26 @@ class LearningTest(unittest.TestCase):
             # Actor features append estimator outputs after the normalized policy frame.
             torch.testing.assert_close(observed[:, :raw.shape[1]], raw.sign() * 10)
 
+    def test_g1_mean_guard_is_shared_by_rollout_ppo_and_inference(self):
+        from g1_gain.learning import configure_policy_mean_limits
+
+        env = SyntheticEnv()
+        obs = env.get_observations()
+        cfg = runner_config()
+        configure_policy_mean_limits(cfg)
+        policy = GainRunner(env, cfg, None, "cpu").alg.policy
+        with torch.no_grad():
+            policy.position_actor[-1].weight.zero_()
+            policy.position_actor[-1].bias.fill_(15257.0)
+            policy.gain_actor[-1].bias.fill_(-15257.0)
+            actions = policy.act(obs)
+            old_logp = policy.get_actions_log_prob(actions)
+            expected = torch.cat((torch.full((8, 12), 16.0), torch.full((8, 24), -256.0)), dim=-1)
+            torch.testing.assert_close(policy.action_mean, expected)
+            torch.testing.assert_close(policy.act_inference(obs), expected)
+            policy.update_distribution(policy.policy_outputs(obs[:4])[0])
+            torch.testing.assert_close(policy.get_actions_log_prob(actions[:4]), old_logp[:4])
+
     def test_ppo_and_reload(self):
         torch.manual_seed(42)
         cfg = runner_config()

@@ -5,10 +5,18 @@ from statistics import mean
 from go2_gain.learning import GainRunner, runner_config as shared_config
 
 
+def configure_policy_mean_limits(agent):
+    # Keep Gaussian means within a range that covers the default G1 joint
+    # targets and lower-limb gains at their configured action scales.
+    agent["policy"].setdefault("position_mean_limit", 16.0)
+    agent["policy"].setdefault("gain_mean_limit", 256.0)
+
+
 def runner_config(action_cfg):
     agent = shared_config()
     gain_dim = 74 if action_cfg.full_gain_scope else 24
     agent["policy"].update(position_dim=37, gain_dim=gain_dim if action_cfg.learn_gains else 0)
+    configure_policy_mean_limits(agent)
     return agent
 
 
