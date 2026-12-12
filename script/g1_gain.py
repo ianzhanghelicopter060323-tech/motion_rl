@@ -1,6 +1,7 @@
 """Train, shortlist and evaluate G1 zero-entropy gain-adaptation checkpoints."""
 
 import argparse
+import json
 import math
 import re
 import sys
@@ -17,6 +18,13 @@ from gain_run import (
 SPEEDS = (0.5, 1.0)
 
 
+def alternation_weight(text):
+    weight = float(text)
+    if not math.isfinite(weight) or weight < 0:
+        raise argparse.ArgumentTypeError("expected a finite nonnegative reward weight")
+    return weight
+
+
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
@@ -28,6 +36,8 @@ def parse_args():
                        help="Start a matched comparison run with full gain observations.")
     train.add_argument("--max_iterations", type=positive_int, default=3000,
                        help="Total PPO updates including those completed in the checkpoint.")
+    train.add_argument("--alternation-weight", type=alternation_weight,
+                       help="Bonus per confirmed support switch (lower-body default 0.02, 0 disables).")
     train.add_argument("--num_envs", type=positive_int)
     train.add_argument("--seed", type=int)
     shortlist = modes.add_parser("candidates")
@@ -46,8 +56,8 @@ def parse_args():
 
 
 def train(args):
-    from go2_gain.g1_env import G1GainFlatEnvCfg
-    from go2_gain.learning import G1TrainingRunner, runner_config
+    from g1_gain.env import G1GainFlatEnvCfg, configure_alternation
+    from g1_gain.learning import G1TrainingRunner, runner_config
 
     if args.resume:
         if args.gain_scope is not None:
@@ -63,15 +73,15 @@ def train(args):
         if args.fixed_pd and action_cfg.learn_gains:
             raise ValueError("Cannot resume a variable-gain checkpoint as fixed PD.")
     else:
-        cfg, agent = G1GainFlatEnvCfg(), runner_config()
+        cfg = G1GainFlatEnvCfg()
         cfg.scene.num_envs, cfg.seed = 2048, 42
         action_cfg = cfg.actions.joint_gain
         action_cfg.learn_gains = not (args.fixed_pd or args.gain_scope == "fixed")
         action_cfg.full_gain_scope = args.gain_scope == "full"
         action_cfg.full_gain_observation = args.gain_scope is not None
-        gain_dim = 74 if action_cfg.full_gain_scope else 24
-        agent["policy"].update(position_dim=37, gain_dim=gain_dim if action_cfg.learn_gains else 0)
+        agent = runner_config(action_cfg)
 
+    weight = configure_alternation(cfg, args.alternation_weight)
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
     cfg.scene.num_envs, cfg.seed, cfg.sim.device = args.num_envs, args.seed, args.device
@@ -83,6 +93,8 @@ def train(args):
     save_configs(directory, cfg, agent)
     save_json(directory / "run.json", {
         "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
+        "alternation_weight": weight,
+        "kp_step": action_cfg.kp_step, "kd_step": action_cfg.kd_step,
         "gain_scope": scope, "full_gain_observation": action_cfg.full_gain_observation,
         "seed": args.seed, "num_envs": args.num_envs,
         "max_iterations": args.max_iterations, "entropy_coef": agent["algorithm"]["entropy_coef"],
@@ -116,11 +128,15 @@ def iteration(path):
 
 
 def shortlist(args):
+    from g1_gain.evaluation import first_sustained_drop
     from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
 
     run = args.run_dir.expanduser().resolve(strict=True)
     event = EventAccumulator(str(run), size_guidance={"scalars": 0}).Reload()
-    reward = {item.step: item.value for item in event.Scalars("Train/mean_reward")}
+    tag = "Train/mean_reward_without_alternation"
+    if tag not in event.Tags()["scalars"]:
+        tag = "Train/mean_reward"
+    reward = {item.step: item.value for item in event.Scalars(tag)}
     contact = {item.step: item.value for item in event.Scalars("Episode_Termination/base_contact")}
     window, span = 50, 100
     smoothed = {}
@@ -132,10 +148,16 @@ def shortlist(args):
         raise ValueError("Not enough complete reward history to find a plateau.")
     baseline = next(iter(smoothed.values()))
     top_reward = quantiles(smoothed.values(), n=10, method="inclusive")[-1]
-    if top_reward <= baseline:
+    # A resumed policy can start on the plateau and decline without first improving.
+    metadata = run / "run.json"
+    resumed = metadata.is_file() and json.loads(metadata.read_text(encoding="utf-8")).get("resume")
+    if resumed:
+        cutoff = top_reward - 0.10 * abs(top_reward)
+    elif top_reward > baseline:
+        cutoff = baseline + 0.90 * (top_reward - baseline)
+    else:
         print("No sustained reward improvement over the first complete window.")
         return
-    cutoff = baseline + 0.90 * (top_reward - baseline)
     checkpoints = sorted(run.glob("model_*.pt"), key=iteration)
     streak = 0
     starts = set()
@@ -154,6 +176,8 @@ def shortlist(args):
             continue
         print(f"Plateau {start}–{start + span - 1}, median reward cutoff {cutoff:.3f}, "
               f"torso contact {first:.1%} → {second:.1%}")
+        drop = first_sustained_drop(smoothed, start + span, cutoff, window)
+        print(f"First sustained drop ({window} iterations below cutoff): {drop if drop is not None else 'none'}")
         for path in early[:3]:
             print(path)
         return
@@ -161,7 +185,8 @@ def shortlist(args):
 
 
 def evaluate(args, app):
-    from go2_gain.g1_env import G1GainFlatEnvCfg, sample_gain_replay
+    from g1_gain.env import G1GainFlatEnvCfg
+    from g1_gain.evaluation import sample_gain_replay
     from go2_gain.learning import GainRunner
     from isaacsim.core.utils.stage import create_new_stage
 

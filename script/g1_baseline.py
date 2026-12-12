@@ -133,12 +133,19 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
         fell = torch.zeros_like(active)
         trace = []
         control_totals = {}
+        gait = None
         with torch.inference_mode():
             for _ in range(env.max_episode_length):
                 if not app.is_running():
                     raise RuntimeError("Simulator closed during evaluation")
                 obs, _, done, extras = env.step(policy(obs))
                 vx = extras["evaluation_vx"][active]
+                if "evaluation_feet" in extras:
+                    if gait is None:
+                        from g1_gain.evaluation import GaitMetrics
+
+                        gait = GaitMetrics(env.num_envs, env.device, env.unwrapped.step_dt)
+                    gait.update(extras["evaluation_feet"], active)
                 error[active] += (vx - speed).square().double()
                 for name, value in extras.get("evaluation_control", {}).items():
                     control_totals[name] = control_totals.get(name, 0) + value[active].sum()
@@ -164,6 +171,8 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
                        completion_rate=(~fell).float().mean().item(),
                        mean_duration_s=steps.float().mean().item() * env.unwrapped.step_dt,
                        valid_steps=valid_steps, vx_rmse_m_s=(error.sum() / valid_steps).sqrt().item())
+        if gait is not None:
+            summary["gait_diagnostics"] = gait.summary(valid_steps)
         if control_totals:
             names, totals = zip(*control_totals.items())
             summary["control_diagnostics"] = dict(zip(names, (torch.stack(totals) / valid_steps).tolist()))

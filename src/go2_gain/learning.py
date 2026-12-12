@@ -248,10 +248,3 @@ class GainRunner(OnPolicyRunner):
         algorithm = GainPPO(policy, device=self.device, multi_gpu_cfg=self.multi_gpu_cfg, **self.alg_cfg)
         algorithm.init_storage("rl", self.env.num_envs, self.num_steps_per_env, obs, [self.env.num_actions])
         return algorithm
-
-
-class G1TrainingRunner(GainRunner):
-    def log(self, locs: dict, width: int = 80, pad: int = 35):
-        super().log(locs, width=width, pad=pad)
-        step, total = locs["it"], locs["tot_iter"]
-        print(f"[G1] Iteration {step}/{total - 1} | updates completed {step + 1}/{total}", flush=True)

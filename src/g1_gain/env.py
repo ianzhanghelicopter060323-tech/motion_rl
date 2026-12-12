@@ -1,0 +1,60 @@
+"""G1 flat walking with native position drives and variable gains."""
+
+from isaaclab.managers import ObservationGroupCfg, ObservationTermCfg as ObsTerm, RewardTermCfg as RewTerm
+from isaaclab.utils import configclass
+from isaaclab_tasks.manager_based.locomotion.velocity import mdp
+from isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg import G1FlatEnvCfg
+
+from .action import ActionsCfg, last_executed_action
+from .rewards import DEFAULT_ALTERNATION_WEIGHT, action_change, feet_alternation, gain_change
+
+
+@configclass
+class PolicyObs(ObservationGroupCfg):
+    ang_vel = ObsTerm(func=mdp.base_ang_vel)
+    gravity = ObsTerm(func=mdp.projected_gravity)
+    command = ObsTerm(func=mdp.generated_commands, params={"command_name": "base_velocity"})
+    q = ObsTerm(func=mdp.joint_pos_rel)
+    dq = ObsTerm(func=mdp.joint_vel_rel)
+    previous_action = ObsTerm(func=last_executed_action)
+
+
+@configclass
+class CriticObs(PolicyObs):
+    true_velocity = ObsTerm(func=mdp.base_lin_vel)
+
+
+@configclass
+class VelocityTarget(ObservationGroupCfg):
+    velocity = ObsTerm(func=mdp.base_lin_vel)
+
+
+@configclass
+class ObservationsCfg:
+    policy = PolicyObs()
+    history = PolicyObs(history_length=5, flatten_history_dim=False, concatenate_dim=-1)
+    critic = CriticObs()
+    velocity_target = VelocityTarget()
+
+
+@configclass
+class G1GainFlatEnvCfg(G1FlatEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        self.actions = ActionsCfg()
+        self.observations = ObservationsCfg()
+        self.rewards.action_rate_l2.func = action_change
+        self.rewards.gain_change = RewTerm(func=gain_change, weight=-0.01)
+        self.commands.base_velocity.debug_vis = False
+
+
+def configure_alternation(cfg, weight=None):
+    """Apply to restored configs too, including checkpoints predating this reward."""
+    if weight is None:
+        saved = getattr(cfg.rewards, "feet_alternation", None)
+        action = cfg.actions.joint_gain
+        if saved is not None:
+            return saved.weight
+        weight = DEFAULT_ALTERNATION_WEIGHT if action.learn_gains and not action.full_gain_observation else 0.0
+    cfg.rewards.feet_alternation = RewTerm(func=feet_alternation, weight=weight)
+    return weight
