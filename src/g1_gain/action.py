@@ -14,6 +14,7 @@ class G1JointGainAction(ActionTerm):
         super().__init__(cfg, env)
         sensor = env.scene.sensors["contact_forces"]
         self.foot_ids = [sensor.body_names.index(f"{side}_ankle_roll_link") for side in ("left", "right")]
+        self.foot_body_ids = [self._asset.body_names.index(sensor.body_names[i]) for i in self.foot_ids]
         self.support = SupportTracker(self.num_envs, self.device, env.step_dt)
         self.learn_gains = getattr(cfg, "learn_gains", True)
         self.full_gain_observation = getattr(cfg, "full_gain_observation", False)

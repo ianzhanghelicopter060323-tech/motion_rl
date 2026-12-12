@@ -145,7 +145,7 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
                         from g1_gain.evaluation import GaitMetrics
 
                         gait = GaitMetrics(env.num_envs, env.device, env.unwrapped.step_dt)
-                    gait.update(extras["evaluation_feet"], active)
+                    gait.update(extras["evaluation_feet"], active, extras.get("evaluation_landings"))
                 error[active] += (vx - speed).square().double()
                 for name, value in extras.get("evaluation_control", {}).items():
                     control_totals[name] = control_totals.get(name, 0) + value[active].sum()

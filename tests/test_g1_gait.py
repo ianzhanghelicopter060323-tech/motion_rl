@@ -1,11 +1,13 @@
 """CPU regressions for independent support histories and gait diagnostics."""
 
+import math
 import unittest
 from types import SimpleNamespace
 
 import torch
 
 from g1_gain.evaluation import GaitMetrics, first_sustained_drop
+from g1_gain.gait import landing_progress, phase_observation
 from g1_gain.rewards import SupportTracker, feet_alternation
 
 
@@ -67,3 +69,24 @@ class GaitTest(unittest.TestCase):
         self.assertEqual(result["mean_single_support_asymmetry"], 1)
         self.assertIsNone(result["alternation_rate"])
         self.assertAlmostEqual(result["flight_fraction"], 1 / 11)
+
+    def test_landing_progress_excludes_short_and_simultaneous_contacts(self):
+        position = torch.zeros(4, 2, 3)
+        position[:, 0, 1] = 0.2
+        heading = torch.full((4,), math.pi / 2)
+        command = torch.tensor([[0.5, 0.0], [0.5, 0.0], [0.5, 0.0], [0.0, 0.0]])
+        contact = torch.ones(4, 2, dtype=torch.bool)
+        touchdown = torch.tensor([[True, False], [True, True], [True, False], [True, False]])
+        air_time = torch.tensor([[0.2, 0.0], [0.2, 0.2], [0.04, 0.0], [0.2, 0.0]])
+        landing, lead = landing_progress(position, heading, command, command.norm(dim=1),
+                                         contact, touchdown, air_time)
+        self.assertEqual(landing.nonzero().tolist(), [[0, 0]])
+        torch.testing.assert_close(lead[0], torch.tensor([0.2, -0.2]))
+        metrics = GaitMetrics(4, "cpu", 0.02)
+        metrics.update(contact, torch.ones(4, dtype=torch.bool), (landing, -lead))
+        self.assertEqual(metrics.summary(4)["foot_overtake_rate"], 0.0)
+
+    def test_phase_clock_wraps_at_period(self):
+        env = SimpleNamespace(episode_length_buf=torch.tensor([0, 10, 20, 40]), step_dt=0.02)
+        expected = torch.tensor([[0., 1.], [1., 0.], [0., -1.], [0., 1.]])
+        torch.testing.assert_close(phase_observation(env), expected, atol=1e-6, rtol=0)

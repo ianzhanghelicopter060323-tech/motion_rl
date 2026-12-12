@@ -6,6 +6,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity import mdp
 from isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg import G1FlatEnvCfg
 
 from .action import ActionsCfg, last_executed_action
+from .gait import foot_progression, phase_contact_match, phase_observation, swing_clearance_error
 from .rewards import DEFAULT_ALTERNATION_WEIGHT, action_change, feet_alternation, gain_change
 
 
@@ -58,3 +59,13 @@ def configure_alternation(cfg, weight=None):
         weight = DEFAULT_ALTERNATION_WEIGHT if action.learn_gains and not action.full_gain_observation else 0.0
     cfg.rewards.feet_alternation = RewTerm(func=feet_alternation, weight=weight)
     return weight
+
+def configure_gait(cfg, mode):
+    """Apply the chosen gait experiment to a fresh task configuration."""
+    cfg.gait = mode
+    cfg.rewards.foot_progression = RewTerm(func=foot_progression, weight=0.06)
+    cfg.rewards.swing_clearance_error = RewTerm(func=swing_clearance_error, weight=-20.0)
+    if mode == "phase":
+        cfg.rewards.phase_contact_match = RewTerm(func=phase_contact_match, weight=0.18)
+        for group in (cfg.observations.policy, cfg.observations.history, cfg.observations.critic):
+            group.gait_phase = ObsTerm(func=phase_observation)

@@ -38,6 +38,8 @@ def parse_args():
                        help="Total PPO updates including those completed in the checkpoint.")
     train.add_argument("--alternation-weight", type=alternation_weight,
                        help="Bonus per confirmed support switch (lower-body default 0.02, 0 disables).")
+    train.add_argument("--gait", choices=("progression", "phase"),
+                       help="Fresh gait experiment. Phase adds a clock and contact matching to progression.")
     train.add_argument("--num_envs", type=positive_int)
     train.add_argument("--seed", type=int)
     shortlist = modes.add_parser("candidates")
@@ -52,11 +54,17 @@ def parse_args():
         mode.add_argument("--device", default="cuda:0")
         mode.add_argument("--output_dir", type=Path)
         mode.set_defaults(headless=True)
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.mode == "train" and args.gait is not None:
+        if args.resume is not None or args.fixed_pd or args.gain_scope is not None:
+            parser.error("--gait starts fresh with capped lower-limb gains")
+        if args.alternation_weight not in (None, 0.0):
+            parser.error("--gait uses foot progression in place of the legacy support-switch bonus")
+    return args
 
 
 def train(args):
-    from g1_gain.env import G1GainFlatEnvCfg, configure_alternation
+    from g1_gain.env import G1GainFlatEnvCfg, configure_alternation, configure_gait
     from g1_gain.learning import G1TrainingRunner, runner_config
 
     if args.resume:
@@ -81,7 +89,9 @@ def train(args):
         action_cfg.full_gain_observation = args.gain_scope is not None
         agent = runner_config(action_cfg)
 
-    weight = configure_alternation(cfg, args.alternation_weight)
+    if args.gait is not None:
+        configure_gait(cfg, args.gait)
+    weight = configure_alternation(cfg, 0.0 if args.gait is not None else args.alternation_weight)
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
     cfg.scene.num_envs, cfg.seed, cfg.sim.device = args.num_envs, args.seed, args.device
@@ -93,7 +103,7 @@ def train(args):
     save_configs(directory, cfg, agent)
     save_json(directory / "run.json", {
         "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
-        "alternation_weight": weight,
+        "gait": getattr(cfg, "gait", None), "alternation_weight": weight,
         "kp_step": action_cfg.kp_step, "kd_step": action_cfg.kd_step,
         "gain_scope": scope, "full_gain_observation": action_cfg.full_gain_observation,
         "seed": args.seed, "num_envs": args.num_envs,

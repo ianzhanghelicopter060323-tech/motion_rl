@@ -27,6 +27,19 @@ bash script/train_g1_from200.sh --alternation-weight 0     # 原奖励对照
 
 **先判断是否走得好、走得稳。** 按预先设定的 `--max-rmse` 阈值评估 0.5 和 1.0 m/s，两档均须所有环境走满 20 秒且前向速度 RMSE 达标。合格模型再比较 `gait_diagnostics` 中的有效换脚率、左右单支撑占比、逐环境支撑不对称度和腾空占比。缺少有效转移时换脚率记为 null。训练高台筛选优先使用扣除交替奖励的 `Train/mean_reward_without_alternation`，旧日志使用原总奖励。续训以 50 轮滚动中位数的第 90 百分位向下放宽其绝对值的 10% 作为高台阈值。确认高台后，连续 50 轮的滚动中位数低于高台阈值时，报告该段起始轮次。该信号用于定位需要回放的区间。
 
+### 从零训练 G1 步态 A / B
+
+在 4090 的仓库根目录启动任一组。两组均采用下肢位置与 PD 增益联合训练，默认 2048 个环境、种子 42、累计 3000 次 PPO 更新。
+
+```bash
+bash script/train_g1_gait.sh A
+bash script/train_g1_gait.sh B
+```
+
+A 在落脚经过至少 80 ms 腾空、且另一只脚已着地时，按新落脚沿指令方向领先的距离发奖。领先从 5 cm 起计，在 20 cm 封顶，每次最高 0.06。摆动踝相对支撑踝的抬高目标在 150 ms 内升到 5 cm，平方误差权重为 -20。两组沿用支撑脚防滑项。B 在 A 基础上加入 0.8 s 步态时钟、0.5 周期左右相位差、55% 支撑相和相位接触匹配奖励，匹配权重为 0.18。相位的正弦和余弦进入策略、历史和价值观测。[Unitree G1 相位与接触示例](https://github.com/unitreerobotics/unitree_rl_gym/blob/main/legged_gym/envs/g1/g1_env.py)
+
+脚本会创建独立运行目录并记录 `gait` 模式。可用 `--num_envs`、`--max_iterations` 和 `--output_dir` 做短测。回放为两组输出相同的完成率、速度误差和步态统计，新增 `foot_overtake_rate` 和 `mean_overtake_lead_m`。步态指标应结合完成率与跟踪误差比较。
+
 ## AutoDL RTX PRO 6000 上的 G1 固定 PD 基线
 
 克隆 5090 实例后沿用 `motion_ws/env`、同级 IsaacLab v2.3.0 工作树和 NVIDIA 无头 Vulkan ICD。进入训练 Shell 后先运行预检。预检初始化 2048 个官方 G1 平地环境，执行一次策略推理和仿真步，然后退出。

@@ -2,6 +2,7 @@
 
 import torch
 
+from .gait import MIN_STEP_ADVANTAGE, foot_landings
 from .rewards import SupportTracker
 
 
@@ -44,6 +45,7 @@ def sample_gain_replay(env):
     }
     sensor = env.scene.sensors["contact_forces"]
     env.extras["evaluation_feet"] = sensor.data.current_contact_time[:, term.foot_ids] > 0
+    env.extras["evaluation_landings"] = foot_landings(env)
     vx = data.root_lin_vel_b[:, 0]
     env.extras["evaluation_vx"] = vx.clone()
     return torch.zeros_like(vx)
@@ -56,11 +58,23 @@ class GaitMetrics:
         self.tracker = SupportTracker(count, device, dt)
         self.counts = torch.zeros((count, 5), dtype=torch.long, device=device)
 
-    def update(self, contact, active):
+        self.landings = torch.zeros((), dtype=torch.long, device=device)
+        self.overtakes = torch.zeros_like(self.landings)
+        self.overtake_distance = torch.zeros((), device=device)
+
+    def update(self, contact, active, foot_landings=None):
         transition, switch, _ = self.tracker.update(contact, active)
         left, right = contact.unbind(dim=1)
         observations = torch.stack((transition, switch, left & ~right, right & ~left, ~(left | right)), dim=1)
         self.counts += observations & active[:, None]
+
+        if foot_landings is not None:
+            landed, lead = foot_landings
+            landed = landed & active[:, None]
+            overtook = landed & (lead > MIN_STEP_ADVANTAGE)
+            self.landings += landed.sum()
+            self.overtakes += overtook.sum()
+            self.overtake_distance += torch.where(overtook, lead, 0.0).sum()
 
     def summary(self, valid_steps):
         transitions, switches, left, right, flight = self.counts.sum(0).tolist()
@@ -68,7 +82,11 @@ class GaitMetrics:
         support = self.counts[:, 2:4]
         total = support.sum(dim=1)
         imbalance = (support[:, 0] - support[:, 1]).abs()[total > 0] / total[total > 0]
+        landings, overtakes = self.landings.item(), self.overtakes.item()
         return {
+            "eligible_landings": landings,
+            "foot_overtake_rate": overtakes / landings if landings else None,
+            "mean_overtake_lead_m": self.overtake_distance.item() / overtakes if overtakes else None,
             "support_transitions": transitions,
             "alternation_rate": switches / transitions if transitions else None,
             "left_single_support_fraction": left / valid_steps,
