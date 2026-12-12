@@ -1,0 +1,15 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797",
+  "first_update": 251,
+  "last_update": 449,
+  "recorded_updates": 199,
+  "peak_reward_iteration": 376,
+  "peak_reward": 27.04386329650879,
+  "last_reward": -5.789396286010742,
+  "last_episode_steps": 26.440000534057617,
+  "last_torso_contact_fraction": 1.0,
+  "sustained_collapse_window": [
+    407,
+    426
+  ]
+}

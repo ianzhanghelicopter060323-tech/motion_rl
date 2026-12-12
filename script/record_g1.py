@@ -16,18 +16,22 @@ def parse_args():
     parser.add_argument("--duration_s", type=positive_float, default=10.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--skeleton", action="store_true",
-                        help="Draw simulated link poses without the Isaac RTX renderer.")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--skeleton", action="store_true",
+                      help="Draw simulated link poses without the Isaac RTX renderer.")
+    view.add_argument("--mesh-data", action="store_true",
+                      help="Export USD meshes and simulated link poses to an NPZ for offline rendering.")
     args = parser.parse_args()
     args.num_envs = 1
     args.checkpoint = args.checkpoint.expanduser().resolve(strict=True)
     args.output = args.output.expanduser().resolve()
-    if args.output.suffix.lower() != ".mp4" or args.output.exists():
-        parser.error("--output must specify a new .mp4 file")
+    suffix = ".npz" if args.mesh_data else ".mp4"
+    if args.output.suffix.lower() != suffix or args.output.exists():
+        parser.error(f"--output must specify a new {suffix} file")
     return args
 
 
-def skeleton_renderer(env, speed, checkpoint_name):
+def skeleton_renderer(env, speed, checkpoint_name, control_label):
     import numpy as np
     import omni.usd
     from PIL import Image, ImageDraw, ImageFont
@@ -84,7 +88,7 @@ def skeleton_renderer(env, speed, checkpoint_name):
             draw.line([a, b], fill=color, width=9)
             draw.ellipse((b[0]-5, b[1]-5, b[0]+5, b[1]+5), fill=color)
         draw.rectangle((0, 0, 960, 88), fill="#111a29")
-        draw.text((27, 12), "UNITREE G1   |   FIXED PD", font=title, fill="#e5edf8")
+        draw.text((27, 12), f"UNITREE G1   |   {control_label}", font=title, fill="#e5edf8")
         vx = robot.data.root_lin_vel_b[0, 0].item()
         displacement = np.linalg.norm(root_pos[:2] - origin)
         draw.text((28, 53), f"Command {speed:.1f} m/s     Measured vx {vx:+.2f} m/s     "
@@ -102,8 +106,14 @@ def record(args, app):
     import isaaclab_tasks  # noqa: F401 -- registers the official G1 task
     import torch
     from rsl_rl.runners import OnPolicyRunner
+    from go2_gain.g1_env import G1GainFlatEnvCfg
+    from go2_gain.learning import GainRunner
 
     cfg, agent = restore_configs(args.checkpoint)
+    is_gain_task = isinstance(cfg, G1GainFlatEnvCfg)
+    runner_type = GainRunner if is_gain_task else OnPolicyRunner
+    gain_dim = agent["policy"].get("gain_dim", 0) if is_gain_task else 0
+    control_label = {0: "FIXED PD", 24: "LOWER-LIMB GAINS", 74: "FULL-BODY GAINS"}[gain_dim]
     configure_forward_replay(cfg, args.speed, args.duration_s)
     cfg.commands.base_velocity.debug_vis = False
     cfg.viewer.origin_type = "asset_root"
@@ -112,16 +122,41 @@ def record(args, app):
     cfg.viewer.lookat = (0.0, 0.0, -0.15)
     cfg.viewer.resolution = (960, 540)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    env = make_env(args, cfg, agent, render_mode=None if args.skeleton else "rgb_array")
+    env = make_env(args, cfg, agent, render_mode=None if args.skeleton or args.mesh_data else "rgb_array")
     try:
-        runner = OnPolicyRunner(env, agent, log_dir=None, device=args.device)
+        runner = runner_type(env, agent, log_dir=None, device=args.device)
         runner.load(str(args.checkpoint), load_optimizer=False, map_location=args.device)
         policy = runner.get_inference_policy(device=env.device)
+        frame_stride = 2
+        if args.mesh_data:
+            import numpy as np
+            from g1_mesh_scene import collect_meshes
+
+            robot = env.unwrapped.scene["robot"]
+            meshes = collect_meshes(env)
+            pos, quat, root, speed = [], [], [], []
+            with torch.inference_mode():
+                obs = env.get_observations()
+                for step in range(env.max_episode_length):
+                    if not app.is_running():
+                        raise RuntimeError("Simulator closed during recording")
+                    if step % frame_stride == 0:
+                        pos.append(robot.data.body_link_pos_w[0].cpu().numpy())
+                        quat.append(robot.data.body_link_quat_w[0].cpu().numpy())
+                        root.append(robot.data.root_pos_w[0].cpu().numpy())
+                        speed.append(robot.data.root_lin_vel_b[0, 0].item())
+                    obs, _, done, _ = env.step(policy(obs))
+                    if bool(done[0]):
+                        break
+            np.savez_compressed(args.output, **meshes, pos=pos, quat=quat, root=root, speed=speed,
+                                fps=1 / (env.unwrapped.step_dt * frame_stride),
+                                command=args.speed, checkpoint=args.checkpoint.name, control=control_label)
+            print(f"Saved {args.output} ({len(pos)} poses)", flush=True)
+            return
         if args.skeleton:
-            render = skeleton_renderer(env, args.speed, args.checkpoint.name)
+            render = skeleton_renderer(env, args.speed, args.checkpoint.name, control_label)
         else:
             render = lambda _: env.unwrapped.render()
-        frame_stride = 2
         fps = 1 / (env.unwrapped.step_dt * frame_stride)
         with TemporaryDirectory(dir=args.output.parent) as temp, torch.inference_mode():
             video = Path(temp) / args.output.name
@@ -146,7 +181,7 @@ if __name__ == "__main__":
     args = parse_args()
     from isaaclab.app import AppLauncher
 
-    launcher = AppLauncher(headless=True, enable_cameras=not args.skeleton, device=args.device)
+    launcher = AppLauncher(headless=True, enable_cameras=not (args.skeleton or args.mesh_data), device=args.device)
     try:
         record(args, launcher.app)
     finally:

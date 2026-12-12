@@ -1,0 +1,12 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy",
+  "first_update": 251,
+  "last_update": 251,
+  "recorded_updates": 1,
+  "peak_reward_iteration": 251,
+  "peak_reward": 0.16465361416339874,
+  "last_reward": 0.16465361416339874,
+  "last_episode_steps": 11.685185432434082,
+  "last_torso_contact_fraction": 0.0,
+  "sustained_collapse_window": null
+}

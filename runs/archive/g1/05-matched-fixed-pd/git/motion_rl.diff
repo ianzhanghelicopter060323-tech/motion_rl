@@ -1,0 +1,15 @@
+--- git status ---
+On branch codex/autodl-rtx-pro-6000
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	runs/g1_fixed_pd/
+	runs/g1_fixed_pd_control/
+	runs/g1_gain/
+	runs/gain-rate-test/
+	runs/go2_gain/
+	script/train_g1_from250.sh
+
+nothing added to commit but untracked files present (use "git add" to track) 
+
+
+--- git diff ---

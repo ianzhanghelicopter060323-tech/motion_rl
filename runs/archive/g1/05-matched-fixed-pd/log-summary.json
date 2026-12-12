@@ -1,0 +1,15 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707",
+  "first_update": 0,
+  "last_update": 1487,
+  "recorded_updates": 1488,
+  "peak_reward_iteration": 566,
+  "peak_reward": 29.923498153686523,
+  "last_reward": -8.645018577575684,
+  "last_episode_steps": 25.049999237060547,
+  "last_torso_contact_fraction": 1.0,
+  "sustained_collapse_window": [
+    582,
+    601
+  ]
+}
