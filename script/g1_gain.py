@@ -18,7 +18,7 @@ from gain_run import (
 SPEEDS = (0.5, 1.0)
 
 
-def alternation_weight(text):
+def nonnegative_weight(text):
     weight = float(text)
     if not math.isfinite(weight) or weight < 0:
         raise argparse.ArgumentTypeError("expected a finite nonnegative reward weight")
@@ -36,10 +36,12 @@ def parse_args():
                        help="Start a matched comparison run with full gain observations.")
     train.add_argument("--max_iterations", type=positive_int, default=3000,
                        help="Total PPO updates including those completed in the checkpoint.")
-    train.add_argument("--alternation-weight", type=alternation_weight,
+    train.add_argument("--alternation-weight", type=nonnegative_weight,
                        help="Bonus per confirmed support switch (lower-body default 0.02, 0 disables).")
     train.add_argument("--gait", choices=("progression", "phase"),
-                       help="Fresh gait experiment. Phase adds a clock and contact matching to progression.")
+                       help="Fresh gait experiment with foot progression or phase-based shaping.")
+    train.add_argument("--foot-progression-weight", type=nonnegative_weight,
+                       help="Phase experiment landing bonus (default 0; use 0.06 for the control).")
     train.add_argument("--num_envs", type=positive_int)
     train.add_argument("--seed", type=int)
     shortlist = modes.add_parser("candidates")
@@ -55,11 +57,13 @@ def parse_args():
         mode.add_argument("--output_dir", type=Path)
         mode.set_defaults(headless=True)
     args = parser.parse_args()
+    if args.mode == "train" and args.foot_progression_weight is not None and args.gait != "phase":
+        parser.error("--foot-progression-weight requires --gait phase")
     if args.mode == "train" and args.gait is not None:
         if args.resume is not None or args.fixed_pd or args.gain_scope is not None:
             parser.error("--gait starts fresh with capped lower-limb gains")
         if args.alternation_weight not in (None, 0.0):
-            parser.error("--gait uses foot progression in place of the legacy support-switch bonus")
+            parser.error("--gait disables the legacy support-switch bonus")
     return args
 
 
@@ -90,7 +94,7 @@ def train(args):
         agent = runner_config(action_cfg)
 
     if args.gait is not None:
-        configure_gait(cfg, args.gait)
+        configure_gait(cfg, args.gait, args.foot_progression_weight)
     weight = configure_alternation(cfg, 0.0 if args.gait is not None else args.alternation_weight)
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
@@ -101,9 +105,17 @@ def train(args):
     directory = new_directory(args.output_dir, default_parent)
     cfg.log_dir = str(directory)
     save_configs(directory, cfg, agent)
+    progression = getattr(cfg.rewards, "foot_progression", None)
+    clearance = getattr(cfg.rewards, "swing_clearance_error", None)
+    phase = getattr(cfg.rewards, "phase_contact_match", None)
     save_json(directory / "run.json", {
         "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
         "gait": getattr(cfg, "gait", None), "alternation_weight": weight,
+        "foot_progression_weight": progression.weight if progression is not None else None,
+        "swing_clearance_target_m": clearance.params.get("target_height", 0.05) if clearance is not None else None,
+        "phase_contact_reduction": (
+            "sum" if phase.params.get("sum_feet", False) else "mean"
+        ) if phase is not None else None,
         "kp_step": action_cfg.kp_step, "kd_step": action_cfg.kd_step,
         "gain_scope": scope, "full_gain_observation": action_cfg.full_gain_observation,
         "seed": args.seed, "num_envs": args.num_envs,

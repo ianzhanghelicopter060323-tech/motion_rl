@@ -51,13 +51,13 @@ def foot_progression(env):
     return (landing * score).sum(dim=1) / env.step_dt
 
 
-def swing_clearance_error(env):
+def swing_clearance_error(env, target_height=CLEARANCE_TARGET):
     term, sensor, _, position, contact, _, speed = foot_state(env)
     swing = ~contact & contact.flip((1,)) & (speed[:, None] > MIN_WALK_SPEED)
     elapsed = sensor.data.current_air_time[:, term.foot_ids]
     # Use the planted ankle as the height reference on flat ground.
     relative_z = position[..., 2] - position.flip((1,))[..., 2]
-    target = CLEARANCE_TARGET * (elapsed / 0.15).clamp(max=1)
+    target = target_height * (elapsed / 0.15).clamp(max=1)
     return (swing * (relative_z - target).square()).sum(dim=1)
 
 
@@ -70,9 +70,11 @@ def phase_observation(env):
     return torch.stack((angle.sin(), angle.cos()), dim=1)
 
 
-def phase_contact_match(env):
+def phase_contact_match(env, sum_feet=False):
     _, _, _, _, contact, _, speed = foot_state(env)
     phase = gait_phase(env)
     leg_phase = torch.stack((phase, (phase + 0.5).remainder(1.0)), dim=1)
     expected_contact = leg_phase < STANCE_FRACTION
-    return (contact == expected_contact).float().mean(dim=1) * (speed > MIN_WALK_SPEED)
+    matches = (contact == expected_contact).float()
+    score = matches.sum(dim=1) if sum_feet else matches.mean(dim=1)
+    return score * (speed > MIN_WALK_SPEED)

@@ -36,7 +36,7 @@ bash script/train_g1_gait.sh A
 bash script/train_g1_gait.sh B
 ```
 
-A 在落脚经过至少 80 ms 腾空、且另一只脚已着地时，按新落脚沿指令方向领先的距离发奖。领先从 5 cm 起计，在 20 cm 封顶，每次最高 0.06。摆动踝相对支撑踝的抬高目标在 150 ms 内升到 5 cm，平方误差权重为 -20。两组沿用支撑脚防滑项。B 在 A 基础上加入 0.8 s 步态时钟、0.5 周期左右相位差、55% 支撑相和相位接触匹配奖励，匹配权重为 0.18。相位的正弦和余弦进入策略、历史和价值观测。[Unitree G1 相位与接触示例](https://github.com/unitreerobotics/unitree_rl_gym/blob/main/legged_gym/envs/g1/g1_env.py)
+A 的落脚前移权重为 0.06，摆动踝相对支撑踝的抬高目标在 150 ms 内升到 5 cm。B 使用 8 cm 相对抬高目标，默认将落脚前移权重设为 0，可加 `--foot-progression-weight 0.06` 跑对照。B 使用 0.8 s 步态时钟、0.5 周期左右相位差、55% 支撑相，并对两脚的接触匹配分数求和，权重为 0.18。相位的正弦和余弦进入策略、历史和价值观测。两组的抬高误差权重均为 −20，并沿用支撑脚防滑项。[Unitree G1 相位与接触示例](https://github.com/unitreerobotics/unitree_rl_gym/blob/main/legged_gym/envs/g1/g1_env.py)
 
 脚本会创建独立运行目录并记录 `gait` 模式。可用 `--num_envs`、`--max_iterations` 和 `--output_dir` 做短测。回放为两组输出相同的完成率、速度误差和步态统计，新增 `foot_overtake_rate` 和 `mean_overtake_lead_m`。步态指标应结合完成率与跟踪误差比较。
 

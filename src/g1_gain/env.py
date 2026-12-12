@@ -60,12 +60,20 @@ def configure_alternation(cfg, weight=None):
     cfg.rewards.feet_alternation = RewTerm(func=feet_alternation, weight=weight)
     return weight
 
-def configure_gait(cfg, mode):
+def configure_gait(cfg, mode, foot_progression_weight=None):
     """Apply the chosen gait experiment to a fresh task configuration."""
     cfg.gait = mode
-    cfg.rewards.foot_progression = RewTerm(func=foot_progression, weight=0.06)
-    cfg.rewards.swing_clearance_error = RewTerm(func=swing_clearance_error, weight=-20.0)
-    if mode == "phase":
-        cfg.rewards.phase_contact_match = RewTerm(func=phase_contact_match, weight=0.18)
+    phase = mode == "phase"
+    if foot_progression_weight is None:
+        foot_progression_weight = 0.0 if phase else 0.06
+    clearance = 0.08 if phase else 0.05
+    cfg.rewards.foot_progression = RewTerm(func=foot_progression, weight=foot_progression_weight)
+    cfg.rewards.swing_clearance_error = RewTerm(
+        func=swing_clearance_error, weight=-20.0, params={"target_height": clearance},
+    )
+    if phase:
+        cfg.rewards.phase_contact_match = RewTerm(
+            func=phase_contact_match, weight=0.18, params={"sum_feet": True},
+        )
         for group in (cfg.observations.policy, cfg.observations.history, cfg.observations.critic):
             group.gait_phase = ObsTerm(func=phase_observation)
