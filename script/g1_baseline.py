@@ -101,16 +101,20 @@ def sample_forward_speed(env):
     return vx.new_zeros(vx.shape)
 
 
-def configure_forward_replay(cfg, speed, duration_s):
-    cfg.observations.policy.enable_corruption = False
-    cfg.episode_length_s = duration_s
+def configure_forward_command(cfg, speed):
     cmd = cfg.commands.base_velocity
     cmd.heading_command = False
     cmd.ranges.heading = None
     cmd.rel_standing_envs = cmd.rel_heading_envs = 0.0
     cmd.ranges.lin_vel_x = (speed, speed)
     cmd.ranges.lin_vel_y = cmd.ranges.ang_vel_z = (0.0, 0.0)
-    cmd.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)
+
+
+def configure_forward_replay(cfg, speed, duration_s):
+    configure_forward_command(cfg, speed)
+    cfg.observations.policy.enable_corruption = False
+    cfg.episode_length_s = duration_s
+    cfg.commands.base_velocity.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)
 
 
 def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_func=sample_forward_speed):

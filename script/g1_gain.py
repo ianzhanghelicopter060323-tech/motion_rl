@@ -10,7 +10,7 @@ from importlib.metadata import version
 from pathlib import Path
 from statistics import median, quantiles
 
-from g1_baseline import TASK, evaluate_speed, make_env
+from g1_baseline import TASK, configure_forward_command, evaluate_speed, make_env
 from gain_run import (
     ROOT, launch, new_directory, positive_float, positive_int, restore_configs, save_configs, save_json,
 )
@@ -42,13 +42,19 @@ def parse_args():
                        help="Fresh gait experiment with foot progression or phase-based shaping.")
     train.add_argument("--foot-progression-weight", type=nonnegative_weight,
                        help="Phase experiment landing bonus (default 0; use 0.06 for the control).")
+    train.add_argument("--tracking-speed", type=positive_float,
+                       help="Fix the forward velocity command in m/s.")
+    train.add_argument("--preflight", action="store_true",
+                       help="Check the command and one simulation step without updating PPO.")
     train.add_argument("--num_envs", type=positive_int)
     train.add_argument("--seed", type=int)
     shortlist = modes.add_parser("candidates")
     shortlist.add_argument("--run_dir", type=Path, required=True)
     review = modes.add_parser("evaluate")
     review.add_argument("--checkpoint", nargs="+", type=Path, required=True)
-    review.add_argument("--max-rmse", nargs=2, type=positive_float, metavar=("AT_0.5", "AT_1.0"),
+    review.add_argument("--speeds", nargs="+", type=positive_float, default=SPEEDS,
+                        help="Forward commands in m/s (default: 0.5 1.0).")
+    review.add_argument("--max-rmse", nargs="+", type=positive_float, metavar="LIMIT",
                         help="Per-speed acceptance thresholds in m/s, set before evaluation.")
     review.add_argument("--num_envs", type=positive_int, default=32)
     review.add_argument("--seed", type=int, default=42)
@@ -57,6 +63,14 @@ def parse_args():
         mode.add_argument("--output_dir", type=Path)
         mode.set_defaults(headless=True)
     args = parser.parse_args()
+    if args.mode == "evaluate":
+        if len(set(args.speeds)) != len(args.speeds):
+            parser.error("--speeds must be distinct")
+        if args.max_rmse is not None and len(args.max_rmse) != len(args.speeds):
+            parser.error("--max-rmse requires one limit per requested speed")
+    if args.mode == "train" and args.gait is None:
+        if args.resume is None and not args.fixed_pd and args.gain_scope is None and args.alternation_weight is None:
+            args.gait = "phase"
     if args.mode == "train" and args.foot_progression_weight is not None and args.gait != "phase":
         parser.error("--foot-progression-weight requires --gait phase")
     if args.mode == "train" and args.gait is not None:
@@ -97,6 +111,8 @@ def train(args):
     if args.gait is not None:
         configure_gait(cfg, args.gait, args.foot_progression_weight)
     weight = configure_alternation(cfg, 0.0 if args.gait is not None else args.alternation_weight)
+    if args.tracking_speed is not None:
+        configure_forward_command(cfg, args.tracking_speed)
     args.num_envs = cfg.scene.num_envs if args.num_envs is None else args.num_envs
     args.seed = cfg.seed if args.seed is None else args.seed
     cfg.scene.num_envs, cfg.seed, cfg.sim.device = args.num_envs, args.seed, args.device
@@ -110,6 +126,7 @@ def train(args):
     clearance = getattr(cfg.rewards, "swing_clearance_error", None)
     phase = getattr(cfg.rewards, "phase_contact_match", None)
     save_json(directory / "run.json", {
+        "forward_command_range_m_s": cfg.commands.base_velocity.ranges.lin_vel_x,
         "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
         "gait": getattr(cfg, "gait", None), "alternation_weight": weight,
         "foot_progression_weight": progression.weight if progression is not None else None,
@@ -132,6 +149,21 @@ def train(args):
         if args.resume:
             runner.load(str(args.resume), load_optimizer=True, map_location=args.device)
             runner.current_learning_iteration += 1
+        if args.preflight:
+            import torch
+
+            with torch.inference_mode():
+                actions = runner.get_inference_policy()(env.get_observations())
+                obs, rewards, _, _ = env.step(actions)
+                if not all(torch.isfinite(value).all().item() for value in (actions, rewards, *obs.values())):
+                    raise RuntimeError("G1 preflight produced non-finite output")
+                if args.tracking_speed is not None:
+                    command = env.unwrapped.command_manager.get_command("base_velocity")
+                    expected = command.new_tensor([args.tracking_speed, 0.0, 0.0]).expand_as(command)
+                    torch.testing.assert_close(command, expected)
+            print(f"G1 preflight passed: {args.num_envs} environments, forward range "
+                  f"{cfg.commands.base_velocity.ranges.lin_vel_x} m/s", flush=True)
+            return
         first = runner.current_learning_iteration
         remaining = args.max_iterations - first
         if remaining < 1:
@@ -223,7 +255,7 @@ def evaluate(args, app):
         if type(cfg) is not G1GainFlatEnvCfg:
             raise ValueError(f"Expected a checkpoint from g1_gain.sh: {checkpoint}")
         results = []
-        for speed in SPEEDS:
+        for speed in args.speeds:
             if i or results:
                 create_new_stage()
             trace = directory / f"{i + 1}_{checkpoint.stem}_{speed}_mps.csv"
@@ -239,7 +271,7 @@ def evaluate(args, app):
         print(candidate, flush=True)
         save_json(directory / "summary.json", {
             "num_envs": args.num_envs, "seed": args.seed, "duration_s": 20.0,
-            "max_rmse_m_s": args.max_rmse, "candidates": summary,
+            "speeds_m_s": args.speeds, "max_rmse_m_s": args.max_rmse, "candidates": summary,
         })
     if args.max_rmse is not None:
         first = next((item["checkpoint"] for item in summary if item["passed"]), None)

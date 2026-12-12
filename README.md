@@ -29,7 +29,7 @@ bash script/train_g1_from200.sh --alternation-weight 0     # 原奖励对照
 
 ### 从零训练 G1 步态 A / B
 
-在 4090 的仓库根目录启动任一组。两组均采用下肢位置与 PD 增益联合训练，默认 2048 个环境、种子 42、累计 3000 次 PPO 更新。
+在 4090 的仓库根目录启动任一组。下肢位置与 PD 增益联合训练从零启动时默认采用 B，显式对照入口仍使用 A 或 B。默认 2048 个环境、种子 42、累计 3000 次 PPO 更新。
 
 ```bash
 bash script/train_g1_gait.sh A
@@ -39,6 +39,16 @@ bash script/train_g1_gait.sh B
 A 的落脚前移权重为 0.06，摆动踝相对支撑踝的抬高目标在 150 ms 内升到 5 cm。B 使用 8 cm 相对抬高目标，默认将落脚前移权重设为 0，可加 `--foot-progression-weight 0.06` 跑对照。B 使用 0.8 s 步态时钟、0.5 周期左右相位差、55% 支撑相，并对两脚的接触匹配分数求和，权重为 0.18。相位的正弦和余弦进入策略、历史和价值观测。两组的抬高误差权重均为 −20，并沿用支撑脚防滑项。[Unitree G1 相位与接触示例](https://github.com/unitreerobotics/unitree_rl_gym/blob/main/legged_gym/envs/g1/g1_env.py)
 
 脚本会创建独立运行目录并记录 `gait` 模式。可用 `--num_envs`、`--max_iterations` 和 `--output_dir` 做短测。回放为两组输出相同的完成率、速度误差和步态统计，新增 `foot_overtake_rate` 和 `mean_overtake_lead_m`。步态指标应结合完成率与跟踪误差比较。
+
+### G1 固定 2.0 m/s 直行追踪
+
+`bash script/train_g1_speed2.sh` 使用默认相位步态从零训练。前向速度指令固定为 2.0 m/s，侧向速度和偏航角速度均为 0。训练保留原平地速度跟踪奖励，输出位于 `motion_ws/runs/g1_gain/tracking_2ms_*`。可选 `--resume` 会加载指定 checkpoint 的策略、优化器和步态设置，再应用新的速度指令。`--preflight --num_envs 32` 检查指令和一次仿真步，跳过 PPO 更新。
+
+训练后可以单独评价 2.0 m/s，也可为 `--speeds` 传入多档速度。默认评估档位仍为 0.5 和 1.0 m/s。
+
+```bash
+bash lets_go.sh -- bash script/g1_gain.sh evaluate --checkpoint /path/to/model.pt --speeds 2.0
+```
 
 ## AutoDL RTX PRO 6000 上的 G1 固定 PD 基线
 
