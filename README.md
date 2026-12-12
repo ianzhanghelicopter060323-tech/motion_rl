@@ -2,10 +2,9 @@
 
 ## AutoDL RTX 4090 上训练 G1 联合运动策略
 
-从当前服务器检出的仓库运行。默认开启固定指令缩放和速度自适应相位，采用影子早停。正常结束或确认性能早停后，训练环境退出，随后在独立 Isaac Sim 进程筛选全部有效 checkpoint，再对前五名做完整评估。
+在服务器上已经同步到本版本的仓库根目录运行。默认开启固定指令缩放和速度自适应相位，采用影子早停。正常结束或确认性能早停后，训练环境退出，随后在独立 Isaac Sim 进程筛选全部有效 checkpoint，再对前五名做完整评估。
 
 ```bash
-cd ~/autodl-tmp/motion_ws/repos/motion_rl
 run="$HOME/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_$(date +%Y%m%d-%H%M%S)"
 bash lets_go.sh -- bash script/g1_gain.sh train --joint-motion \
   --seed 42 --num_envs 2048 --max_iterations 3000 --output_dir "$run"
