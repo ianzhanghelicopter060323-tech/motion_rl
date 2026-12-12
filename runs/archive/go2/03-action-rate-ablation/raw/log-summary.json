@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/runs/action-rate-ablation/20261210-170646/raw.log",
+  "iterations": 250,
+  "first": 751,
+  "last": 1000,
+  "peak_iteration": 811,
+  "peak_reward": 49.9,
+  "minimum_iteration": 751,
+  "minimum_reward": -0.08
+}

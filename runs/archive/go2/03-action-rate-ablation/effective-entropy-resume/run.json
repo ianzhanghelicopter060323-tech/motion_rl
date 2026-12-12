@@ -1,0 +1,30 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "argv": [
+    "script/train_gain.py",
+    "--headless",
+    "--resume",
+    "/root/autodl-tmp/motion_ws/runs/action-rate-ablation/20261210-170646/effective/model_1000.pt",
+    "--action-rate",
+    "effective",
+    "--num_envs",
+    "2048",
+    "--seed",
+    "42",
+    "--max_iterations",
+    "3000",
+    "--log_dir",
+    "/root/autodl-tmp/motion_ws/runs/go2_gain/seed42-effective-20261210-191535"
+  ],
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "action_rate": "effective",
+  "resume": "/root/autodl-tmp/motion_ws/runs/action-rate-ablation/20261210-170646/effective/model_1000.pt"
+}

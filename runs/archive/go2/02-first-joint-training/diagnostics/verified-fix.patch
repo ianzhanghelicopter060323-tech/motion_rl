@@ -1,0 +1,260 @@
+diff --git a/README.md b/README.md
+index b276000..fc87b2e 100644
+--- a/README.md
++++ b/README.md
+@@ -81,3 +81,9 @@ python script/plot_gain.py runs/go2_eval/seed42/speed_2.0/joint_trace.csv
+ ~~~
+ 
+ 图像默认写到 CSV 同目录的 joint_trace.png。CPU 测试从相邻的 ../IsaacLab 加载真实 v2.3.0 电机源码；源码在其他目录时请设置 ISAACLAB_PATH。续训恢复模型、归一化统计、优化器与迭代编号，重新初始化仿真场景。
++
++### PPO 概率一致性故障
++
++若训练日志出现 PPO_RATIO_DIAGNOSTICS，该行记录首个 minibatch 里偏差最大的样本，包括采样时和更新前重算的对数概率、动作均值与标准差、原始及归一化观测的幅度和非有限值计数。训练会保留 Python traceback 并返回非零状态。日志里的 env 错误或回合终止指标用于描述环境，程序退出要结合 traceback 和 checkpoint 编号判断。
++
++Go2 首轮曾遇到千万量级的有限观测与动作，使同一网络以不同批大小计算时产生足以改变概率比的 FP32 舍入差。Actor 与 Critic 的归一化输入现限于 ±10，关节位置目标限制在 Go2 的软关节限位内。PPO 继续保存原始采样，概率一致性阈值仍为 0.03。断点可加载原 checkpoint 的网络和优化器。
+diff --git a/script/train_gain.py b/script/train_gain.py
+index 3941815..0c698bb 100644
+--- a/script/train_gain.py
++++ b/script/train_gain.py
+@@ -2,6 +2,7 @@
+ 
+ import argparse
+ import sys
++import traceback
+ from importlib import metadata
+ from pathlib import Path
+ 
+@@ -78,5 +79,10 @@ if __name__ == "__main__":
+     launcher = launch(args)
+     try:
+         train(args)
+-    finally:
++    except Exception:
++        # Kit can exit the process during app.close(), hiding the exception and status.
++        traceback.print_exc()
++        sys.stderr.flush()
++        sys.exit(1)
++    else:
+         launcher.app.close()
+diff --git a/src/go2_gain/action.py b/src/go2_gain/action.py
+index 698ebca..05fadba 100644
+--- a/src/go2_gain/action.py
++++ b/src/go2_gain/action.py
+@@ -77,7 +77,8 @@ class JointGainAction(ActionTerm):
+             self.cfg.pos_scale, self.cfg.gain_scale, self.cfg.kp_range, self.cfg.kd_range,
+         )
+         self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(1))
+-        self.q_ref.copy_(q_ref)
++        q_lower, q_upper = self._asset.data.soft_joint_pos_limits.unbind(dim=-1)
++        self.q_ref.copy_(q_ref.clamp(min=q_lower, max=q_upper))
+         self.kp.copy_(kp)
+         self.kd.copy_(kd)
+         self.motor.stiffness.copy_(kp)
+diff --git a/src/go2_gain/learning.py b/src/go2_gain/learning.py
+index 11de9f6..01e6307 100644
+--- a/src/go2_gain/learning.py
++++ b/src/go2_gain/learning.py
+@@ -1,5 +1,8 @@
+ """Single-device GainAdaptor training for rsl-rl-lib 3.0.1."""
+ 
++import json
++import sys
++
+ import torch
+ from torch import nn
+ from torch.distributions import Normal
+@@ -8,6 +11,8 @@ from rsl_rl.algorithms import PPO
+ from rsl_rl.networks import EmpiricalNormalization, MLP
+ from rsl_rl.runners import OnPolicyRunner
+ 
++NORMALIZED_OBS_LIMIT = 10.0
++
+ 
+ def runner_config():
+     """Return fresh settings suitable for JSON logging alongside the checkpoint."""
+@@ -68,13 +73,16 @@ class DualActorCritic(nn.Module):
+         self.distribution = None
+ 
+     def policy_outputs(self, obs):
+-        history = self.frame_norm(obs["history"]).flatten(1)
++        history = self.normalize_frames(obs["history"]).flatten(1)
+         estimated = self.estimator(history)
+         velocity, mean, log_variance = estimated.split((3, self.latent_dim, self.latent_dim), dim=-1)
+-        features = torch.cat((self.frame_norm(obs["policy"]), velocity, mean), dim=-1)
++        features = torch.cat((self.normalize_frames(obs["policy"]), velocity, mean), dim=-1)
+         action_mean = torch.cat((self.position_actor(features), self.gain_actor(features)), dim=-1)
+         return action_mean, velocity, mean, log_variance
+ 
++    def normalize_frames(self, frames):
++        return self.frame_norm(frames).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
++
+     def update_distribution(self, action_mean):
+         self.distribution = Normal(action_mean, self.log_std.exp(), validate_args=False)
+ 
+@@ -86,7 +94,8 @@ class DualActorCritic(nn.Module):
+         return self.policy_outputs(obs)[0]
+ 
+     def evaluate(self, obs, **kwargs):
+-        return self.critic(self.critic_norm(obs["critic"]))
++        critic = self.critic_norm(obs["critic"]).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
++        return self.critic(critic)
+ 
+     def get_actions_log_prob(self, actions):
+         return self.distribution.log_prob(actions).sum(-1)
+@@ -131,13 +140,15 @@ class GainPPO(PPO):
+     def update(self):
+         sums = {}
+         batches = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
+-        for index, (obs, actions, old_value, advantage, returns, old_logp, *_) in enumerate(batches):
++        for index, (obs, actions, old_value, advantage, returns, old_logp, old_mean, old_std, *_) in enumerate(batches):
+             mean, velocity, latent, logvar = self.policy.policy_outputs(obs)
+             self.policy.update_distribution(mean)
+-            ratio = (self.policy.get_actions_log_prob(actions) - old_logp.squeeze(-1)).exp()
++            logp = self.policy.get_actions_log_prob(actions)
++            ratio = (logp - old_logp.squeeze(-1)).exp()
+             if index == 0:
+                 ratio_error = (ratio.detach() - 1).abs().max().item()
+                 if not 0 <= ratio_error <= 0.03:
++                    self.report_ratio_failure(obs, actions, old_logp, old_mean, old_std, logp, ratio)
+                     raise RuntimeError(f"PPO action probability changed before update: max |ratio-1|={ratio_error}")
+             advantage = advantage.squeeze(-1)
+             bounded_ratio = ratio.clamp(1 - self.clip_param, 1 + self.clip_param)
+@@ -174,6 +185,47 @@ class GainPPO(PPO):
+         metrics["initial_ratio_max_error"] = ratio_error
+         return metrics
+ 
++    @torch.no_grad()
++    def report_ratio_failure(self, obs, actions, old_logp, old_mean, old_std, logp, ratio):
++        error = (ratio - 1).abs().nan_to_num(nan=float("inf"))
++        row = int(error.argmax())
++        sample = obs[row:row + 1]
++        action = actions[row]
++        archived = Normal(old_mean[row], old_std[row], validate_args=False)
++        single_mean = self.policy.policy_outputs(sample)[0][0]
++        single = Normal(single_mean, self.policy.action_std[row], validate_args=False)
++
++        def summary(tensor):
++            finite = tensor.isfinite()
++            return {
++                "max_abs_finite": tensor.masked_fill(~finite, 0).abs().max().item(),
++                "nonfinite": int((~finite).sum()),
++            }
++
++        diagnostics = {
++            "sample_index": row,
++            "ratio": ratio[row].item(),
++            "old_log_prob": old_logp[row].item(),
++            "new_log_prob": logp[row].item(),
++            "archived_gaussian_log_prob": archived.log_prob(action).sum().item(),
++            "single_sample_log_prob": single.log_prob(action).sum().item(),
++            "matmul_precision": torch.get_float32_matmul_precision(),
++            "action": summary(action),
++            "old_mean": summary(old_mean[row]),
++            "new_mean": summary(self.policy.action_mean[row]),
++            "mean_change": summary(self.policy.action_mean[row] - old_mean[row]),
++            "old_std": summary(old_std[row]),
++            "new_std": summary(self.policy.action_std[row]),
++            "observations": {
++                name: {
++                    "raw": summary(sample[name]),
++                    "normalized": summary(self.policy.frame_norm(sample[name])),
++                }
++                for name in ("policy", "history")
++            },
++        }
++        print(f"PPO_RATIO_DIAGNOSTICS {json.dumps(diagnostics)}", file=sys.stderr, flush=True)
++
+     @staticmethod
+     def gradient_norm(module):
+         return torch.stack([p.grad.norm() for p in module.parameters()]).norm()
+diff --git a/tests/test_actuator_path.py b/tests/test_actuator_path.py
+index 64be7b3..74391bd 100644
+--- a/tests/test_actuator_path.py
++++ b/tests/test_actuator_path.py
+@@ -64,8 +64,11 @@ class ActuatorPathTest(unittest.TestCase):
+         motor, stock = action.MeasuredDCMotor(*args), stock_motor(*args)
+         q = torch.zeros(2, 12)
+         zeros = torch.zeros_like(q)
++        joint_limits = torch.stack((q - 2, q + 2), dim=-1)
++        joint_limits[1, 7] = torch.tensor([-1.0, 1.8])
+         robot = SimpleNamespace(
+-            data=SimpleNamespace(default_joint_pos=q.clone(), root_lin_vel_b=torch.ones(2, 3)),
++            data=SimpleNamespace(default_joint_pos=q.clone(), root_lin_vel_b=torch.ones(2, 3),
++                                 soft_joint_pos_limits=joint_limits),
+             joint_names=names, num_joints=12, actuators={"base_legs": motor},
+         )
+         robot.set_joint_position_target = lambda target: setattr(robot, "target", target.clone())
+@@ -88,8 +91,12 @@ class ActuatorPathTest(unittest.TestCase):
+         # Change P and D in different rows/joints. Force saturation in another joint.
+         raw[0, 13] = 2
+         raw[1, 26] = 2
+-        raw[1, 7] = 20
++        raw[0, 8] = -1e7
++        raw[1, 7] = 1e7
+         term.process_actions(raw)
++        torch.testing.assert_close(term.raw_actions, raw)
++        self.assertAlmostEqual(term.q_ref[0, 8].item(), -2.0)
++        self.assertAlmostEqual(term.q_ref[1, 7].item(), 1.8)
+         powers, torques = [], []
+         for velocity in (1., 10.):
+             dq.fill_(velocity)
+diff --git a/tests/test_learning.py b/tests/test_learning.py
+index 01ca278..14f87dc 100644
+--- a/tests/test_learning.py
++++ b/tests/test_learning.py
+@@ -28,6 +28,42 @@ class SyntheticEnv:
+ 
+ 
+ class LearningTest(unittest.TestCase):
++    def test_large_observations_are_clipped_before_the_networks(self):
++        env = SyntheticEnv()
++        policy = GainRunner(env, runner_config(), None, "cpu").alg.policy
++        obs = env.get_observations()
++        for key in ("policy", "history", "critic"):
++            obs[key].fill_(1e8)
++            obs[key][..., 0] = -1e8
++
++        seen = {}
++
++        def capture(name):
++            def record(module, args):
++                seen[name] = args[0].clone()
++            return record
++
++        handles = [
++            network.register_forward_pre_hook(capture(name))
++            for name, network in (
++                ("history", policy.estimator),
++                ("policy", policy.position_actor),
++                ("critic", policy.critic),
++            )
++        ]
++        try:
++            with torch.no_grad():
++                self.assertTrue(torch.isfinite(policy.act_inference(obs)).all())
++                self.assertTrue(torch.isfinite(policy.evaluate(obs)).all())
++        finally:
++            for handle in handles:
++                handle.remove()
++
++        for key, observed in seen.items():
++            raw = obs[key].flatten(1)
++            # Actor features append estimator outputs after the normalized policy frame.
++            torch.testing.assert_close(observed[:, :raw.shape[1]], raw.sign() * 10)
++
+     def test_ppo_and_reload(self):
+         torch.manual_seed(42)
+         cfg = runner_config()
+@@ -64,6 +100,12 @@ class LearningTest(unittest.TestCase):
+             torch.testing.assert_close(runner2.get_inference_policy()(inference_obs), reference, rtol=0, atol=0)
+             self.assertGreater(len(runner2.alg.optimizer.state), 0)
+             self.assertEqual(runner2.alg.policy.frame_norm.count.item(), 32)
++            runner2.writer = Mock()
++            runner2.logger_type = "tensorboard"
++            runner2.current_learning_iteration += 1
++            runner2.learn(1)
++            self.assertTrue((Path(temp) / "model_1.pt").is_file())
++            self.assertEqual(runner2.alg.policy.frame_norm.count.item(), 64)
+ 
+ 
+ if __name__ == "__main__":

@@ -1,0 +1,34 @@
+{
+  "task": "MotionRL-Go2-Gain-Flat-v0",
+  "argv": [
+    "script/train_gain.py",
+    "--headless",
+    "--resume",
+    "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-executed-observation-20261210-202747.LKBjZN/model_550.pt",
+    "--max_iterations",
+    "3000",
+    "--entropy-coef",
+    "0",
+    "--action-rate",
+    "effective",
+    "--previous-action",
+    "executed",
+    "--log_dir",
+    "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/uncapped",
+    "--no-gain-rate-limit"
+  ],
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "action_rate": "effective",
+  "previous_action": "executed",
+  "gain_rate_limit": null,
+  "entropy_coef": 0.0,
+  "resume": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-executed-observation-20261210-202747.LKBjZN/model_550.pt"
+}

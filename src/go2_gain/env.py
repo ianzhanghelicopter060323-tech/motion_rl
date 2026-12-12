@@ -10,11 +10,12 @@ from isaaclab.utils import configclass
 from isaaclab_tasks.manager_based.locomotion.velocity import mdp
 from isaaclab_tasks.manager_based.locomotion.velocity.config.go2.flat_env_cfg import UnitreeGo2FlatEnvCfg
 
-from .action import JointGainAction, MeasuredDCMotor, joint_power
+from .action import JointGainAction, MeasuredDCMotor, joint_power, last_executed_action
 from .rewards import effective_action_rate
 
 
 ACTION_RATE_FUNCTIONS = {"effective": effective_action_rate, "raw": mdp.action_rate_l2}
+PREVIOUS_ACTION_FUNCTIONS = {"raw": mdp.last_action, "executed": last_executed_action}
 
 
 @configclass
@@ -25,6 +26,7 @@ class JointGainActionCfg(ActionTermCfg):
     gain_scale: float = 0.5
     kp_range: tuple[float, float] = (1.0, 60.0)
     kd_range: tuple[float, float] = (0.05, 4.0)
+    gain_rate_limit: tuple[float, float] | None = None
 
 
 @configclass
@@ -39,7 +41,7 @@ class PolicyObs(ObservationGroupCfg):
     command = ObsTerm(func=mdp.generated_commands, params={"command_name": "base_velocity"})
     q = ObsTerm(func=mdp.joint_pos_rel)
     dq = ObsTerm(func=mdp.joint_vel_rel)
-    previous_action = ObsTerm(func=mdp.last_action)
+    previous_action = ObsTerm(func=last_executed_action)
 
 
 @configclass
@@ -115,6 +117,20 @@ def configure_action_rate(cfg, mode=None):
     if mode is not None:
         term.func = ACTION_RATE_FUNCTIONS[mode]
     return next((name for name, func in ACTION_RATE_FUNCTIONS.items() if term.func is func), "custom")
+
+
+def configure_previous_action(cfg, mode=None):
+    """Use the same previous-action source for current, history, and critic inputs."""
+    terms = [group.previous_action for group in (
+        cfg.observations.policy, cfg.observations.history, cfg.observations.critic,
+    )]
+    if mode is not None:
+        for term in terms:
+            term.func = PREVIOUS_ACTION_FUNCTIONS[mode]
+    return next((
+        name for name, func in PREVIOUS_ACTION_FUNCTIONS.items()
+        if all(term.func is func for term in terms)
+    ), "custom")
 
 
 def configure_evaluation(cfg, speed: float, duration_s: float):

@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/capped.log",
+  "iterations": 2050,
+  "first": 551,
+  "last": 2600,
+  "peak_iteration": 615,
+  "peak_reward": 84.06,
+  "minimum_iteration": 2135,
+  "minimum_reward": -74.99
+}

@@ -1,5 +1,93 @@
 # Go2 平地步态与 PD 增益联合训练
 
+## AutoDL RTX 4090 上续训 G1
+
+在仓库根目录执行 `bash script/train_g1_from200.sh`。脚本自动激活
+`/root/autodl-tmp/motion_ws/env`，使用无头 NVIDIA Vulkan ICD，并从
+`/root/autodl-tmp/motion_ws/checkpoints/g1/lower-gain-first-3000/model_200.pt`
+恢复下肢增益训练。保留 checkpoint 同级的 `params/`。默认使用 2048 个环境，
+训练到累计 3000 次 PPO 更新，每次在 `motion_ws/runs/g1_gain/` 下建立独立目录。
+
+使用 `MOTION_RL_G1_CHECKPOINT` 指向另一份兼容模型，也可传入
+`--num_envs`、`--max_iterations` 或 `--output_dir`。执行 `bash lets_go.sh` 可进入
+交互训练 Shell，执行 `bash lets_go.sh -- <命令>` 可在同一环境运行单条命令。
+4090 使用 `motion_ws/cache/isaac-assets/g1_minimal.usd` 中的本地资产，
+也可通过 `MOTION_RL_G1_USD` 指定兼容的 G1 USD。
+
+## AutoDL RTX PRO 6000 上的 G1 固定 PD 基线
+
+克隆 5090 实例后沿用 `motion_ws/env`、同级 IsaacLab v2.3.0 工作树和 NVIDIA 无头 Vulkan ICD。进入训练 Shell 后先运行预检。预检初始化 2048 个官方 G1 平地环境，执行一次策略推理和仿真步，然后退出。
+
+```bash
+bash lets_go.sh
+bash script/check_autodl_pro6000.sh
+bash script/g1_baseline.sh train --max_iterations 200 --output_dir runs/g1_fixed_pd/pro6000_baseline_200
+```
+
+训练输出目录需要尚未创建或为空。评测使用同一 checkpoint 跑 0.5 和 1.0 m/s 两档直行。
+
+```bash
+bash script/g1_baseline.sh evaluate --checkpoint runs/g1_fixed_pd/pro6000_baseline_200/model_199.pt
+```
+
+## G1 零熵联合训练
+
+从随机初始化开始，沿用 Go2 零熵组的 PPO 配置、五帧状态估计器和双 Actor。G1 策略输出 37 维关节位置和 24 维下肢增益偏移。髋、膝、踝的增益以原生隐式 PD 为中心，限制在各自原生值的 0.5–1.5 倍，每策略步的 `Kp/Kd` 变化上限为 1.0/0.1。保留 G1 平地任务的指令和跌倒条件。动作变化惩罚使用实际执行动作，另加入增益变化惩罚。
+
+在 `bash lets_go.sh` 启动的环境里先做一次 32 环境的 PPO 冒烟，再启动正式训练。正式训练默认 2,048 个环境、种子 42，每 50 轮保存一次。
+
+```bash
+bash script/g1_gain.sh train --num_envs 32 --max_iterations 1
+run=runs/g1_gain/zero_entropy_3000
+bash script/g1_gain.sh train --max_iterations 3000 --output_dir "$run"
+bash script/g1_gain.sh candidates --run_dir "$run"
+```
+
+候选脚本用 50 轮滑动回报中位数寻找持续约 100 轮的高台，给出高台前段的 2–3 个 checkpoint，并排除躯干触地终止率中位数上升超过 5 个百分点的窗口。把输出的模型路径交给回放脚本。以下 checkpoint 轮次和两档 RMSE 上限为示例，实验前应确定上限。回放写出各档的汇总和实际速度时序，并报告双档均通过的最早候选。
+
+```bash
+bash script/g1_gain.sh evaluate --checkpoint "$run/model_600.pt" "$run/model_650.pt" \
+  --max-rmse 0.20 0.30
+```
+
+用通过回放的联合训练 checkpoint 续训。保留原 checkpoint 同级的 `params/`。续训恢复优化器和归一化统计，重新启动仿真，`--max_iterations 3000` 表示总共 3000 次更新。
+
+```bash
+bash script/g1_gain.sh train --resume "$run/model_600.pt" --max_iterations 3000 \
+  --output_dir runs/g1_gain/zero_entropy_branch_3000
+```
+
+已通过两档固定指令回放的第 200 轮模型有专用续训入口。续训从第 201 轮跑到第 2999 轮，每轮终端日志末尾显示累计完成的 PPO 更新次数。每次启动默认使用新的 `motion_ws/runs/g1_gain/zero_entropy_from200_3000_<时间戳>/`，也可用 `--output_dir` 指定空目录。
+
+```bash
+bash script/train_g1_from200.sh
+```
+
+### G1 固定 PD 对照
+
+联合训练在约第 410–479 轮出现过步态退化。对照组从头训练，使用同样的 G1 平地奖励、指令、位置动作、五帧估计器、零熵 PPO、种子和预算。原生 `Kp/Kd` 固定，策略及 PPO 只处理 37 维位置动作，上一动作观测中的 24 维增益偏移保持为零。官方 200 轮基线仍可用于环境验证。
+
+```bash
+control="runs/g1_fixed_pd_control/seed42_$(date +%Y%m%d-%H%M%S)"
+bash script/g1_gain.sh train --fixed-pd --max_iterations 3000 --output_dir "$control"
+```
+
+对照组与首跑联合组按相同累计轮次比较，重点检查第 350–500 轮。两组都用 `g1_gain.sh evaluate` 回放，每档 32 个环境、20 秒，速度为 0.5 和 1.0 m/s。比较回合长度、躯干触地率和速度跟踪。若只有可变增益组退化，再检查实际增益、变化限幅和踝部力矩饱和。
+
+### G1 全关节增益对照
+
+三组共用 111 维上一动作观测，固定关节的增益偏移填零。调用 `--gain-scope` 选择固定 PD（37 维动作）、下肢可变增益（61 维）或全关节可变增益（111 维）。全关节组覆盖双腿、躯干、肩、肘和手指。各关节以原生增益为中心，范围为原生值的 0.5–1.5 倍，每步变化上限为 `Kp/Kd=1.0/0.1`。旧 checkpoint 使用原有观测布局，续训从 checkpoint 同级的 `params/` 恢复布局和控制范围。
+
+```bash
+study="runs/g1_gain_scope/seed42_$(date +%Y%m%d-%H%M%S)"
+for scope in fixed lower full; do
+    bash script/g1_gain.sh train --gain-scope "$scope" --max_iterations 3000 \
+      --output_dir "$study/$scope" || break
+done
+```
+
+运行 `g1_gain.sh evaluate --checkpoint` 评测各组的同轮 checkpoint。双档完成率与前向 RMSE 沿用此前标准。汇总还会记录各关节组的实际增益均值、偏移绝对值均值、增益边界占比，以及策略步末估计力矩请求达到执行器上限的比例。
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。
@@ -44,20 +132,20 @@
 | 动作与电机 | 12 个位置、12 个刚度、12 个阻尼动作。位置偏移系数 0.25，增益偏移系数 0.5，均以固定参考值为基准。Go2 基础增益 25 和 0.5 来自已跑通的电机配置。初始刚度范围 [1,60]、阻尼范围 [0.05,4] 是工程选择。物理子步沿用原电机力矩限制。 |
 | 网络输入 | 当前观测 69 维，包含机身角速度、投影重力、速度指令、相对关节位置、相对关节速度和 36 维上一动作。估计器读取 5 帧历史，预测 3 维机身线速度和 16 维潜变量。两个 Actor 读取当前帧、速度估计与潜变量均值。Critic 用 69 维当前帧和 3 维真实机身线速度，真实线速度还用于估计器监督。 |
 | 网络与采样 | 两个独立 Actor 和一个 Critic 的隐藏层均为 [512,256,128]，估计器为 [256,128]。高斯动作的初始标准差取位置 1.0、增益 0.25。联合对数概率和熵对全部 36 维求和；rollout 存原始采样动作。 |
-| 更新 | 采用表 II 的 Adam、学习率 0.001、clip 0.2、γ 0.99、GAE λ 0.95、熵系数 0.01、价值系数 1。每环境 24 步，每批 5 个 epoch、4 个 minibatch。项目选择固定学习率、辅助损失权重 1、潜变量 KL 系数 0.01；PPO 和估计器在同一个 minibatch 反传。每轮 PPO 完成后更新输入归一化统计。 |
+| 更新 | 采用表 II 的 Adam、学习率 0.001、clip 0.2、γ 0.99、GAE λ 0.95 和价值系数 1。新训练默认熵系数为 0，仍用高斯采样。每环境 24 步，每批 5 个 epoch、4 个 minibatch。项目选择固定学习率、辅助损失权重 1、潜变量 KL 系数 0.01。PPO 和估计器在同一个 minibatch 反传。每轮 PPO 完成后更新输入归一化统计。 |
 | 环境与奖励 | 前进指令训练范围覆盖 [0,2] m/s。沿用平地场景、原有控制周期和终止条件。逐项定义表 I 奖励；功率奖励对关节求和，评估报告每关节均值。足高目标按接触区分支撑 0 m、摆动 0.08 m，机身高度目标 0.34 m。这些高度和指令范围是 Go2 适配。 |
 
 ## 运行命令
 
 在仓库根目录、已安装上述训练栈的环境中运行。默认首轮使用 2,048 个环境、种子 42；3,000 次为初始预算，收敛情况由评估判断。训练和评估各使用新目录。恢复训练和回放都需要保留 checkpoint 同级的 params/。
 
-新任务默认用限幅后的关节目标和 PD 增益计算动作变化惩罚（`--action-rate effective`）。用 `--action-rate raw` 可运行原始动作对照。续训默认沿用 checkpoint 的环境配置。如果从 raw checkpoint 切换到有效命令，显式传入 `--action-rate effective`。运行目录的 run.json 记录生效的模式。
+新训练默认使用限幅后的关节目标和 PD 增益作为上一动作观测（`--previous-action executed`），以原始动作单位表示。动作变化惩罚也使用限幅后的命令（`--action-rate effective`）。新训和续训的熵奖励系数都默认为 `0`，小熵对照可显式传入 `--entropy-coef`。续训默认沿用 checkpoint 保存的动作变化惩罚和观测模式。运行目录中的 run.json 记录生效配置。
 
 ~~~bash
-python script/train_gain.py --headless --num_envs 2048 --seed 42 \
+bash script/train_gain.sh --headless --num_envs 2048 --seed 42 \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42
 
-python script/evaluate_gain.py --headless \
+bash script/evaluate_gain.sh --headless \
   --checkpoint runs/go2_gain/seed42/model_2999.pt \
   --num_envs 64 --seed 42 --duration_s 20 --output_dir runs/go2_eval/seed42
 ~~~
@@ -65,21 +153,21 @@ python script/evaluate_gain.py --headless \
 中断后以实际保存的模型为准，指定目标总迭代数。例如从第 1501 次更新完成后保存的 checkpoint 继续：
 
 ~~~bash
-python script/train_gain.py --headless --resume runs/go2_gain/seed42/model_1500.pt \
+bash script/train_gain.sh --headless --resume runs/go2_gain/seed42/model_1500.pt \
   --max_iterations 3000 --log_dir runs/go2_gain/seed42_resume
 ~~~
 
 本地 CPU 验证（从仓库根目录，使用装有 PyTorch 和 rsl-rl-lib 3.0.1 的解释器）：
 
 ~~~bash
-PYTHONPATH=src OMP_NUM_THREADS=1 python -m unittest discover -s tests -v
+bash script/test_gain.sh
 ~~~
 
 评估目录的 summary.json 汇总各速度点。comparison.csv 逐项列出 Go2 实测值、论文 Go1 NC 值与差值（Go2 减去 Go1 NC）；未发表的速度点留空参照列。speed_1.0/ 和 speed_2.0/ 各保存环境配置、逐回合 episodes.csv 和首个环境的 joint_trace.csv。可以离线生成速度、刚度、阻尼与力矩曲线：
 
 ~~~bash
-python script/plot_gain.py runs/go2_eval/seed42/speed_1.0/joint_trace.csv
-python script/plot_gain.py runs/go2_eval/seed42/speed_2.0/joint_trace.csv
+bash script/plot_gain.sh runs/go2_eval/seed42/speed_1.0/joint_trace.csv
+bash script/plot_gain.sh runs/go2_eval/seed42/speed_2.0/joint_trace.csv
 ~~~
 
 图像默认写到 CSV 同目录的 joint_trace.png。CPU 测试从相邻的 ../IsaacLab 加载真实 v2.3.0 电机源码；源码在其他目录时请设置 ISAACLAB_PATH。续训恢复模型、归一化统计、优化器与迭代编号，重新初始化仿真场景。
@@ -89,3 +177,44 @@ python script/plot_gain.py runs/go2_eval/seed42/speed_2.0/joint_trace.csv
 若训练日志出现 PPO_RATIO_DIAGNOSTICS，该行记录首个 minibatch 里偏差最大的样本，包括采样时和更新前重算的对数概率、动作均值与标准差、原始及归一化观测的幅度和非有限值计数。训练会保留 Python traceback 并返回非零状态。日志里的 env 错误或回合终止指标用于描述环境，程序退出要结合 traceback 和 checkpoint 编号判断。
 
 Go2 首轮曾遇到千万量级的有限观测与动作，使同一网络以不同批大小计算时产生足以改变概率比的 FP32 舍入差。Actor 与 Critic 的归一化输入现限于 ±10，关节位置目标限制在 Go2 的软关节限位内。PPO 继续保存原始采样，概率一致性阈值仍为 0.03。断点可加载原 checkpoint 的网络和优化器。
+
+## 候选策略复现
+
+目前的候选来自同一轮零熵与小熵对照。两组都从先前限速组的 `model_600.pt` 续训，继续使用种子 42、2,048 个并行环境、有效动作惩罚和已执行动作观测。每关节、每个策略步的 Kp/Kd 最大变化分别为 1.0 和 0.1。两组的熵奖励系数分别为 0 和 0.001。每组从第 601 轮续训到第 2999 轮。
+
+### 重跑训练对照
+
+在已激活训练环境的 AutoDL 5090 窗格执行。原始起点需连同旁边的 `params/` 一起保留。
+
+~~~bash
+cd /root/autodl-tmp/motion_ws/repos/motion_rl
+start="/root/autodl-tmp/motion_ws/repos/motion_rl/runs/gain-rate-test/20261210-211817/capped/model_600.pt"
+bash script/test_gain_entropy.sh "$start" 3000 \
+  "/root/autodl-tmp/motion_ws/runs/gain-entropy-repro/$(date +%Y%m%d-%H%M%S)"
+~~~
+
+保存的模型与归一化、优化器状态会恢复，仿真会重新初始化。复现实验按同样的预算、配置和回放协议比较各轮结果，保留每次运行自己的候选。
+
+### 回放已有候选
+
+以下三份模型在每档速度下均为 32/32 走满 20 秒。速度列按 1.0 / 2.0 m/s 排列。
+
+| 候选 | 速度 RMSE (m/s) | 平均关节力矩 (N·m) | 每关节机械功率 (W) |
+|---|---:|---:|---:|
+| 零熵 `model_650.pt`，低功率候选 | 0.1129 / 0.2413 | 3.28 / 5.08 | 6.70 / 20.27 |
+| 零熵 `model_2550.pt`，跟踪候选 | 0.0980 / 0.2318 | 3.35 / 4.60 | 8.65 / 20.38 |
+| 小熵 `model_700.pt`，当前综合候选 | 0.1108 / 0.2203 | 3.40 / 4.88 | 6.40 / 16.67 |
+
+~~~bash
+cd /root/autodl-tmp/motion_ws/repos/motion_rl
+run="/root/autodl-tmp/motion_ws/runs/gain-entropy-test/20261210-224323"
+out="/root/autodl-tmp/motion_ws/runs/gain-entropy-replay/$(date +%Y%m%d-%H%M%S)"
+for candidate in zero_entropy/model_650.pt zero_entropy/model_2550.pt small_entropy/model_700.pt; do
+  label="${candidate%%/*}-$(basename "$candidate" .pt)"
+  bash script/evaluate_gain.sh --headless --checkpoint "$run/$candidate" \
+    --speeds 1.0 2.0 --num_envs 32 --seed 42 --duration_s 20 \
+    --output_dir "$out/$label"
+done
+~~~
+
+历史回放分别位于 `/root/autodl-tmp/motion_ws/runs/go2-eval-zero-vs-capped.B2xT1L/` 和 `/root/autodl-tmp/motion_ws/runs/go2-small-entropy-eval.DtwQb6/`。评价规则见 [AGENTS.md](AGENTS.md#go2-策略评价标准)。

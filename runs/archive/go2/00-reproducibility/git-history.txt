@@ -1,0 +1,16 @@
+1f0c668 2026-12-11T00:58:20+08:00 switch training branch test
+b21a38a 2026-12-10T22:42:43+08:00 add little entropy
+c2f8867 2026-12-10T21:14:10+08:00 Kp Kd constrain
+363a834 2026-12-10T20:27:06+08:00 obervation clip
+57a60be 2026-12-10T19:52:19+08:00 no entropy test
+8f2b3c0 2026-12-10T19:10:48+08:00 Use effective Go2 action-rate reward in the training task
+16de3b6 2026-12-10T17:06:06+08:00 i cannot come up with anything to be as commit no more QAQ
+dd7e0ad 2026-12-10T16:56:17+08:00 lets_go
+f202805 2026-12-10T16:50:14+08:00 fix check_autodl_5090.sh
+2f876ed 2026-12-10T16:32:11+08:00 5090 environment
+0d66f71 2026-12-10T15:46:53+08:00 test fixing for low reward after 750r
+805c7f0 2026-12-10T01:44:16+08:00 fixing early-stop error
+1ab4ebc 2026-12-10T00:22:39+08:00 GO2 co-training first time
+e8577e9 2026-12-09T00:19:02+08:00 benchmark done
+198269e 2026-12-07T23:46:06+08:00 done prepare
+18ebd8e 2026-12-07T16:02:47+08:00 first commit

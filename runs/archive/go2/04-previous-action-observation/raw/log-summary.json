@@ -1,0 +1,10 @@
+{
+  "source_log": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/go2_gain/seed42-effective-no-entropy-20261210-195241.0rNHW6.log",
+  "iterations": 1935,
+  "first": 0,
+  "last": 1934,
+  "peak_iteration": 782,
+  "peak_reward": 82.01,
+  "minimum_iteration": 1472,
+  "minimum_reward": -6361.19
+}

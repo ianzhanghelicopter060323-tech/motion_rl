@@ -46,6 +46,7 @@ class JointGainAction(ActionTerm):
         self._processed = torch.empty_like(self._raw)
         self.q_ref, self.kp, self.kd = self._processed.chunk(3, dim=-1)
         self.gain_change = torch.zeros(self.num_envs, device=self.device)
+        self.executed_action_change = torch.zeros_like(self.gain_change)
         self.reset()
 
     @property
@@ -60,6 +61,15 @@ class JointGainAction(ActionTerm):
     def processed_actions(self):
         return self._processed
 
+    @property
+    def executed_actions(self):
+        """Express the last applied setpoints in the actor's action units."""
+        return torch.cat((
+            (self.q_ref - self._asset.data.default_joint_pos) / self.cfg.pos_scale,
+            (self.kp - self._base_kp) / self.cfg.gain_scale,
+            (self.kd - self._base_kd) / self.cfg.gain_scale,
+        ), dim=-1)
+
     def reset(self, env_ids=None):
         ids = slice(None) if env_ids is None else env_ids
         self._raw[ids] = 0
@@ -69,6 +79,7 @@ class JointGainAction(ActionTerm):
         self.motor.stiffness[ids] = self.kp[ids]
         self.motor.damping[ids] = self.kd[ids]
         self.gain_change[ids] = 0
+        self.executed_action_change[ids] = 0
 
     def compute_setpoints(self, actions):
         q_ref, kp, kd = joint_setpoints(
@@ -81,7 +92,19 @@ class JointGainAction(ActionTerm):
     def process_actions(self, actions):
         self._raw.copy_(actions)
         q_ref, kp, kd = self.compute_setpoints(actions)
-        self.gain_change.copy_(((kp - self.kp).square() + (kd - self.kd).square()).sum(1))
+        limit = getattr(self.cfg, "gain_rate_limit", None)
+        if limit is not None:
+            kp_step, kd_step = limit
+            kp = kp.clamp(min=self.kp - kp_step, max=self.kp + kp_step)
+            kd = kd.clamp(min=self.kd - kd_step, max=self.kd + kd_step)
+        kp_delta = kp - self.kp
+        kd_delta = kd - self.kd
+        self.gain_change.copy_((kp_delta.square() + kd_delta.square()).sum(1))
+        self.executed_action_change.copy_((
+            ((q_ref - self.q_ref) / self.cfg.pos_scale).square()
+            + (kp_delta / self.cfg.gain_scale).square()
+            + (kd_delta / self.cfg.gain_scale).square()
+        ).sum(1))
         self.q_ref.copy_(q_ref)
         self.kp.copy_(kp)
         self.kd.copy_(kd)
@@ -91,6 +114,10 @@ class JointGainAction(ActionTerm):
 
     def apply_actions(self):
         self._asset.set_joint_position_target(self.q_ref)
+
+
+def last_executed_action(env):
+    return env.action_manager.get_term("joint_gain").executed_actions
 
 
 def joint_power(env):
