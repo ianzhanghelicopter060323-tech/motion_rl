@@ -112,6 +112,11 @@ def configure_forward_command(cfg, speed):
 
 def configure_forward_replay(cfg, speed, duration_s):
     configure_forward_command(cfg, speed)
+    if getattr(cfg, "joint_motion", None):
+        from isaaclab.envs.mdp.commands import UniformVelocityCommand
+
+        cfg.commands.base_velocity.class_type = UniformVelocityCommand
+        cfg.rewards.motion_training_statistics = None
     cfg.observations.policy.enable_corruption = False
     cfg.episode_length_s = duration_s
     cfg.commands.base_velocity.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)

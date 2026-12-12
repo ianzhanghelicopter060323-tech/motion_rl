@@ -6,7 +6,7 @@ from isaaclab_tasks.manager_based.locomotion.velocity import mdp
 from isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg import G1FlatEnvCfg
 
 from .action import ActionsCfg, last_executed_action
-from .gait import foot_progression, phase_contact_match, phase_observation, swing_clearance_error
+from .gait import foot_progression, phase_contact_match, phase_observation, standing_quality, swing_clearance_error
 from .rewards import DEFAULT_ALTERNATION_WEIGHT, action_change, feet_alternation, gain_change
 
 
@@ -77,3 +77,22 @@ def configure_gait(cfg, mode, foot_progression_weight=None):
         )
         for group in (cfg.observations.policy, cfg.observations.history, cfg.observations.critic):
             group.gait_phase = ObsTerm(func=phase_observation)
+
+
+def configure_joint_motion(cfg, phase_mode, normalization, progression_weight, turn_period):
+    from .commands import JointVelocityCommand
+    from .monitor import sample_training_motion
+
+    configure_gait(cfg, "phase", progression_weight)
+    cfg.joint_motion = {"phase_mode": phase_mode, "normalization": normalization, "turn_period_s": turn_period}
+    command = cfg.commands.base_velocity
+    command.class_type = JointVelocityCommand
+    command.heading_command = False
+    command.rel_heading_envs = command.rel_standing_envs = 0.0
+    command.ranges.heading = None
+    command.ranges.lin_vel_x = (0.0, 2.0)
+    command.ranges.lin_vel_y = (0.0, 0.0)
+    command.ranges.ang_vel_z = (-1.0, 1.0)
+    command.resampling_time_range = (3.0, 6.0)
+    cfg.rewards.standing_quality = RewTerm(func=standing_quality, weight=0.20)
+    cfg.rewards.motion_training_statistics = RewTerm(func=sample_training_motion, weight=1.0)

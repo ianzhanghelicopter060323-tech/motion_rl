@@ -1,5 +1,36 @@
 # G1 与 Go2 平地步态及 PD 增益联合训练
 
+## AutoDL RTX 4090 上训练 G1 联合运动策略
+
+从当前服务器检出的仓库运行。默认开启固定指令缩放和速度自适应相位，采用影子早停。正常结束或确认性能早停后，训练环境退出，随后在独立 Isaac Sim 进程筛选全部有效 checkpoint，再对前五名做完整评估。
+
+```bash
+cd ~/autodl-tmp/motion_ws/repos/motion_rl
+run="$HOME/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_$(date +%Y%m%d-%H%M%S)"
+bash lets_go.sh -- bash script/g1_gain.sh train --joint-motion \
+  --seed 42 --num_envs 2048 --max_iterations 3000 --output_dir "$run"
+```
+
+提交长跑前可用独立输出目录验证两次指令切换与策略输入。`--max_iterations` 始终表示累计 PPO 更新数。
+
+```bash
+bash lets_go.sh -- bash script/g1_gain.sh train --joint-motion --preflight \
+  --seed 42 --num_envs 64 --output_dir "${run}_preflight"
+
+bash lets_go.sh -- bash script/g1_gain.sh train --resume "$run/latest.pt" \
+  --max_iterations 3000 --output_dir "${run}_resume_$(date +%Y%m%d-%H%M%S)"
+
+bash lets_go.sh -- bash script/evaluate_g1_motion.sh --run-dir "$run"
+```
+
+每 50 次更新保存里程碑，补存最后有效模型。`model_49.pt` 对应完成 50 次更新。另保留首轮及 `latest.pt`、按训练回报和稳定跟踪分别选出的备份。监控记录在 `motion_metrics.jsonl` 和 `reviews.jsonl`，最终结果在 `evaluation/ranking.json`、`evaluation/scenarios.csv` 及同目录下的原始轨迹。折返速度和启停按 20 秒脚本指令测试。原地左右转为 ±0.6 rad/s，左右弧线为 1.0 m/s 与 ±0.5 rad/s。排名按最差场景完成率、各场景等权的误差名次、原始轮次依次比较。
+
+另开同种子对照时，可单独指定 `--command-normalization dynamic` 或 `--phase-period fixed`。固定周期为 0.8 秒；自适应原地转向周期由 `--turn-period 1.2 0.8` 控制。默认落脚前移权重为 0，若开启，原地转向关闭该项，弧线行走按偏航幅度降低权重。`--early-stop enforce` 仅在独立复核确认后提前停止。阈值可通过 `--monitor-config` 的 JSON 覆盖，最终生效值写入 `run.json`。首轮建议保留默认影子模式。
+
+```bash
+bash lets_go.sh -- bash script/g1_gain.sh backtest --run-dir "$run"
+```
+
 ## AutoDL RTX 4090 上续训 G1
 
 在仓库根目录执行 `bash script/train_g1_from200.sh`。脚本自动激活

@@ -53,7 +53,8 @@ class DualActorCritic(nn.Module):
 
     def __init__(self, obs, actor_hidden_dims, critic_hidden_dims, estimator_hidden_dims,
                  latent_dim, position_std, gain_std, position_dim=12, gain_dim=24,
-                 position_mean_limit=None, gain_mean_limit=None):
+                 position_mean_limit=None, gain_mean_limit=None, command_normalization=None,
+                 command_slices=None):
         super().__init__()
         history_len, frame_dim = obs["history"].shape[1:]
         if obs["policy"].shape[1:] != (frame_dim,) or obs["velocity_target"].shape[1:] != (3,):
@@ -62,6 +63,8 @@ class DualActorCritic(nn.Module):
         self.frame_norm = EmpiricalNormalization(frame_dim)
         self.critic_norm = EmpiricalNormalization(critic_dim)
         self.latent_dim = latent_dim
+        self.command_normalization = command_normalization
+        self.command_slices = command_slices or {}
         self.estimator = MLP(history_len * frame_dim, 3 + 2 * latent_dim, estimator_hidden_dims)
         actor_dim = frame_dim + 3 + latent_dim
         self.position_dim = position_dim
@@ -79,7 +82,7 @@ class DualActorCritic(nn.Module):
         self.distribution = None
 
     def policy_outputs(self, obs):
-        history = self.normalize_frames(obs["history"]).flatten(1)
+        history = self.normalize_frames(obs["history"], "history").flatten(1)
         estimated = self.estimator(history)
         velocity, mean, log_variance = estimated.split((3, self.latent_dim, self.latent_dim), dim=-1)
         features = torch.cat((self.normalize_frames(obs["policy"]), velocity, mean), dim=-1)
@@ -98,8 +101,16 @@ class DualActorCritic(nn.Module):
         # Keep nonfinite outputs visible to the PPO consistency diagnostics.
         return torch.where(mean.isfinite(), mean.clamp(-limit, limit), mean)
 
-    def normalize_frames(self, frames):
-        return self.frame_norm(frames).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
+    def transform_observations(self, frames, group, clip=True):
+        normalizer = self.critic_norm if group == "critic" else self.frame_norm
+        normalized = normalizer(frames)
+        if self.command_normalization == "fixed":
+            slot = self.command_slices[group]
+            normalized[..., slot] = frames[..., slot] / frames.new_tensor((2.0, 1.0, 1.0))
+        return normalized.clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT) if clip else normalized
+
+    def normalize_frames(self, frames, group="policy"):
+        return self.transform_observations(frames, group)
 
     def update_distribution(self, action_mean):
         self.distribution = Normal(action_mean, self.log_std.exp(), validate_args=False)
@@ -112,7 +123,7 @@ class DualActorCritic(nn.Module):
         return self.policy_outputs(obs)[0]
 
     def evaluate(self, obs, **kwargs):
-        critic = self.critic_norm(obs["critic"]).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
+        critic = self.transform_observations(obs["critic"], "critic")
         return self.critic(critic)
 
     def get_actions_log_prob(self, actions):
@@ -155,6 +166,24 @@ class GainPPO(PPO):
         self.auxiliary_coef = auxiliary_coef
         self.latent_beta = latent_beta
 
+    def act(self, obs):
+        if self.policy.command_normalization:
+            self.require_finite("observations", obs.values())
+        actions = super().act(obs)
+        if self.policy.command_normalization:
+            self.require_finite("actions", (actions,))
+        return actions
+
+    def process_env_step(self, obs, rewards, dones, extras):
+        if self.policy.command_normalization:
+            self.require_finite("observations and rewards", (*obs.values(), rewards))
+        return super().process_env_step(obs, rewards, dones, extras)
+
+    @staticmethod
+    def require_finite(label, tensors):
+        if not torch.stack([tensor.isfinite().all() for tensor in tensors]).all().item():
+            raise FloatingPointError(f"Non-finite {label}")
+
     def update(self):
         sums = {}
         batches = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
@@ -163,6 +192,8 @@ class GainPPO(PPO):
             self.policy.update_distribution(mean)
             logp = self.policy.get_actions_log_prob(actions)
             ratio = (logp - old_logp.squeeze(-1)).exp()
+            if self.policy.command_normalization:
+                self.require_finite("PPO action probability ratio", (ratio,))
             if index == 0:
                 ratio_error = (ratio.detach() - 1).abs().max().item()
                 if not 0 <= ratio_error <= 0.03:
@@ -183,13 +214,22 @@ class GainPPO(PPO):
             entropy = self.policy.entropy.mean()
             loss = (surrogate + self.value_loss_coef * value_loss - self.entropy_coef * entropy
                     + self.auxiliary_coef * (velocity_mse + self.latent_beta * latent_kl))
+            if self.policy.command_normalization:
+                self.require_finite("PPO loss", (loss,))
             self.optimizer.zero_grad()
             loss.backward()
-            nn.utils.clip_grad_norm_(self.policy.parameters(), self.max_grad_norm)
+            nn.utils.clip_grad_norm_(self.policy.parameters(), self.max_grad_norm,
+                                     error_if_nonfinite=bool(self.policy.command_normalization))
             self.optimizer.step()
             values = {"surrogate": surrogate, "value_function": value_loss, "entropy": entropy,
                       "velocity_mse": velocity_mse, "latent_kl": latent_kl,
                       "grad_position": self.gradient_norm(self.policy.position_actor)}
+            with torch.no_grad():
+                values["ppo_clip_fraction"] = ((ratio - 1).abs() > self.clip_param).float().mean()
+                std = self.policy.action_std
+                values["policy_kl"] = (torch.log(std / old_std)
+                                       + (old_std.square() + (old_mean - mean).square()) / (2 * std.square())
+                                       - 0.5).sum(dim=-1).mean()
             split = self.policy.position_dim
             groups = {"position": slice(None, split)}
             if self.policy.gain_actor is not None:
@@ -201,6 +241,8 @@ class GainPPO(PPO):
             for key, item in values.items():
                 sums[key] = sums.get(key, 0) + item.detach()
         self.policy.finish_rollout(self.storage.observations)
+        if self.policy.command_normalization:
+            self.require_finite("policy parameters or normalization state", self.policy.state_dict().values())
         self.storage.clear()
         updates = self.num_learning_epochs * self.num_mini_batches
         metrics = {key: value.item() / updates for key, value in sums.items()}
@@ -255,9 +297,24 @@ class GainPPO(PPO):
 
 class GainRunner(OnPolicyRunner):
     def _construct_algorithm(self, obs):
-        policy = DualActorCritic(obs, **self.policy_cfg).to(self.device)
+        policy_cfg = dict(self.policy_cfg)
+        if policy_cfg.get("command_normalization"):
+            manager = self.env.unwrapped.observation_manager
+            policy_cfg["command_slices"] = {
+                group: command_slice(manager.active_terms[group], manager.group_obs_term_dim[group])
+                for group in ("policy", "history", "critic")
+            }
+        policy = DualActorCritic(obs, **policy_cfg).to(self.device)
         if self.env.num_actions != policy.position_dim + policy.gain_dim:
             raise ValueError("Configured actor output dimensions do not match the environment")
         algorithm = GainPPO(policy, device=self.device, multi_gpu_cfg=self.multi_gpu_cfg, **self.alg_cfg)
         algorithm.init_storage("rl", self.env.num_envs, self.num_steps_per_env, obs, [self.env.num_actions])
         return algorithm
+
+
+def command_slice(terms, dimensions):
+    index = terms.index("command")
+    if dimensions[index][-1] != 3:
+        raise ValueError("Expected three base velocity command components")
+    start = sum(shape[-1] for shape in dimensions[:index])
+    return slice(start, start + 3)
