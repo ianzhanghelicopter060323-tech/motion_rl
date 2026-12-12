@@ -1,0 +1,13 @@
+robot,controller,command_m_s,rmse_m_s,completed,num_envs,mean_duration_s,mean_torque_nm,mean_power_w,source
+Go2,zero_entropy model_650,1.0,0.11290593007037074,32,32,20.0,3.278611649546772,6.69810067666322,runs/archive/go2/06-entropy-ablation/zero_entropy/evaluation/model_650/summary.json
+Go2,zero_entropy model_650,2.0,0.24133033784148886,32,32,20.0,5.081518177464605,20.27464739909768,runs/archive/go2/06-entropy-ablation/zero_entropy/evaluation/model_650/summary.json
+Go2,zero_entropy model_2550,1.0,0.09803471728998593,32,32,20.0,3.3470964665934444,8.646316262103618,runs/archive/go2/06-entropy-ablation/zero_entropy/evaluation/model_2550/summary.json
+Go2,zero_entropy model_2550,2.0,0.2318473710835636,32,32,20.0,4.60142278983444,20.376705605819822,runs/archive/go2/06-entropy-ablation/zero_entropy/evaluation/model_2550/summary.json
+Go2,small_entropy model_700,1.0,0.11078156338408097,32,32,20.0,3.3951485182717445,6.403474000096321,runs/archive/go2/06-entropy-ablation/small_entropy/evaluation/model_700/summary.json
+Go2,small_entropy model_700,2.0,0.22030040749336058,32,32,20.0,4.882072840891778,16.672968350559472,runs/archive/go2/06-entropy-ablation/small_entropy/evaluation/model_700/summary.json
+Go1,fixed PD,1,0.1068,,,,3.6856,7.9383,"GainAdaptor Table IV, arXiv:2412.09520"
+Go1,fixed PD,2,0.2818,,,,4.2298,17.9411,"GainAdaptor Table IV, arXiv:2412.09520"
+Go1,NC,1,0.1677,,,,2.8549,4.9225,"GainAdaptor Table IV, arXiv:2412.09520"
+Go1,NC,2,0.2223,,,,3.8447,11.7928,"GainAdaptor Table IV, arXiv:2412.09520"
+Go1,full,1,0.0782,,,,2.6876,3.2813,"GainAdaptor Table IV, arXiv:2412.09520"
+Go1,full,2,0.1975,,,,3.6754,10.3694,"GainAdaptor Table IV, arXiv:2412.09520"

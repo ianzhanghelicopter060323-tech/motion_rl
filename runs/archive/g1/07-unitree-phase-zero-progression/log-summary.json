@@ -1,0 +1,22 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434",
+  "evaluation_server_directory": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4",
+  "archived_at": "2026-12-12T21:33:39.201441+08:00",
+  "training_commit": "e146268",
+  "first_update": 0,
+  "last_update": 625,
+  "recorded_updates": 626,
+  "peak_reward_iteration": 519,
+  "peak_reward": 30.956092834472656,
+  "last_reward": -5.342328071594238,
+  "last_episode_steps": 26.040000915527344,
+  "last_torso_contact_fraction": 1.0,
+  "status": "training_stopped",
+  "planned_updates": 3000,
+  "latest_archived_checkpoint": 600,
+  "best_evaluated_checkpoint": 500,
+  "sustained_collapse_window": [
+    539,
+    558
+  ]
+}

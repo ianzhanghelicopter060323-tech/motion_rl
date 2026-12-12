@@ -1,0 +1,22 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865",
+  "evaluation_server_directory": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP",
+  "archived_at": "2026-12-12T21:33:42.595964+08:00",
+  "training_commit": "8b749de",
+  "first_update": 0,
+  "last_update": 2390,
+  "recorded_updates": 2391,
+  "peak_reward_iteration": 344,
+  "peak_reward": 26.65357208251953,
+  "last_reward": -5.848783016204834,
+  "last_episode_steps": 15.0,
+  "last_torso_contact_fraction": 1.0,
+  "status": "snapshot_during_training",
+  "planned_updates": 3000,
+  "latest_archived_checkpoint": 2350,
+  "best_evaluated_checkpoint": 250,
+  "sustained_collapse_window": [
+    368,
+    387
+  ]
+}

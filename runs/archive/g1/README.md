@@ -9,6 +9,9 @@
 | [03-resume-from200](03-resume-from200/) | 第 200 轮起点的初次尝试与重跑。初次尝试记录到 221 轮。重跑记录到 498 轮，保留第 400、450 轮模型 |
 | [04-resume-from250](04-resume-from250/) | 第 250 轮起点的单轮验证与正式续训。正式续训停止于第 449 轮，最新保存为 `model_400.pt` |
 | [05-matched-fixed-pd](05-matched-fixed-pd/) | 匹配固定 PD 对照，日志记录到第 1487 轮。含第 500、550、600 轮的回放、同轮次的联合组对照和训练曲线 |
+| [06-first-unitree-phase-gait](06-first-unitree-phase-gait/) | 首次引入 Unitree 风格的 AB 融合步态，随机初始化。最后完成第 723 轮，保留最佳回放第 200 轮以及退化与停训记录 |
+| [07-unitree-phase-zero-progression](07-unitree-phase-zero-progression/) | Unitree 相位求和、8 cm 相对抬脚、落脚前移权重 0。第 500 轮两档走满，日志至第 625 轮 |
+| [08-unitree-phase-fixed-2ms](08-unitree-phase-fixed-2ms/) | 固定 2.0 m/s 专项训练快照。最佳已评估模型为第 250 轮，事件记录至第 2390 轮 |
 
 每份训练记录包含原始 TensorBoard 文件、逐轮 `training.csv`、`log-summary.json` 和实际生效的 `params/`，有独立控制台日志的运行也保留了该日志。归档的模型与其原有 `params/` 同级。训练摘要的持续退化窗口按各跑峰值之后的连续 20 轮统计，门槛为平均回报小于零、回合长度低于 100 步并且躯干触地终止率至少 95%。
 

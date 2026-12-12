@@ -1,0 +1,24 @@
+{
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "control_mode": "variable_gain",
+  "gait": "phase",
+  "alternation_weight": 0.0,
+  "foot_progression_weight": 0.0,
+  "swing_clearance_target_m": 0.08,
+  "phase_contact_reduction": "sum",
+  "kp_step": 1.0,
+  "kd_step": 0.1,
+  "gain_scope": "lower",
+  "full_gain_observation": false,
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "entropy_coef": 0.0,
+  "resume": null,
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  }
+}

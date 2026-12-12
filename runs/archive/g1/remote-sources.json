@@ -473,5 +473,537 @@
     "local": "05-matched-fixed-pd/server-smoke.log",
     "server": "/root/autodl-tmp/motion_ws/g1-fixed-check.HGHY1eWO/fixed-final.log",
     "sha256": "6cf469cd82255632ff88d7dc55483bb70434ffbaacf40ca14c110a5357087bd0"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/run.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/run.json",
+    "sha256": "512a59e4c899252f1630afd55997c383de7e9b3ec0a81389540c05d57896077d"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/params/env.yaml",
+    "sha256": "4332321b7d96a5a61e410181198a3e9b72e2d3fcab122b41daa3b9bf470b93a9"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/params/env.pkl",
+    "sha256": "b31772fb0c219d6170a67ff4e94b22e602da1f3431d9c5c57b08d2c00f7d5aad"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/git/motion_rl.diff",
+    "sha256": "c5036f565133551c80314001117e9da35feaacbc637028c41313ab0e26903293"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/tensorboard/events.out.tfevents.1797063150.autodl-container-cbfe4794e2-dacb04d1.11178.0",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/events.out.tfevents.1797063150.autodl-container-cbfe4794e2-dacb04d1.11178.0",
+    "sha256": "b596250c94bbad3d71f9b8a32776943176a131a6136e92bd56773fa3bcaf2b99"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_200.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_200.pt",
+    "sha256": "e9676db7b8cfdcfc77daaa052e92422ecf3c877a271f0448d64991c14fea83f0"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_250.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_250.pt",
+    "sha256": "aec9d9f8db7dfdb90f055b436ad0575cd4b0024fabf696be94c2870d78bd0681"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_300.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_300.pt",
+    "sha256": "0deb1b6b6ffbfbb9fd9e183fe4d33a50d7619232fd1bd1bbed0a75ba4eae303a"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_350.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_350.pt",
+    "sha256": "3023813c4782c26a4d17b8b8842c39a459f210adb3092dc92256b4878efa44ef"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_400.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_400.pt",
+    "sha256": "7098d2c196c726d281c474c9639813a16f0d11970c247da8ee6e2e21cc65f38c"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_450.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_450.pt",
+    "sha256": "359dd0a67f387d925b23b7710380e299beaf7681df76f3275798d737115db5cf"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_500.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_500.pt",
+    "sha256": "77e85c6355473d0dc2447b28d4a678a79bf5dcfe3e9d9721510f2c8aea4ea0fb"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_550.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_550.pt",
+    "sha256": "f0a1d8c3e720591e5ac9e47c744851d7af75ff562c2a2a63e06a3a326e5019fd"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_600.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_600.pt",
+    "sha256": "6aced8d1f26d14bd9b46d9c09fb3b7a54dbecb870b1676efe2c8ddfc580d3aa4"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/model_700.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB/model_700.pt",
+    "sha256": "9b7a16d1cf5e52bc219b910b6887af14db1cf570a9e18ae8666645a247446e8e"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/server-training.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB.log",
+    "sha256": "70d25f06f5c37f98129ea5c488740131af25eb04377fac3e1e21bfe171121250"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/server-launch.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/queue.log",
+    "sha256": "e3bca43b5d2322061e218b176a02c80e3b2c1ce64d056e28aba9295bf0d9cf1a"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/server.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau.log",
+    "sha256": "c64dc5947d3fd0d8d3284cc2ad3c5e7fba897fea417c409d894dd67b2321fd64"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/1_model_350_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/1_model_350_0.5_mps.csv",
+    "sha256": "b5f686f0388121b7c222073b5d273995f99febd2e0e8569974780c652275ab63"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/1_model_350_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/1_model_350_1.0_mps.csv",
+    "sha256": "0d5661a21f7d590075171108ea9deb6b42fbfe4dab218b415d4f87b3284bb1ec"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/2_model_450_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/2_model_450_0.5_mps.csv",
+    "sha256": "1100689d0eb72d520f04abc1e8202c9cba1eaaa3b60988488a3058104a99e181"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/2_model_450_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/2_model_450_1.0_mps.csv",
+    "sha256": "68f80d7f652768f796d177293d4afa42628bdbfcf1d163ad6ec9ea11d05ea00e"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/3_model_500_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/3_model_500_0.5_mps.csv",
+    "sha256": "96600417208dc5d902c6db5df1cd3afaddc9a67870b713bd28988e239d7c8e56"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/3_model_500_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/3_model_500_1.0_mps.csv",
+    "sha256": "27c419243f86f7ce9bc89ea6c236241474068738e35e5fe0bbe846aeb2264884"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/4_model_550_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/4_model_550_0.5_mps.csv",
+    "sha256": "d35e6e61ce7cc96203f8a312cda50a9a15269387d7f0f67d2e1bb93acc640b5c"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/4_model_550_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/4_model_550_1.0_mps.csv",
+    "sha256": "e0fe5eab0eba93c8934d48360ac44ab892fdd7f6cd66d43db011c6552d35f008"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/plateau/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/plateau/summary.json",
+    "sha256": "01aa40e96d98d82e99713ac6102442d41ca3c64e2a695f19f8cbf2405fb282aa"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/server.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other.log",
+    "sha256": "6220bed1cbfffdb6c4963ab484f7d1c6022bbdef95c2991d7881a1f041a03ecb"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/1_model_200_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/1_model_200_0.5_mps.csv",
+    "sha256": "58f868e257622944f9f4e5922dc14411bf58f2840fe69b9cd9ed079d7bd34953"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/1_model_200_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/1_model_200_1.0_mps.csv",
+    "sha256": "7e5c0ec4f3272cc0716c4b50cc108f101c72a7020e65eadf46d82d76e29a5603"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/2_model_250_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/2_model_250_0.5_mps.csv",
+    "sha256": "4b4504a2e5e8cf95f75ec6f43c5188807d74bd6011d9f6e4af27b3a3945b5d9d"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/2_model_250_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/2_model_250_1.0_mps.csv",
+    "sha256": "258742df5da8446d602a932941c82c476cdb7708aa16c53ed44ac452287fa2d1"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/3_model_300_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/3_model_300_0.5_mps.csv",
+    "sha256": "baaa81d495b1384daf951cbe1acdcef57bcb913eba53dec99b9b9cfa9a631769"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/3_model_300_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/3_model_300_1.0_mps.csv",
+    "sha256": "14c4b7db483b6f6947d8a67aeaa544872e5b3653224f13007c94c70c014b3b67"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/4_model_400_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/4_model_400_0.5_mps.csv",
+    "sha256": "6e7ad6d879343dcee5ed92fcb8f9e3b17337d5b44364576b1b8be5ee193df83e"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/4_model_400_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/4_model_400_1.0_mps.csv",
+    "sha256": "3659b55bb6a539a257c4a7d24745307ba1cb2811a5c5404e18e82c934d6716a8"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/5_model_600_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/5_model_600_0.5_mps.csv",
+    "sha256": "467bc381899348c8939152e34aaa6e755660027d00bd5f1a46231a420d4b4690"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/5_model_600_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/5_model_600_1.0_mps.csv",
+    "sha256": "7255a3c4c1e748ae66bd3b03a9d9614e8d65945f6678e14641676f3c7e779a67"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/evaluation/other/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/other/summary.json",
+    "sha256": "689f32f282bba62e91348140d6f581d71146e79c6e1bf110a1c826cb905ad914"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-200-0.5.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-200-0.5.log",
+    "sha256": "cf267370de91c65f49dbe0d2fd328a5191aa533dc375c8964af162ff81f7abd3"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-200-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-200-1.0.log",
+    "sha256": "3e407e3aaa636f8a7d3aed3bba37e76d29519617c96d91e2adbc6378e22e64cf"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-450-0.5.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-450-0.5.log",
+    "sha256": "b9317a7921c81947fab997874f6fb5b638ead56bcacf923435d76df138f95d4c"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-500-0.5.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-500-0.5.log",
+    "sha256": "78d72e10bd65957832b41d05406d2bb4d7f6db3560040d0bbd52b47695de6a3d"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-500-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-500-1.0.log",
+    "sha256": "80fa7b109522c0264f90dbe3fcc7690fb56318ac3137f5af847e2207a9f5cf00"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/AB-600-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/AB-600-1.0.log",
+    "sha256": "2e9b020d272f3313f42c90225aa782bc5722ffc51846a98c9697bc1a275dee44"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/capture-200.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/capture-200.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/capture-450.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/capture-450.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "06-first-unitree-phase-gait/videos/server/recorder.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ/capture/recorder.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/run.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/run.json",
+    "sha256": "8fa925917fdddc089a2c6ab42f219d5ea2296374b7450d4bc2deabfaa4042c49"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/params/env.yaml",
+    "sha256": "906b385c7508873063d47f49c5f35f1210a2f96949a3867a154526e5e84ae25f"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/params/env.pkl",
+    "sha256": "7fdd2bc8c1cc31a172ef41eee4748b686fd14f6475f3b1bbb26293dc22c1ceff"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/git/motion_rl.diff",
+    "sha256": "c5036f565133551c80314001117e9da35feaacbc637028c41313ab0e26903293"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/tensorboard/events.out.tfevents.1797069109.autodl-container-cbfe4794e2-dacb04d1.17465.0",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/events.out.tfevents.1797069109.autodl-container-cbfe4794e2-dacb04d1.17465.0",
+    "sha256": "f65065f901731d5e149f53c0e2d1a57d45b3c759a2bc06f703480ce4016d499a"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/model_450.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/model_450.pt",
+    "sha256": "7aa38e7688cefb8e7b618926359a29335327137e8b72343cbb0a4664067414d0"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/model_500.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/model_500.pt",
+    "sha256": "1940c2572210d5a1029807a04c2e02a5b75f18326b1ae69eda5c35ef122b6322"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/model_550.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/model_550.pt",
+    "sha256": "2d1a5c3afc04908f928371ca8d31a3ea0852f33cca587748effc5ae735f9f136"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/model_600.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/phase_from_scratch_20261212-175128-281830434/model_600.pt",
+    "sha256": "def7f7f4cb3b4a3c4fbdd42c3f6bb29285119cd46de4fe7de83f118f01d3176e"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/server.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current.log",
+    "sha256": "b182ac70e4144c3b433f65facbf2ce40b6bf7ba8d4487876b668ae7d3299971e"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/1_model_500_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/1_model_500_0.5_mps.csv",
+    "sha256": "e794bdd8882f249d2f906d5cbf2447de4bf0e01a6d0614d71541172d488c82f9"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/1_model_500_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/1_model_500_1.0_mps.csv",
+    "sha256": "0f2eccf76eee1fda893a7e6c1b095b83e483a56f2a207619d0b05d41e32d62f7"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/2_model_550_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/2_model_550_0.5_mps.csv",
+    "sha256": "58f243f09ae179026b0309a320979bbd5a3fb6af64697247c91a24855f4dc5ad"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/2_model_550_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/2_model_550_1.0_mps.csv",
+    "sha256": "68e153655b6141e90ac0b99de55c05785d95f5ac3227c1ee4cdd11279e0f1200"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/3_model_600_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/3_model_600_0.5_mps.csv",
+    "sha256": "eb893a1f16242a0e38c148225ae63c9b466f1c182f767e37a49064934815fc83"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/3_model_600_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/3_model_600_1.0_mps.csv",
+    "sha256": "e62dc5266032495c745d423256b5bfab5abb481b31490bc2b4aa1abacff4c320"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/4_model_699_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/4_model_699_0.5_mps.csv",
+    "sha256": "cb784e6dab0964937cc4ccfa5eda756b6c926180a7af10e05e466e691c402cd1"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/4_model_699_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/4_model_699_1.0_mps.csv",
+    "sha256": "c86d270a4c973b7b6b02966ba7a05634ef69444126456e7aaa9e23943c60c9db"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/current/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/current/summary.json",
+    "sha256": "04ea06e3038c189d5577dfe75c1b6fdef8f20a7a38ccdb976b313b7777334bdb"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/server.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference.log",
+    "sha256": "8fbe7632bc4077ee2ce7b287fc66d93e80e8a84bfdc7a7b735b70350513d6efb"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/1_model_450_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference/1_model_450_0.5_mps.csv",
+    "sha256": "8820f2830307615bf9e454619467384f54f795952778c4408f126a3c25433ee3"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/1_model_450_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference/1_model_450_1.0_mps.csv",
+    "sha256": "760383c2dc8db67ade9a51461bd922c6a4e645e0e98dfeedc90c0c481dca1cd4"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/2_model_500_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference/2_model_500_0.5_mps.csv",
+    "sha256": "96600417208dc5d902c6db5df1cd3afaddc9a67870b713bd28988e239d7c8e56"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/2_model_500_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference/2_model_500_1.0_mps.csv",
+    "sha256": "27c419243f86f7ce9bc89ea6c236241474068738e35e5fe0bbe846aeb2264884"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/reference/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/reference/summary.json",
+    "sha256": "4e3dd094d1581602a1a98906f566d1c4f3f0d1c619cdf90c3bf3a12c40186414"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/500-0.5.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/500-0.5.log",
+    "sha256": "7b1161300f5f49931fca88224ccda0f1f5345c82b7c31b76ffc41ba0eead4ea1"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/500-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/500-1.0.log",
+    "sha256": "927617bd4e2a3c63c0f3648913a2f351a80185f24033031872a43f5b1864092c"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/600-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/600-1.0.log",
+    "sha256": "9194f4dc887701c63e1b563d4ad21b1752c9a196b85b5d9c9061a813a7713b0a"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/699-1.0.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/699-1.0.log",
+    "sha256": "59bfa26f62e71821219f464fe6c27c0f864921a431e52576940b0fc5492045b3"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/phase-500-0.5.npz",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/phase-500-0.5.npz",
+    "sha256": "491100fc395ce32c2643f3ca7a1c290c068a5737764643c0db231314a7973c15"
+  },
+  {
+    "local": "07-unitree-phase-zero-progression/evaluation/capture/phase-500-1.0.npz",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-phase-zero-analysis.zerbO4/capture/phase-500-1.0.npz",
+    "sha256": "b006cdf85adcbe1045a257c6555969b578f1260b0adbd8f3b526a096bf329c2b"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/run.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/run.json",
+    "sha256": "52428a8c74a64042170e06e0887428d321a50739be73a49dd3471e421fe49d58"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/params/agent.json",
+    "sha256": "b2618fe63f9416f525d7be1dea953e0a7b212939db268afa6624f7a05e5e7418"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/params/env.yaml",
+    "sha256": "594e0ca043e77d12236aea4ad8c4cdba4005604aebed379c8ad6fd4b6e689b4e"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/params/env.pkl",
+    "sha256": "490575e633764fa5c612be7eaf0480881b5e6130f530bf57747f3f12be7f8854"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/git/motion_rl.diff",
+    "sha256": "c5036f565133551c80314001117e9da35feaacbc637028c41313ab0e26903293"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/tensorboard/events.out.tfevents.1797075858.autodl-container-cbfe4794e2-dacb04d1.23733.0",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/events.out.tfevents.1797075858.autodl-container-cbfe4794e2-dacb04d1.23733.0",
+    "sha256": "e579808bd94f096b49002b6c313641ba4f3112f42626224d1e45a3c51b4377fe",
+    "snapshot_bytes": 7277132
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_250.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_250.pt",
+    "sha256": "58d11530225b51ac6bb8342e27d8ece437368e6e410390b367402c863cdc5625"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_300.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_300.pt",
+    "sha256": "be43daef94e5e9fbc6696e2ed130c4c50fb76f7ccd76c84de84fa53a80ef18ae"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_350.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_350.pt",
+    "sha256": "4fa1b43bee962c7828a7dd84125ee908e9933bcf7a37a38b1273b1296bcd71e4"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_1000.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_1000.pt",
+    "sha256": "a2b2e34113803f6b3874d37f77b1a00548ef4318c73c92b6ede31ee4684464d1"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_2050.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_2050.pt",
+    "sha256": "0cb7ba08a0d44dcb2a1e54e57e8d9c300c7818bb90fc01f1b51628bf043f8f79"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/model_2350.pt",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865/model_2350.pt",
+    "sha256": "bb93a284957b0db2935159e7758620fbe5d96e87fb3c17804e013ee5566cdfcb"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/server-training.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1_gain/tracking_2ms_20261212-194356-220025865.log",
+    "sha256": "46d2d78d1705716052b3ba816e1a3c91854ef7af8cf916734b55381bc729b17a",
+    "snapshot_bytes": 5532025
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/server.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval.log",
+    "sha256": "2c2926f1edafb2ab88a33133502dcf90e8155e18e5f2b6c4e6c5c87dda3e5fee"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/1_model_250_2.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/1_model_250_2.0_mps.csv",
+    "sha256": "5ca30e642da58dd6a16e4064b4d2577cd21da0ed5459f4521d23ef32fc918d1c"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/2_model_300_2.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/2_model_300_2.0_mps.csv",
+    "sha256": "fdabf6935d49d680b4da1314b92b2e1818e7ff9d7a2489f54bd5eceb6dab8851"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/3_model_350_2.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/3_model_350_2.0_mps.csv",
+    "sha256": "37356617848d0d053db9c8ad80b79001cf60a59a7a1f4b8d4e91c384f888c0ab"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/4_model_1000_2.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/4_model_1000_2.0_mps.csv",
+    "sha256": "df101605673df9529bd95364b399767dce167aaf5c4ae69db25c114352c0e704"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/5_model_2050_2.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/5_model_2050_2.0_mps.csv",
+    "sha256": "575aa0ecbe1df7396ccae5c17f9b4d823b99f025336d10906fd45f9b31f0a3e0"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/eval/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/eval/summary.json",
+    "sha256": "eef46539bc2458b17f7bdaf9e6d58e077a2320ae7ef560bde780479688aca9b4"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/capture/2050.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/capture/2050.log",
+    "sha256": "4cc7dd3a02b9f7adb1cf70f9df1ee16d70bcd4bee29c76a969d4bb079d717a6a"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/capture/250.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/capture/250.log",
+    "sha256": "d9815e31553dcf5a986c43c927f8a143d250c2166cbf89c418eb0f8070381d5f"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/capture/300.log",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/capture/300.log",
+    "sha256": "4dbb0fcbafefba36c482bcefcb5f4623d7a84f56556b3bda62ae4614a14a0bcd"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/capture/speed2-2050.npz",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/capture/speed2-2050.npz",
+    "sha256": "b43da658b3ee2fffb8c5bdc85a9086f4fd2710edb11cdd97b54f857807fd1844"
+  },
+  {
+    "local": "08-unitree-phase-fixed-2ms/evaluation/capture/speed2-250.npz",
+    "server": "/root/autodl-tmp/motion_ws/runs/g1-speed2-review.sX1mCP/capture/speed2-250.npz",
+    "sha256": "88f23231ffccd34eddfec7d704ff2cd1a1f47f8d0c852a319d1c9b77017e4738"
   }
 ]

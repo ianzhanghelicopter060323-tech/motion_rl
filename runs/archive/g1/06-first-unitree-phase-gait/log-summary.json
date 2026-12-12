@@ -1,0 +1,37 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/runs/g1_gain/gait-ab-scratch.nJc0Xz/AB",
+  "evaluation_server_directory": "/root/autodl-tmp/motion_ws/runs/g1-ab-eval.7vy0eQ",
+  "archive_time": "2026-12-12T17:00:43.440054+08:00",
+  "git_commit": "6b9d4ab7ebe17a066b1aa77607ff9508f94d2464",
+  "first_update": 0,
+  "last_update": 723,
+  "last_console_update": 723,
+  "recorded_updates": 724,
+  "planned_updates": 3000,
+  "peak_reward_iteration": 510,
+  "peak_reward": 31.102705001831055,
+  "last_reward": -6.237963676452637,
+  "last_episode_steps": 22.239999771118164,
+  "last_torso_contact_fraction": 1.0,
+  "sustained_collapse_window": [
+    547,
+    566
+  ],
+  "termination_reason": "PPO initial probability ratio consistency check",
+  "initial_ratio_max_error": 0.03294062614440918,
+  "initial_ratio_max_error_limit": 0.03,
+  "latest_checkpoint": 700,
+  "ranked_evaluated_checkpoints": [
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600
+  ],
+  "best_checkpoint": 200,
+  "gpu": "NVIDIA GeForce RTX 4090, 580.76.05, 24564 MiB"
+}

@@ -1,0 +1,51 @@
+{
+  "num_steps_per_env": 24,
+  "save_interval": 50,
+  "logger": "tensorboard",
+  "obs_groups": {
+    "policy": [
+      "policy",
+      "history"
+    ],
+    "critic": [
+      "critic"
+    ]
+  },
+  "policy": {
+    "actor_hidden_dims": [
+      512,
+      256,
+      128
+    ],
+    "critic_hidden_dims": [
+      512,
+      256,
+      128
+    ],
+    "estimator_hidden_dims": [
+      256,
+      128
+    ],
+    "latent_dim": 16,
+    "position_std": 1.0,
+    "gain_std": 0.25,
+    "position_dim": 37,
+    "gain_dim": 24
+  },
+  "algorithm": {
+    "num_learning_epochs": 5,
+    "num_mini_batches": 4,
+    "learning_rate": 0.001,
+    "schedule": "fixed",
+    "desired_kl": null,
+    "clip_param": 0.2,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "value_loss_coef": 1.0,
+    "entropy_coef": 0.0,
+    "use_clipped_value_loss": true,
+    "max_grad_norm": 1.0,
+    "auxiliary_coef": 1.0,
+    "latent_beta": 0.01
+  }
+}
