@@ -1,0 +1,26 @@
+{
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/model_199.pt",
+  "seed": 42,
+  "num_envs": 32,
+  "results": [
+    {
+      "speed_m_s": 0.5,
+      "completed": 32,
+      "falls": 0,
+      "completion_rate": 1.0,
+      "mean_duration_s": 20.0,
+      "valid_steps": 32000,
+      "vx_rmse_m_s": 0.4959456301868091
+    },
+    {
+      "speed_m_s": 1.0,
+      "completed": 32,
+      "falls": 0,
+      "completion_rate": 1.0,
+      "mean_duration_s": 20.0,
+      "valid_steps": 32000,
+      "vx_rmse_m_s": 0.4140214232089918
+    }
+  ]
+}

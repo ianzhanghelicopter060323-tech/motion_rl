@@ -1,0 +1,6 @@
+a1ff204 2026-12-12T01:31:58+08:00 Add matched G1 whole-body gain training
+2d0ff1a 2026-12-12T00:36:08+08:00 Add matched fixed-PD control for G1 training
+ad98038 2026-12-11T23:58:24+08:00 Use a new output directory for each G1 continuation
+5914553 2026-12-11T23:47:45+08:00 Add G1 checkpoint 200 continuation entry point
+2a7a385 2026-12-11T15:48:55+08:00 G1 full 3000 iteration test run
+081e60f 2026-12-11T15:47:30+08:00 Add zero-entropy G1 joint training and checkpoint selection

@@ -101,6 +101,17 @@ done
 
 运行 `g1_gain.sh evaluate --checkpoint` 评测各组的同轮 checkpoint。双档完成率与前向 RMSE 沿用此前标准。汇总还会记录各关节组的实际增益均值、偏移绝对值均值、增益边界占比，以及策略步末估计力矩请求达到执行器上限的比例。
 
+### G1 网格视频
+
+服务器的 Isaac Sim 5.1 与 595 系列驱动组合在启动 RTX 视口时可能退出。可用无窗口 Isaac Lab 回放导出原始 USD 网格及逐帧连杆姿态，再用有 EGL 的 Linux 环境生成 MP4。外部渲染环境需要 `moderngl`、`numpy`、`Pillow`、`imageio` 和 `imageio-ffmpeg`。在 Mesa 上可设置 `LIBGL_ALWAYS_SOFTWARE=1`。
+
+```bash
+bash script/record_g1.sh --mesh-data --checkpoint runs/g1_gain/20261212-013334-104963/model_300.pt \
+  --speed 1.0 --output g1_300_1ms.npz
+LIBGL_ALWAYS_SOFTWARE=1 bash script/render_g1_mesh.sh \
+  --input g1_300_1ms.npz --output g1_300_1ms.mp4
+```
+
 ## 首轮实验与调参判据
 
 首轮直接正式训练，使用已有 Go2 平地场景。训练前只检查实现正确性。已有 2,048 个环境、120 次迭代的固定 PD 记录用于估算吞吐，末段平均回合长度或训练日志中的速度误差不能代替固定指令评测。沿用 headless 训练，可视化演示可复用同一 checkpoint。

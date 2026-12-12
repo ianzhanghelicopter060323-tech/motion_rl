@@ -1,0 +1,31 @@
+{
+  "num_envs": 32,
+  "seed": 42,
+  "duration_s": 20.0,
+  "max_rmse_m_s": null,
+  "candidates": [
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_600.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 0,
+          "falls": 32,
+          "completion_rate": 0.0,
+          "mean_duration_s": 0.4,
+          "valid_steps": 640,
+          "vx_rmse_m_s": 0.984810421670516
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 0,
+          "falls": 32,
+          "completion_rate": 0.0,
+          "mean_duration_s": 0.4,
+          "valid_steps": 640,
+          "vx_rmse_m_s": 1.0546809907111607
+        }
+      ]
+    }
+  ]
+}

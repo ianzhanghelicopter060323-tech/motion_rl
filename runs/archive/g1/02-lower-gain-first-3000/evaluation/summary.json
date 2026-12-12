@@ -1,0 +1,131 @@
+{
+  "num_envs": 32,
+  "seed": 42,
+  "duration_s": 20.0,
+  "max_rmse_m_s": [
+    0.2,
+    0.3
+  ],
+  "candidates": [
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_200.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.14774005601307694
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.24569485616900189
+        }
+      ],
+      "passed": true
+    },
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_250.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.08393081135763916
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.1804789559178231
+        }
+      ],
+      "passed": true
+    },
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_300.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.08638643934285851
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.15556935257398005
+        }
+      ],
+      "passed": true
+    },
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_400.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.07427837921987752
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.12808312069263214
+        }
+      ],
+      "passed": true
+    },
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_450.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.10010014602364745
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 32,
+          "falls": 0,
+          "completion_rate": 1.0,
+          "mean_duration_s": 20.0,
+          "valid_steps": 32000,
+          "vx_rmse_m_s": 0.16007294152806176
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

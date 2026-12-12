@@ -1,0 +1,14 @@
+{
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "entropy_coef": 0.0,
+  "resume": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_200.pt",
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  }
+}

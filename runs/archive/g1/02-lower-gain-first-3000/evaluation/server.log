@@ -1,0 +1,1611 @@
+bash: cannot set terminal process group (1704): Inappropriate ioctl for device
+bash: no job control in this shell
+Training environment ready in /root/autodl-tmp/motion_ws/repos/motion_rl
+Python: /root/autodl-tmp/motion_ws/env/bin/python
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /root/autodl-tmp/motion_rl/repos/IsaacLab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261211_233106.log
+2026-12-11T15:31:06Z [3ms] [Warning] [carb.crashreporter-breakpad.plugin] [previous crash] preventing upload of minidump due to user opt-out: '/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/cb02bdbe-e0c9-4c34-21b8edaa-92304222.dmp'
+2026-12-11T15:31:06Z [258ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-11T15:31:07Z [1,131ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-11T15:31:08Z [1,638ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-11T15:31:08Z [2,050ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.104.02    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA RTX PRO 6000 Blackwell .. | Yes: 0 |     | 97887   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2bb1      | 409e7b21.. |
+|     |                                  |        |     |            | 10        |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-78-generic
+| Processor: INTEL(R) XEON(R) GOLD 6530
+| Bare Metal Cores: 64 | Bare Metal Logical Cores: 128
+| Core Usage Quota: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 118784 | Free Memory: 117140
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-11T15:31:18Z [12,452ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+Evaluation output: /root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:31:28Z [21,795ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 9.192392 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 1.280817 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:32:35Z [88,700ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.282871 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.922183 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+{'checkpoint': '/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_200.pt', 'results': [{'speed_m_s': 0.5, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.14774005601307694}, {'speed_m_s': 1.0, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.24569485616900189}], 'passed': True}
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:33:39Z [153,058ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.273457 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.916099 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:34:45Z [219,186ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.287581 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.849471 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+{'checkpoint': '/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_250.pt', 'results': [{'speed_m_s': 0.5, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.08393081135763916}, {'speed_m_s': 1.0, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.1804789559178231}], 'passed': True}
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:35:51Z [285,176ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.276246 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.837193 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:36:57Z [350,666ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.269639 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.821954 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+{'checkpoint': '/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_300.pt', 'results': [{'speed_m_s': 0.5, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.08638643934285851}, {'speed_m_s': 1.0, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.15556935257398005}], 'passed': True}
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:38:02Z [416,121ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.265854 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.833464 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:39:03Z [477,182ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.267637 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.815729 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+{'checkpoint': '/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_400.pt', 'results': [{'speed_m_s': 0.5, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.07427837921987752}, {'speed_m_s': 1.0, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.12808312069263214}], 'passed': True}
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:40:06Z [540,112ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.280286 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.811401 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.005
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+2026-12-11T15:41:11Z [604,676ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)
+[INFO]: Time taken for scene creation : 0.280987 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 32
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : ['/World/ground']
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.857170 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (144,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 144)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (147,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 18 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | evaluation_sample       |    1.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+{'checkpoint': '/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_450.pt', 'results': [{'speed_m_s': 0.5, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.10010014602364745}, {'speed_m_s': 1.0, 'completed': 32, 'falls': 0, 'completion_rate': 1.0, 'mean_duration_s': 20.0, 'valid_steps': 32000, 'vx_rmse_m_s': 0.16007294152806176}], 'passed': True}
+Earliest passing checkpoint: /root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_200.pt

@@ -1,0 +1,31 @@
+{
+  "num_envs": 32,
+  "seed": 42,
+  "duration_s": 20.0,
+  "max_rmse_m_s": null,
+  "candidates": [
+    {
+      "checkpoint": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_500.pt",
+      "results": [
+        {
+          "speed_m_s": 0.5,
+          "completed": 0,
+          "falls": 32,
+          "completion_rate": 0.0,
+          "mean_duration_s": 0.36,
+          "valid_steps": 576,
+          "vx_rmse_m_s": 1.2866048422243428
+        },
+        {
+          "speed_m_s": 1.0,
+          "completed": 0,
+          "falls": 32,
+          "completion_rate": 0.0,
+          "mean_duration_s": 0.34,
+          "valid_steps": 544,
+          "vx_rmse_m_s": 1.328036567597168
+        }
+      ]
+    }
+  ]
+}

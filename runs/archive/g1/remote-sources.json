@@ -1,0 +1,477 @@
+[
+  {
+    "local": "01-official-fixed-pd/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/params/agent.json",
+    "sha256": "23e8842a9ccb9adacddbe2cabf2d4d111c2eda49346e47337aa2f777217ecb01"
+  },
+  {
+    "local": "01-official-fixed-pd/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/params/env.pkl",
+    "sha256": "40387065059caf1b791b2bd374e44bb207edcf20b66bb2b775c3a2eebce71a38"
+  },
+  {
+    "local": "01-official-fixed-pd/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/params/env.yaml",
+    "sha256": "c9e7f39f9013b8e7aa465e5ca22c6e47df0021ad9b949b04e1164f6b2b0720b3"
+  },
+  {
+    "local": "01-official-fixed-pd/tensorboard/events.out.tfevents.1796970537.autodl-container-pdst3hvswl-c537cc68.2621.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/events.out.tfevents.1796970537.autodl-container-pdst3hvswl-c537cc68.2621.0",
+    "sha256": "ba7c643ae677431d917e0569a0982f2cfd28134a16253fcf27ae9bfad2c7e55e"
+  },
+  {
+    "local": "01-official-fixed-pd/model_199.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/model_199.pt",
+    "sha256": "609ab20f60cfb6cf47416b8b4b13486de4cfc552829832b24e93aba630128420"
+  },
+  {
+    "local": "02-lower-gain-first-3000/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "02-lower-gain-first-3000/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/params/env.pkl",
+    "sha256": "7ab08f307795a8d8c4077196dce41fa4565cb3c807b7d569e561a237c7d92b89"
+  },
+  {
+    "local": "02-lower-gain-first-3000/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/params/env.yaml",
+    "sha256": "a7376927649928cd9e2466dbd15881f34189ecac6b4f800a832c8379b4aee049"
+  },
+  {
+    "local": "02-lower-gain-first-3000/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/git/motion_rl.diff",
+    "sha256": "0bf7047a7334aa5cdf71ee180a16526137d0cda7034a07f5f51e70aa27dc7946"
+  },
+  {
+    "local": "02-lower-gain-first-3000/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/run.json",
+    "sha256": "2c6a164cce9836f7ae7f14c079b77afde505ccf7c4aa3b9c77a0b6e2d73aec5b"
+  },
+  {
+    "local": "02-lower-gain-first-3000/tensorboard/events.out.tfevents.1796975905.autodl-container-pdst3hvswl-c537cc68.8216.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/events.out.tfevents.1796975905.autodl-container-pdst3hvswl-c537cc68.8216.0",
+    "sha256": "fe036dc390cc1ad9c5df2cfce7d24b7fdaf675773c1500bee42c9d83d2feb97d"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_200.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_200.pt",
+    "sha256": "8ea185e132a8d79c4d34ec5c2f6d824129c8195e46bd1848f1c783f54862f864"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_250.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_250.pt",
+    "sha256": "dd5ff3f56677bdaeca00957a141adbf5f2aa3d815a8b0587cf219df4de6f8762"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_300.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_300.pt",
+    "sha256": "721df39c8153902b133f741b6bbc38907ade2fe95805ff8b7ef52f24e9aecbd0"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_400.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_400.pt",
+    "sha256": "9110bab2877544a648c9c45ed09b7ae3bedf795a48dba63ed9f1d5034aadfc1a"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_450.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_450.pt",
+    "sha256": "a8afe6d804b6fd0f9c47addc3931db7074dccab9fa2d751cf0d588a248119368"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_500.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_500.pt",
+    "sha256": "101398d07393221adbc90ada69bf853945904e490d9a0b70f57a8bb84dc13819"
+  },
+  {
+    "local": "02-lower-gain-first-3000/model_2999.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/model_2999.pt",
+    "sha256": "3eec7040aea67760ef476027085513aaf283c97c7876b61da58439aa9cc5e464"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/params/env.pkl",
+    "sha256": "c7c4be4d6490b41ddf2ede55b6fef0a2eca4c352349bb8692cb3c8813d6a7b4f"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/params/env.yaml",
+    "sha256": "2b2e7fb88d39c31b476cb814e8dde0b3af7c671404cd9be83e65a8b5a8b6b5ed"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/git/motion_rl.diff",
+    "sha256": "0bf7047a7334aa5cdf71ee180a16526137d0cda7034a07f5f51e70aa27dc7946"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/run.json",
+    "sha256": "481989150d042440666aae33b1024daf7f95b16182732f0a26b3ef06095cdd51"
+  },
+  {
+    "local": "03-resume-from200/initial-attempt/tensorboard/events.out.tfevents.1797003923.autodl-container-pdst3hvswl-c537cc68.2631.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000/events.out.tfevents.1797003923.autodl-container-pdst3hvswl-c537cc68.2631.0",
+    "sha256": "6680b219d8c6fd4985f1ba363cda3715d166b74c862e51d86d28633cd6876d3e"
+  },
+  {
+    "local": "03-resume-from200/retry/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "03-resume-from200/retry/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/params/env.pkl",
+    "sha256": "a1ca41fd749541755a7a17a7615537ec7b75b6c3bdb380245e56f055219a9d6f"
+  },
+  {
+    "local": "03-resume-from200/retry/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/params/env.yaml",
+    "sha256": "4a00781c1c1330dc53dede514377f081de41154d701936ba823c19832580edd8"
+  },
+  {
+    "local": "03-resume-from200/retry/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/git/motion_rl.diff",
+    "sha256": "0bf7047a7334aa5cdf71ee180a16526137d0cda7034a07f5f51e70aa27dc7946"
+  },
+  {
+    "local": "03-resume-from200/retry/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/run.json",
+    "sha256": "481989150d042440666aae33b1024daf7f95b16182732f0a26b3ef06095cdd51"
+  },
+  {
+    "local": "03-resume-from200/retry/tensorboard/events.out.tfevents.1797004597.autodl-container-pdst3hvswl-c537cc68.3888.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/events.out.tfevents.1797004597.autodl-container-pdst3hvswl-c537cc68.3888.0",
+    "sha256": "4db129fd1a1625c0d28a571b04cb49a84688d754e528f9ace612cf631e52bb4f"
+  },
+  {
+    "local": "03-resume-from200/retry/model_400.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/model_400.pt",
+    "sha256": "9781f67f5cc555517ba87a5b82052a2752e70237de79030492562caa06201fd5"
+  },
+  {
+    "local": "03-resume-from200/retry/model_450.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from200_3000_retry_20261211-235607/model_450.pt",
+    "sha256": "489b60fa4e5f4c2b274064fdf5b6934168525d16aff3284e1fd5cf7d67ba2af1"
+  },
+  {
+    "local": "04-resume-from250/run/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "04-resume-from250/run/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/params/env.pkl",
+    "sha256": "3ac9072b746391e5a7c620ef460001b32caecf2cbcd9f0b66881f6946aa4ae8e"
+  },
+  {
+    "local": "04-resume-from250/run/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/params/env.yaml",
+    "sha256": "6700e32ab13c99621603d0826f99c7decce6b3a011d0e960e54fe5ec2b37f9f6"
+  },
+  {
+    "local": "04-resume-from250/run/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/git/motion_rl.diff",
+    "sha256": "490e56c292eff59758e50e63226877c323ec643132458a8d2d368825f87a7bec"
+  },
+  {
+    "local": "04-resume-from250/run/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/run.json",
+    "sha256": "f1b997120244d0aa7d5482e7b346a128dba641ec4aee0dfb381d17f559d76716"
+  },
+  {
+    "local": "04-resume-from250/run/tensorboard/events.out.tfevents.1797005879.autodl-container-pdst3hvswl-c537cc68.5422.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/events.out.tfevents.1797005879.autodl-container-pdst3hvswl-c537cc68.5422.0",
+    "sha256": "c23cc57e0c53374e5039f752f9c502260eabb6ab17aa0b496e352c997a05f556"
+  },
+  {
+    "local": "04-resume-from250/run/model_350.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/model_350.pt",
+    "sha256": "d4e4a58354b454a1febdb28a59f9a1cb7c4ff24e7509f66bbd6d642c6780e057"
+  },
+  {
+    "local": "04-resume-from250/run/model_400.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_from250_3000_20261212-001728-892275797/model_400.pt",
+    "sha256": "f4c5b5bc69c1cd3c730add4c84718b020bda58ff5cc1f4f296d9ea144bb352bf"
+  },
+  {
+    "local": "04-resume-from250/smoke/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/params/agent.json",
+    "sha256": "6e08a6b040d86b51a79209b15d88854d4033d95c455e63a17dd796d11c40b168"
+  },
+  {
+    "local": "04-resume-from250/smoke/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/params/env.pkl",
+    "sha256": "a1e4ec9bc4c2ca78b8b2e3f9af964bcaaef1bb4fde623b9d4fd68aa2bd9e103d"
+  },
+  {
+    "local": "04-resume-from250/smoke/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/params/env.yaml",
+    "sha256": "862fcf4ef15e2f5032dc75853be944420b21cab9a1228f1793764a3f3815e711"
+  },
+  {
+    "local": "04-resume-from250/smoke/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/git/motion_rl.diff",
+    "sha256": "490e56c292eff59758e50e63226877c323ec643132458a8d2d368825f87a7bec"
+  },
+  {
+    "local": "04-resume-from250/smoke/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/run.json",
+    "sha256": "a710903e6bd2fe5dbc7d274f56fb9e9e669eafde39454872c75056745fb27b0e"
+  },
+  {
+    "local": "04-resume-from250/smoke/tensorboard/events.out.tfevents.1797005657.autodl-container-pdst3hvswl-c537cc68.4940.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/events.out.tfevents.1797005657.autodl-container-pdst3hvswl-c537cc68.4940.0",
+    "sha256": "cc7a7c9c591b5b83e7b76f3e2b7829a65edc5ab8d0d781a3c7e516aca6c5cb23"
+  },
+  {
+    "local": "04-resume-from250/smoke/model_251.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy/model_251.pt",
+    "sha256": "dc312b22a908deca6ee76bf1cc5b89ffa4f9d618851ca44c27c3741e437d2e0b"
+  },
+  {
+    "local": "05-matched-fixed-pd/params/agent.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/params/agent.json",
+    "sha256": "f7bbfb706c3b57afa5b85f4c1a5ab15b7fcc0bbc3b921b12b185931f09c119ce"
+  },
+  {
+    "local": "05-matched-fixed-pd/params/env.pkl",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/params/env.pkl",
+    "sha256": "447ff0263d045f99847392f934818ca17d6960a39b29c7726f4518b966eefdf3"
+  },
+  {
+    "local": "05-matched-fixed-pd/params/env.yaml",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/params/env.yaml",
+    "sha256": "01ba23dcaf820fa179f52001d7ac3ad120769667d2a76d6ba6f6d637bd055a06"
+  },
+  {
+    "local": "05-matched-fixed-pd/git/motion_rl.diff",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/git/motion_rl.diff",
+    "sha256": "fdbb896a376ba70213adb57c4ba4f4dae42d2758f6bfea5a7066f865cd690f5e"
+  },
+  {
+    "local": "05-matched-fixed-pd/run.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/run.json",
+    "sha256": "b8e8f38cddde1d1ed0048fc872518f5fbdcf5f3975c280ffd43800d404b4307e"
+  },
+  {
+    "local": "05-matched-fixed-pd/tensorboard/events.out.tfevents.1797007055.autodl-container-pdst3hvswl-c537cc68.7802.0",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/events.out.tfevents.1797007055.autodl-container-pdst3hvswl-c537cc68.7802.0",
+    "sha256": "dd0ec3ff6db0a173f5a9ad2a74ea20e533988c618c01f389577565225ff98a2f"
+  },
+  {
+    "local": "05-matched-fixed-pd/model_400.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_400.pt",
+    "sha256": "a337bffdf8969307634b3ab05c4951b3a93127cd83f7ea0f8a1f306751c8cee7"
+  },
+  {
+    "local": "05-matched-fixed-pd/model_500.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_500.pt",
+    "sha256": "352dfdc9cde477a53ec713a7f8498fb072d31341bebeb8dd7da45b6c3b5caf61"
+  },
+  {
+    "local": "05-matched-fixed-pd/model_550.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_550.pt",
+    "sha256": "a3ccf537837aaf476aa3a309c593e41acd036d098250231650f71bd7f419a176"
+  },
+  {
+    "local": "05-matched-fixed-pd/model_600.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_600.pt",
+    "sha256": "c41a5dbee31b38f973cb7ff902c51de8742ed83689a89762513471ba42ee3f99"
+  },
+  {
+    "local": "05-matched-fixed-pd/model_1450.pt",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/seed42_20261212-003707/model_1450.pt",
+    "sha256": "e445d6fb66a4632ff723ab375bd733594ba65dc0cc23686f73e6533c211bc303"
+  },
+  {
+    "local": "01-official-fixed-pd/evaluation/20261211-152654-986014/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/evaluation/20261211-152654-986014/summary.json",
+    "sha256": "170d6fe5a4ba64eec925def2ad30b4443ec7772ea2fa61eac7c490053634caab"
+  },
+  {
+    "local": "01-official-fixed-pd/evaluation/20261211-152742-889032/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200/evaluation/20261211-152742-889032/summary.json",
+    "sha256": "170d6fe5a4ba64eec925def2ad30b4443ec7772ea2fa61eac7c490053634caab"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/1_model_200_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/1_model_200_0.5_mps.csv",
+    "sha256": "11677e6dffe458343a728ecd8a28637406f2f9b270607ea365748fe7b3f59b70"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/1_model_200_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/1_model_200_1.0_mps.csv",
+    "sha256": "e976b36fe14331a4d98e13aee678909c74b8b3cee1a866c523dfbff1659e4b8d"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/2_model_250_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/2_model_250_0.5_mps.csv",
+    "sha256": "d7ecfb9b54350034685379f81853b69b9025a7725b1837ebdf7fef50256b642c"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/2_model_250_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/2_model_250_1.0_mps.csv",
+    "sha256": "766a87fb6aed92e673f11388fe1876ec57eda5925adc1f8f1922224354979cf1"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/3_model_300_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/3_model_300_0.5_mps.csv",
+    "sha256": "18a3d3609587670675a748bf331b8f7716cafa4435ce48a2b0471fdd6c43a925"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/3_model_300_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/3_model_300_1.0_mps.csv",
+    "sha256": "f899d87694ed399cb23c3617b6a35df4e2c7611bb48262298944d17d7a7782a5"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/4_model_400_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/4_model_400_0.5_mps.csv",
+    "sha256": "75225337667e250d05f53193c2bc1a95439b27ed22d299c10e40a14eb32a7f3e"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/4_model_400_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/4_model_400_1.0_mps.csv",
+    "sha256": "9df42dba2ecb483749b9152e94d23b11c5fff19af9036336dcc097ff1b9f3aa6"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/5_model_450_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/5_model_450_0.5_mps.csv",
+    "sha256": "c9ea761823d2ec5258c810afbb10550e3007cc5fb996d195650800b72cd20f93"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/5_model_450_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/5_model_450_1.0_mps.csv",
+    "sha256": "60ebbe957fa4f3a48b23958cb60fa8496942d3409ebc5b0a024e2ea482c45a11"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/zero_entropy_3000/evaluation/restart_candidates/summary.json",
+    "sha256": "b12e5d3f59e2965b6aaa0ae0ae2eb5a60743ef659d81b75f3dacf262b32e8ce5"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed500/1_model_500_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed500/1_model_500_0.5_mps.csv",
+    "sha256": "ab0881117fc39328acf45a0d073937e8b7450415ee0b94937f4f5f85141a2f81"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed500/1_model_500_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed500/1_model_500_1.0_mps.csv",
+    "sha256": "370bd814809ff6861ebd0424a4d0c67e7e9b84f5ed78f35a8e554ae659007e59"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed500/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed500/summary.json",
+    "sha256": "a5cb8253be322cffe7d0cab1e6fb85d3eff5218e70cc08b58a0ab70de6878ea0"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed500.log",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed500.log",
+    "sha256": "2a89d0ca2168a678c69d8199a9059a56fdbb510e4991ebaa9a9edffb8fa79e5d"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed550/1_model_550_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed550/1_model_550_0.5_mps.csv",
+    "sha256": "e60ba342c68cee23912fd767d8b47a30c678a62e213e685ffcc92d0c46214443"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed550/1_model_550_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed550/1_model_550_1.0_mps.csv",
+    "sha256": "a3fb492ed8e3a91bfc79cbd91e217f0cb58681697b59b67e2b15d99904aa0b63"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed550/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed550/summary.json",
+    "sha256": "5b9b6b210a4f96da1bedcb5b0ea6f586353d2174e4fe72361b835d7a96c24442"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed550.log",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed550.log",
+    "sha256": "558a31a686a560a1a496dcff7fab32525db31fe7bc6175a9acf4c212e207fd1c"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed600/1_model_600_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed600/1_model_600_0.5_mps.csv",
+    "sha256": "0b65d11824b0be2b40c1398084e8767b77c33fe8ee6b38cf6c7a20aca6f4a196"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed600/1_model_600_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed600/1_model_600_1.0_mps.csv",
+    "sha256": "d005b554b4b61f56f914852e82c78513e7080ee45335e5648c2e7511405570e0"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed600/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed600/summary.json",
+    "sha256": "c25f53cfdf3fbe13ffe7e62b17b026b5e2c534d65c22805aefc5cb550c6fa415"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/fixed600.log",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/fixed600.log",
+    "sha256": "83e3f2704591dcc7aaf33ce0b5b43f9efc8545513900900c5f876556e704fa34"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/joint500/1_model_500_0.5_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/joint500/1_model_500_0.5_mps.csv",
+    "sha256": "8770f8022e90fb6b79aa2989293c36a12660079ff9522dab76f46f3c140ac47b"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/joint500/1_model_500_1.0_mps.csv",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/joint500/1_model_500_1.0_mps.csv",
+    "sha256": "27f7ef7dc8513395adb623ccee2ca9ae54a11fed97f5e075c70bdbbf4578692c"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/joint500/summary.json",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/joint500/summary.json",
+    "sha256": "503db045db7e352ba00089738f2816e3eeaad6b184d75c6330de6bd66f586832"
+  },
+  {
+    "local": "05-matched-fixed-pd/evaluation/joint500.log",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd_control/comparison.BKNn5yOu/joint500.log",
+    "sha256": "f8d5df693e7a4b3ae2646c104b8819435556b486065d1a2adb62093f4f9e18fb"
+  },
+  {
+    "local": "01-official-fixed-pd/server-preflight.log",
+    "server": "/root/autodl-tmp/pro6000-g1-preflight.log",
+    "sha256": "fcbbd43c17505692a4e80af69cdb57cc7a8ed6d940d377a6470468f1ba09131c"
+  },
+  {
+    "local": "01-official-fixed-pd/evaluation/server.log",
+    "server": "/root/autodl-tmp/pro6000-g1-baseline-eval.log",
+    "sha256": "b51d19f3f91b6f0f724cf52eef4c304dc50c1a9f89ed7c549f8529c66b986ac3"
+  },
+  {
+    "local": "02-lower-gain-first-3000/evaluation/server.log",
+    "server": "/root/autodl-tmp/g1-restart-candidates.log",
+    "sha256": "57c24b443160a4bac9be0feb2313b4c125c4925b5d7ba96a49633d47a5b8c193"
+  },
+  {
+    "local": "03-resume-from200/retry/server.log",
+    "server": "/root/autodl-tmp/zero_entropy_from200_3000_retry_20261211-235607.log",
+    "sha256": "3c55bc49ed6cef5842bc5cf5f8d2ba2155c9f0958d508d6006268441241e8884"
+  },
+  {
+    "local": "04-resume-from250/smoke/server.log",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_gain/from250_smoke.sf7WmKIy.log",
+    "sha256": "03ad12ceb37683d32803aec2b8966d16d63dbcf8578deb70c29daa5fdfeabf3d"
+  },
+  {
+    "local": "00-reproducibility/train_g1_from250.sh",
+    "server": "/root/autodl-tmp/motion_ws/repos/motion_rl/script/train_g1_from250.sh",
+    "sha256": "06719ac0a3160edaa88f6d96bb86d13acc08744d766ba3a0154a235f79ad3621"
+  },
+  {
+    "local": "00-reproducibility/nvidia-headless-icd.json",
+    "server": "/root/autodl-tmp/nvidia-headless-icd.json",
+    "sha256": "a118d38fb605d32d10559539d14d7359aca93ca151087994677b0a440d338bd4"
+  },
+  {
+    "local": "05-matched-fixed-pd/server-smoke.log",
+    "server": "/root/autodl-tmp/motion_ws/g1-fixed-check.HGHY1eWO/fixed-final.log",
+    "sha256": "6cf469cd82255632ff88d7dc55483bb70434ffbaacf40ca14c110a5357087bd0"
+  }
+]

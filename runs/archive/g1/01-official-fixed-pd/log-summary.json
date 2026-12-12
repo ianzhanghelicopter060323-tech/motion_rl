@@ -1,0 +1,12 @@
+{
+  "server_directory": "/root/autodl-tmp/motion_ws/repos/motion_rl/runs/g1_fixed_pd/pro6000_baseline_200",
+  "first_update": 0,
+  "last_update": 199,
+  "recorded_updates": 200,
+  "peak_reward_iteration": 0,
+  "peak_reward": -0.46916380524635315,
+  "last_reward": -6.500219345092773,
+  "last_episode_steps": 936.4099731445312,
+  "last_torso_contact_fraction": 0.1692708432674408,
+  "sustained_collapse_window": null
+}
