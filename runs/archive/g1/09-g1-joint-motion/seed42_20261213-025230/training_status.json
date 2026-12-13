@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "last_valid_iteration": 2999,
+  "completed_updates": 3000,
+  "latest_checkpoint": "/root/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_20261213-025230/latest.pt"
+}

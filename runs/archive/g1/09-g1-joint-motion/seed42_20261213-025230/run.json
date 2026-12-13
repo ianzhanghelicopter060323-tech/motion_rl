@@ -1,0 +1,82 @@
+{
+  "forward_command_range_m_s": [
+    0.0,
+    2.0
+  ],
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "control_mode": "variable_gain",
+  "gait": "phase",
+  "alternation_weight": 0.0,
+  "foot_progression_weight": 0.0,
+  "swing_clearance_target_m": 0.08,
+  "phase_contact_reduction": "sum",
+  "kp_step": 1.0,
+  "kd_step": 0.1,
+  "gain_scope": "lower",
+  "full_gain_observation": false,
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 3000,
+  "entropy_coef": 0.0,
+  "resume": null,
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "git_commit": "bd02c97a00363cb97d9665ea78488014cfee2b68",
+  "joint_motion": {
+    "phase_mode": "adaptive",
+    "normalization": "fixed",
+    "turn_period_s": [
+      1.2,
+      0.8
+    ]
+  },
+  "action_dim": 61,
+  "action_scales_and_limits": {
+    "position_scale": 0.5,
+    "gain_scale": 0.5,
+    "gain_ratio_range": [
+      0.5,
+      1.5
+    ],
+    "kp_step": 1.0,
+    "kd_step": 0.1,
+    "position_mean_limit": 16.0,
+    "gain_mean_limit": 256.0
+  },
+  "command_sampling": {
+    "stand": 0.15,
+    "walk_05": 0.1,
+    "walk_10": 0.1,
+    "walk_20": 0.15,
+    "walk_random": 0.25,
+    "turn": 0.1,
+    "arc": 0.15
+  },
+  "arc_yaw_limit": "1 - 0.3 * vx",
+  "command_resample_s": [
+    3.0,
+    6.0
+  ],
+  "phase_contact_weight": 0.18,
+  "standing_quality_weight": 0.2,
+  "monitor": {
+    "protection_updates": 300,
+    "check_interval": 50,
+    "trend_updates": 150,
+    "bad_windows": 3,
+    "min_samples_per_class": 128,
+    "min_improvement": 0.03,
+    "max_tracking_error": 0.45,
+    "stable_contact": 0.2,
+    "stable_length_fraction": 0.8,
+    "collapse_contact": 0.7,
+    "collapse_length_fraction": 0.4,
+    "collapse_tracking_delta": 0.15
+  },
+  "early_stop": "shadow",
+  "automatic_evaluation": true
+}
