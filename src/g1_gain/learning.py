@@ -87,6 +87,14 @@ class G1TrainingRunner(GainRunner):
             if count:
                 self.writer.add_scalar(f"Motion/{name}/vx_rmse", (vx / count) ** 0.5, step)
                 self.writer.add_scalar(f"Motion/{name}/yaw_rmse", (yaw / count) ** 0.5, step)
+        refinement = getattr(task, "g1_refinement", None)
+        if refinement is not None:
+            fields = ("alternating_landings", "length_scored_landings", "frequency_reward",
+                      "length_reward", "clearance_reward")
+            row["gait_refinement"] = dict(zip(fields, refinement.totals.tolist(), strict=True))
+            refinement.totals.zero_()
+            for name, value in row["gait_refinement"].items():
+                self.writer.add_scalar(f"GaitRefinement/{name}", value, step)
         self.append_record("motion_metrics.jsonl", row)
         trigger, backups = self.motion_monitor.update(row)
         if backups:

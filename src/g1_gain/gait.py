@@ -114,3 +114,147 @@ def standing_quality(env):
     drift = robot.root_lin_vel_b[:, :2].square().sum(dim=1) + robot.root_ang_vel_w[:, 2].square()
     quiet = (-5 * drift - 0.05 * robot.joint_vel.square().mean(dim=1)).exp()
     return weight * contact.all(dim=1) * quiet
+
+
+# Speed, single-step length, reference landing interval, relative ankle-height band (SI).
+REFINEMENT_TARGETS = (
+    (0.5, 0.18, 0.360, 0.06, 0.08),
+    (1.0, 0.25, 0.250, 0.07, 0.10),
+    (1.5, 0.32, 0.213, 0.08, 0.12),
+    (2.0, 0.38, 0.190, 0.08, 0.14),
+)
+REFINEMENT_DEFAULTS = {
+    "frequency_weight": 0.10, "length_weight": 0.04, "length_sigma_m": 0.08,
+    "interval_tolerance": 0.15, "min_air_s": 0.06, "confirm_contact_s": 0.04,
+    "arc_interval_relaxation": 0.25, "arc_length_reduction": 0.5,
+    "gate_start_m_s": 0.05, "gate_full_m_s": 0.25, "restart_ramp_s": 0.15,
+    "history_timeout_s": 1.5,
+}
+
+
+def refinement_targets(speed, table):
+    slot = ((speed - 0.5) / 0.5).clamp(0, len(table) - 1)
+    lower = slot.long().clamp(max=len(table) - 2)
+    return torch.lerp(table[lower, 1:], table[lower + 1, 1:], (slot - lower)[:, None]).unbind(1)
+
+
+class RefinementLandings:
+    def __init__(self, position, config):
+        self.cfg = config
+        self.table = position.new_tensor(REFINEMENT_TARGETS)
+        self.tick = None
+        self.clearance_tick = None
+        feet = torch.zeros_like(position[..., 0])
+        self.air_s = feet.clone()
+        self.contact_s = feet.clone()
+        self.pending = feet.bool()
+        self.touchdown_xy = position[..., :2].clone()
+        self.touchdown_heading = feet.clone()
+        self.last_side = torch.full_like(feet[:, 0], -1, dtype=torch.long)
+        self.last_xy = position[:, 0, :2].clone()
+        self.interval = feet[:, 0].clone()
+        self.walk_s = self.interval.clone()
+        self.clearance_blend = self.interval.clone()
+        self.target_speed = self.interval.clone()
+        self.totals = position.new_zeros(5)
+
+    def advance(self, tick, dt, position, heading, contact, command, reset):
+        if self.tick == tick:
+            return
+        first = self.tick is None
+        self.tick = tick
+        cfg = self.cfg
+        vx, _, yaw = command.unbind(1)
+        gate = smoothstep((vx - cfg["gate_start_m_s"]) / (cfg["gate_full_m_s"] - cfg["gate_start_m_s"]))
+        transition = min(dt / cfg["restart_ramp_s"], 1.0)
+        self.clearance_blend += (gate - self.clearance_blend).clamp(-transition, transition)
+        self.clearance_blend.masked_fill_(reset, 0)
+        if first:
+            self.target_speed.copy_(vx)
+        self.target_speed = torch.where(reset, vx, torch.lerp(self.target_speed, vx, transition))
+        active = (gate > 0) & ~reset
+        self.walk_s = torch.where(active, self.walk_s + dt, 0)
+        gate = gate * smoothstep(self.walk_s / cfg["restart_ramp_s"])
+        self.interval = torch.where(active, self.interval + dt, 0)
+        self.last_side.masked_fill_(~active | (self.interval > cfg["history_timeout_s"]), -1)
+
+        airborne = active[:, None] & ~contact
+        grounded = active[:, None] & contact
+        touchdown = grounded & (self.air_s + 1e-6 >= cfg["min_air_s"])
+        self.air_s = torch.where(airborne, self.air_s + dt, 0)
+        self.contact_s = torch.where(grounded, self.contact_s + dt, 0)
+        self.touchdown_xy = torch.where(touchdown[..., None], position[..., :2], self.touchdown_xy)
+        self.touchdown_heading = torch.where(touchdown, heading[:, None], self.touchdown_heading)
+        self.pending = (self.pending | touchdown) & grounded
+        # Two pending touchdowns make the order ambiguous, including after flight.
+        simultaneous = self.pending.all(dim=1)
+        self.last_side.masked_fill_(simultaneous, -1)
+        self.pending &= ~simultaneous[:, None]
+        confirmed = self.pending & (self.contact_s + 1e-6 >= cfg["confirm_contact_s"])
+        self.pending &= ~confirmed
+
+        side = confirmed[:, 1].long()
+        alternating = confirmed.any(dim=1) & (side != self.last_side)
+        valid = alternating & (self.last_side >= 0)
+        xy = torch.where(confirmed[:, 1, None], self.touchdown_xy[:, 1], self.touchdown_xy[:, 0])
+        angle = torch.where(confirmed[:, 1], self.touchdown_heading[:, 1], self.touchdown_heading[:, 0])
+        delta = xy - self.last_xy
+        length = delta[:, 0] * angle.cos() + delta[:, 1] * angle.sin()
+        length_target, period, self.low, self.high = refinement_targets(self.target_speed, self.table)
+        turn = yaw.abs().clamp(max=1)
+        minimum = period * (1 - cfg["interval_tolerance"]) * (1 - cfg["arc_interval_relaxation"] * turn)
+        self.frequency = -gate * valid * ((minimum - self.interval) / minimum).clamp_min(0).square()
+        # An early landing pays a penalty and resets the interval without earning
+        # a length bonus. Repeated contact on the same foot earns neither term.
+        payable = valid & (self.interval + 1e-6 >= minimum)
+        match = (-0.5 * ((length - length_target) / cfg["length_sigma_m"]).square()).exp()
+        self.length = gate * payable * (1 - cfg["arc_length_reduction"] * turn) * match
+        self.last_side = torch.where(alternating, side, self.last_side)
+        self.last_xy = torch.where(alternating[:, None], xy, self.last_xy)
+        self.interval.masked_fill_(alternating, 0)
+        self.totals[:2] += torch.stack((valid.sum(), payable.sum()))
+        self.totals[2:4] += torch.stack((self.frequency.sum() * cfg["frequency_weight"],
+                                        self.length.sum() * cfg["length_weight"]))
+
+
+def refinement_state(env, feet=None):
+    term, sensor, heading, position, contact, _, _ = feet if feet is not None else foot_state(env)
+    if not hasattr(env, "g1_refinement"):
+        env.g1_refinement = RefinementLandings(position, env.cfg.gait_refinement)
+    state = env.g1_refinement
+    command = env.command_manager.get_command("base_velocity")
+    state.advance(env.common_step_counter, env.step_dt, position, heading, contact, command, env.episode_length_buf <= 1)
+    return state
+
+
+def refinement_frequency(env):
+    # RewardManager multiplies each term by the control timestep.
+    return refinement_state(env).frequency / env.step_dt
+
+
+def refinement_length(env):
+    return refinement_state(env).length / env.step_dt
+
+
+def refinement_clearance_error(env):
+    feet = foot_state(env)
+    term, sensor, _, position, contact, _, _ = feet
+    state = refinement_state(env, feet)
+    relative_z = position[..., 2] - position.flip((1,))[..., 2]
+    swing = ~contact & contact.flip((1,))
+    ramp = (sensor.data.current_air_time[:, term.foot_ids] / 0.15).clamp(max=1)
+    interval_error = (state.low[:, None] * ramp - relative_z).clamp_min(0).square()
+    interval_error += (relative_z - state.high[:, None] * ramp).clamp_min(0).square()
+    point_error = (relative_z - 0.08 * ramp).square()
+    command = env.command_manager.get_command("base_velocity")
+    # After forward motion ends, let the last swing finish while the clearance
+    # blend and phase gate decay. Landing history is cleared immediately.
+    walking = smoothstep(state.clearance_blend)
+    turning = (command[:, 2].abs() > 0.05).to(walking.dtype)
+    gate = update_motion_phase(env).gate
+    error = walking[:, None] * interval_error + ((1 - walking) * turning)[:, None] * point_error
+    result = gate * (swing * error).sum(dim=1)
+    if state.clearance_tick != state.tick:
+        state.totals[4] += -20.0 * env.step_dt * result.sum()
+        state.clearance_tick = state.tick
+    return result

@@ -36,7 +36,7 @@ def parse_args():
     scope.add_argument("--fixed-pd", action="store_true", help="Use the legacy fixed-PD observation layout.")
     scope.add_argument("--gain-scope", choices=("fixed", "lower", "full"),
                        help="Start a matched comparison run with full gain observations.")
-    train.add_argument("--max_iterations", type=positive_int, default=3000,
+    train.add_argument("--max_iterations", type=positive_int,
                        help="Total PPO updates including those completed in the checkpoint.")
     train.add_argument("--alternation-weight", type=nonnegative_weight,
                        help="Bonus per confirmed support switch (lower-body default 0.02, 0 disables).")
@@ -48,6 +48,9 @@ def parse_args():
     command.add_argument("--tracking-speed", type=positive_float,
                        help="Fix the forward velocity command in m/s.")
     command.add_argument("--joint-motion", action="store_true", help="Train standing, straight motion and turns together.")
+    train.add_argument("--gait-refinement", action="store_true",
+                       help="Enable experiment 10 for a fresh joint-motion run.")
+    train.add_argument("--gait-refinement-config", type=Path, help="JSON overrides for experiment 10 rewards.")
     train.add_argument("--command-normalization", choices=("fixed", "dynamic"))
     train.add_argument("--phase-period", choices=("adaptive", "fixed"))
     train.add_argument("--turn-period", nargs=2, type=positive_float, metavar=("LOW_YAW_S", "HIGH_YAW_S"))
@@ -84,6 +87,17 @@ def parse_args():
             parser.error("--max-rmse requires one limit per requested speed")
     if args.mode != "train":
         return args
+    if args.gait_refinement_config and not args.gait_refinement:
+        parser.error("--gait-refinement-config requires --gait-refinement")
+    if args.gait_refinement:
+        if not args.joint_motion:
+            parser.error("--gait-refinement requires --joint-motion")
+        if (args.foot_progression_weight not in (None, 0.0) or args.phase_period == "fixed"
+                or args.command_normalization == "dynamic"
+                or (args.turn_period and tuple(args.turn_period) != (1.2, 0.8))):
+            parser.error("--gait-refinement requires the experiment 09 command and phase settings")
+    if args.max_iterations is None and not args.resume:
+        args.max_iterations = 1000 if args.gait_refinement else 3000
     if args.joint_motion and (args.resume or args.gait or args.fixed_pd or args.gain_scope or args.alternation_weight is not None):
         parser.error("--joint-motion starts a fresh lower-limb gain policy with phase rewards")
     if not args.joint_motion and any((args.command_normalization, args.phase_period, args.turn_period)):
@@ -104,7 +118,10 @@ def parse_args():
 
 
 def train(args):
-    from g1_gain.env import G1GainFlatEnvCfg, configure_alternation, configure_gait, configure_joint_motion
+    from g1_gain.env import (
+        G1GainFlatEnvCfg, configure_alternation, configure_gait, configure_gait_refinement, configure_joint_motion,
+    )
+    from g1_gain.gait import REFINEMENT_TARGETS
     from g1_gain.learning import G1TrainingRunner, PerformanceStop, configure_policy_mean_limits, runner_config
     from g1_gain.monitor import ReviewRules
     from g1_gain.motion import COMMAND_CLASSES, COMMAND_CYCLE
@@ -140,6 +157,11 @@ def train(args):
         configure_joint_motion(cfg, args.phase_period or "adaptive", normalization,
                                args.foot_progression_weight, args.turn_period or (1.2, 0.8))
         agent["policy"]["command_normalization"] = normalization
+    if args.gait_refinement:
+        configure_gait_refinement(cfg, refinement_options(args.gait_refinement_config))
+    refinement = getattr(cfg, "gait_refinement", None)
+    if args.max_iterations is None:
+        args.max_iterations = 1000 if refinement else 3000
     motion = getattr(cfg, "joint_motion", None)
     if motion and (args.tracking_speed is not None or args.alternation_weight is not None):
         raise ValueError("The saved joint-motion task owns its command distribution and gait rewards")
@@ -154,6 +176,8 @@ def train(args):
     scope = ("full" if action_cfg.full_gain_scope else "lower") if action_cfg.learn_gains else "fixed"
     action_dim = agent["policy"]["position_dim"] + agent["policy"]["gain_dim"]
     default_parent = ROOT / "runs" / ("g1_joint_motion" if motion else "g1_gain" if action_cfg.learn_gains else "g1_fixed_pd_control")
+    if refinement:
+        default_parent = ROOT / "runs" / "10-g1-gait-refinement"
     directory = new_directory(args.output_dir, default_parent)
     cfg.log_dir = str(directory)
     save_configs(directory, cfg, agent)
@@ -165,7 +189,7 @@ def train(args):
         "task": TASK, "control_mode": "fixed_pd" if scope == "fixed" else "variable_gain",
         "gait": getattr(cfg, "gait", None), "alternation_weight": weight,
         "foot_progression_weight": progression.weight if progression is not None else None,
-        "swing_clearance_target_m": clearance.params.get("target_height", 0.05) if clearance is not None else None,
+        "swing_clearance_target_m": clearance.params.get("target_height", 0.05) if clearance is not None and not refinement else None,
         "phase_contact_reduction": (
             "sum" if phase.params.get("sum_feet", False) else "mean"
         ) if phase is not None else None,
@@ -186,6 +210,17 @@ def train(args):
                                                                         for i in range(len(COMMAND_CLASSES))))),
                          "arc_yaw_limit": "1 - 0.3 * vx", "command_resample_s": (3.0, 6.0),
                          "phase_contact_weight": phase.weight, "standing_quality_weight": cfg.rewards.standing_quality.weight})
+    if refinement:
+        metadata["gait_refinement"] = {
+            **refinement,
+            "targets": {
+                "columns": ["speed_m_s", "step_length_m", "landing_interval_s", "ankle_min_m", "ankle_max_m"],
+                "rows": REFINEMENT_TARGETS,
+            },
+            "clearance_weight": clearance.weight,
+            "turn_clearance_target_m": 0.08,
+            "event_normalization": "divide by control dt; early landings cannot earn length reward",
+        }
     save_json(directory / "run.json", metadata)
     print(f"G1 {scope} gain scope, {action_dim} actions, output: {directory}", flush=True)
     env = make_env(args, cfg, agent)
@@ -199,7 +234,7 @@ def train(args):
         if motion:
             overrides = json.loads(args.monitor_config.read_text(encoding="utf-8")) if args.monitor_config else {}
             rules = ReviewRules(**(restored.get("motion_monitor_config", {}) | overrides))
-            mode = args.early_stop or restored.get("motion_review_mode", "shadow")
+            mode = args.early_stop or restored.get("motion_review_mode", "enforce" if refinement else "shadow")
             runner.configure_monitor(rules, mode, ROOT / "script" / "evaluate_g1_motion.py", restored.get("motion_monitor"))
             if args.resume:
                 runner.inherit_backups(args.resume)
@@ -269,6 +304,27 @@ def train(args):
             return directory
     finally:
         env.close()
+
+
+def refinement_options(path):
+    from g1_gain.gait import REFINEMENT_DEFAULTS
+
+    overrides = json.loads(path.read_text(encoding="utf-8")) if path else {}
+    if not isinstance(overrides, dict) or overrides.keys() - REFINEMENT_DEFAULTS.keys():
+        raise ValueError("Expected a JSON object containing only experiment 10 reward options")
+    options = REFINEMENT_DEFAULTS | overrides
+    for name, value in options.items():
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name} must be finite and nonnegative")
+    for name in ("length_sigma_m", "min_air_s", "confirm_contact_s", "restart_ramp_s", "history_timeout_s"):
+        if not options[name] > 0:
+            raise ValueError(f"{name} must be positive")
+    for name in ("interval_tolerance", "arc_interval_relaxation", "arc_length_reduction"):
+        if not options[name] < 1:
+            raise ValueError(f"{name} must be below one")
+    if options["gate_start_m_s"] >= options["gate_full_m_s"]:
+        raise ValueError("Movement gate must reach full strength above its start speed")
+    return options
 
 
 def verify_command_features(policy, obs):

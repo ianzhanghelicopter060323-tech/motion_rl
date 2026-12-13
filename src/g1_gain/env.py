@@ -6,7 +6,10 @@ from isaaclab_tasks.manager_based.locomotion.velocity import mdp
 from isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg import G1FlatEnvCfg
 
 from .action import ActionsCfg, last_executed_action
-from .gait import foot_progression, phase_contact_match, phase_observation, standing_quality, swing_clearance_error
+from .gait import (
+    foot_progression, phase_contact_match, phase_observation, refinement_clearance_error,
+    refinement_frequency, refinement_length, standing_quality, swing_clearance_error,
+)
 from .rewards import DEFAULT_ALTERNATION_WEIGHT, action_change, feet_alternation, gain_change
 
 
@@ -96,3 +99,10 @@ def configure_joint_motion(cfg, phase_mode, normalization, progression_weight, t
     command.resampling_time_range = (3.0, 6.0)
     cfg.rewards.standing_quality = RewTerm(func=standing_quality, weight=0.20)
     cfg.rewards.motion_training_statistics = RewTerm(func=sample_training_motion, weight=1.0)
+
+
+def configure_gait_refinement(cfg, options):
+    cfg.gait_refinement = options
+    cfg.rewards.refinement_frequency = RewTerm(func=refinement_frequency, weight=options["frequency_weight"])
+    cfg.rewards.refinement_length = RewTerm(func=refinement_length, weight=options["length_weight"])
+    cfg.rewards.swing_clearance_error = RewTerm(func=refinement_clearance_error, weight=-20.0)

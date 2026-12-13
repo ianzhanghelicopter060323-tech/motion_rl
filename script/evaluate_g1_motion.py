@@ -12,6 +12,9 @@ from gain_run import ROOT, launch, new_directory, positive_int, restore_configs,
 
 
 DURATION = 20.0
+EXPERIMENT_09_RANKING = (
+    ROOT / "runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/evaluation/ranking.json"
+)
 SCENARIOS = {
     **{f"steady_{speed:g}": ((0.0, speed, 0.0),) for speed in (0.5, 1.0, 2.0, 0.0, 0.25, 0.75, 1.5, 1.75)},
     "speed_changes": ((0.0, 0.5, 0.0), (5.0, 1.0, 0.0), (10.0, 2.0, 0.0), (15.0, 0.5, 0.0)),
@@ -46,6 +49,7 @@ def replay(args, app, schedule):
         env.extras["motion_state"] = torch.column_stack((
             command[:, 0], robot.root_lin_vel_b[:, :2], robot.root_pos_w[:, :2], heading,
             feet[:, :, :2].flatten(1), contacts, command[:, 2], robot.root_ang_vel_w[:, 2],
+            feet[:, :, 2], robot.root_pos_w[:, 2],
         ))
         env.extras["motion_landings"] = foot_landings(env)
         return torch.zeros(env.num_envs, device=env.device)
@@ -106,7 +110,8 @@ def replay(args, app, schedule):
         }
         result.update(trajectory_metrics(np, data, steps, dt, initial_xy, schedule))
         fields = ("command_vx", "body_vx", "body_vy", "world_x", "world_y", "heading",
-                  "left_x", "left_y", "right_x", "right_y", "left_contact", "right_contact", "command_yaw", "yaw_rate")
+                  "left_x", "left_y", "right_x", "right_y", "left_contact", "right_contact", "command_yaw", "yaw_rate",
+                  "left_z", "right_z", "root_z")
         arrays = dict(samples=data, fields=fields, valid=valid, falls=fall_mask, dt=dt, initial_xy=initial_xy)
         return result, arrays
     finally:
@@ -127,7 +132,7 @@ def trajectory_metrics(np, data, steps, dt, initial_xy, schedule):
                  "envs_reached_segment_end": int((steps >= end).sum())}
         response, overshoot, braking, drift = [], [], [], []
         crossings, left_landings, right_landings, stride_lengths, phase_displacement = [], [], [], [], []
-        footfall_rates = []
+        footfall_rates, alternating_touchdown_fraction = [], []
         for env_id in np.flatnonzero(reached):
             samples = data[first:min(end, steps[env_id]), env_id]
             before = data[first - 1, env_id, 3:5] if first else initial_xy[env_id]
@@ -144,8 +149,12 @@ def trajectory_metrics(np, data, steps, dt, initial_xy, schedule):
             right_landings.append(len(right))
             footfall_rates.append((len(left) + len(right)) / (len(samples) * dt))
             ordered = sorted([(i, 6) for i in left] + [(i, 8) for i in right])
-            for (a, side_a), (b, side_b) in zip(ordered, ordered[1:]):
-                if a != b and side_a != side_b:
+            pairs = [(a, side_a, b, side_b) for (a, side_a), (b, side_b) in zip(ordered, ordered[1:]) if a != b]
+            alternating_touchdown_fraction.append(
+                sum(side_a != side_b for _, side_a, _, side_b in pairs) / len(pairs) if pairs else None
+            )
+            for a, side_a, b, side_b in pairs:
+                if side_a != side_b:
                     delta = samples[b, side_b:side_b + 2] - samples[a, side_a:side_a + 2]
                     stride_lengths.append(float(delta @ [np.cos(samples[b, 5]), np.sin(samples[b, 5])]))
             vx = samples[:, 1]
@@ -173,6 +182,7 @@ def trajectory_metrics(np, data, steps, dt, initial_xy, schedule):
                       "lead_crossings_per_started_env": crossings, "left_touchdowns_per_env": left_landings,
                       "right_touchdowns_per_env": right_landings, "footfalls_hz_per_env": footfall_rates,
                       "mean_forward_step_length_m": float(np.mean(stride_lengths)) if stride_lengths else None,
+                      "alternating_touchdown_fraction_per_env": alternating_touchdown_fraction,
                       "net_xy_displacement_m": phase_displacement})
         phase_results.append(phase)
     return {"net_xy_displacement_m": displacement.tolist(), "phases": phase_results}
@@ -217,6 +227,10 @@ def evaluate_batch(args, app, np, create_new_stage):
               "training_status": json.loads(status_path.read_text()) if status_path.is_file() else None,
               "candidates": candidates, "baseline": baseline}
 
+    metadata_path = run / "run.json"
+    if metadata_path.is_file() and json.loads(metadata_path.read_text(encoding="utf-8")).get("gait_refinement"):
+        report["experiment_09"] = load_experiment_09(args)
+
     def replay_missing(candidate, names):
         directory = cache / candidate["sha256"]
         directory.mkdir(exist_ok=True)
@@ -255,6 +269,22 @@ def evaluate_batch(args, app, np, create_new_stage):
         replay_missing(c, SCENARIOS)
     report["final_ranking"] = rank(finalists, SCENARIOS, args.num_envs)
     report["final_model"] = next(iter(report["final_ranking"]), None)
+    if "experiment_09" in report:
+        comparison = report["experiment_09"]
+        latest = next((c for c in candidates if any(Path(path).name == "latest.pt"
+                                                     for path in (c["path"], *c["aliases"]))), None)
+        if latest is None:
+            latest = max(candidates, key=lambda c: c["iteration"])
+        if latest["sha256"] not in selected:
+            replay_missing(latest, SCENARIOS)
+        best = report["final_model"]
+        comparison["experiment_10_models"] = {
+            label: {"sha256": row["sha256"], "path": row["path"], "results": row["results"]}
+            for label, row in (
+                ("best", next((c for c in candidates if best and c["sha256"] == best["sha256"]), None)),
+                ("latest", latest),
+            ) if row is not None
+        }
     for c in candidates:
         c["baseline_deltas"] = {
             name: {"completion_rate": (new["completed"] - old["completed"]) / args.num_envs,
@@ -267,6 +297,19 @@ def evaluate_batch(args, app, np, create_new_stage):
     write_table(directory / "scenarios.csv", candidates)
     if not report["final_model"]:
         raise RuntimeError(f"No candidate has valid results for all final scenes. See {directory / 'ranking.json'}")
+
+
+def load_experiment_09(args):
+    if not EXPERIMENT_09_RANKING.is_file():
+        return {"status": "archived experiment 09 ranking missing", "results": {}}
+    archive = json.loads(EXPERIMENT_09_RANKING.read_text(encoding="utf-8"))
+    protocol = archive["protocol"]
+    if (protocol["seed"], protocol["num_envs"], protocol["duration_s"], protocol["scenarios"]) != (
+            args.seed, args.num_envs, DURATION, json.loads(json.dumps(SCENARIOS))):
+        return {"status": "different replay conditions", "results": {}}
+    model = archive["final_model"]
+    row = next(c for c in archive["candidates"] if c["sha256"] == model["sha256"])
+    return {"status": "archived", "path": str(EXPERIMENT_09_RANKING), "model": model, "results": row["results"]}
 
 
 def load_baseline(args):

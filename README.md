@@ -30,6 +30,30 @@ bash lets_go.sh -- bash script/evaluate_g1_motion.sh --run-dir "$run"
 bash lets_go.sh -- bash script/g1_gain.sh backtest --run-dir "$run"
 ```
 
+## AutoDL RTX 5090 上训练 G1 实验 10
+
+从随机初始化开始，沿用实验 09 的混合指令、相位观测、PPO 和自动评估。三项奖励控制过快落脚、相邻异侧落脚的前向步长和单支撑摆踝相对高度。步频目标独立于相位时钟。使用种子 42、2,048 个环境、最多 1,000 次累计 PPO 更新，启用独立复核确认后的早停。
+
+```bash
+run="$HOME/autodl-tmp/motion_ws/runs/10-g1-gait-refinement/seed42_$(date +%Y%m%d-%H%M%S)"
+bash lets_go.sh -- bash script/g1_gain.sh train --joint-motion --gait-refinement \
+  --early-stop enforce --num_envs 2048 --seed 42 --max_iterations 1000 --output_dir "$run"
+```
+
+首次配置使用 0.10 的频率惩罚权重、0.04 的步长奖励权重、8 cm 的步长标准差和 15% 的落脚间隔容差。符合 60 ms 最短腾空和 40 ms 连续接触条件的单脚落地才纳入检测。过早的异侧落脚计频率惩罚，结束本段落脚间隔，并跳过步长加分。单步事件除以控制步长，抵消 Isaac Lab 的奖励时间缩放。弧线随偏航幅度放宽间隔、降低步长权重。完整默认参数可用 `--gait-refinement-config` 指定 JSON 覆盖，有效配置保存在 `run.json`。每次 PPO 更新的奖励分项、指令分类采样数和有效落脚数写入 `motion_metrics.jsonl`。
+
+续训从 `latest.pt` 及同级 `params/` 恢复，输出到新目录。独立评估可重跑完整筛选，也可回放单个模型。
+
+```bash
+bash lets_go.sh -- bash script/g1_gain.sh train --resume "$run/latest.pt" \
+  --early-stop enforce --max_iterations 1000 --output_dir "${run}_resume_$(date +%Y%m%d-%H%M%S)"
+bash lets_go.sh -- bash script/evaluate_g1_motion.sh --run-dir "$run"
+bash lets_go.sh -- bash script/evaluate_g1_motion.sh --checkpoint "$run/latest.pt" \
+  --output_dir "${run}_latest_replay"
+```
+
+`evaluation/ranking.json` 保留原排名，同时列出实验 09 的归档对照和实验 10 最佳、末次模型的同场景结果。原始轨迹包含左右踝的世界坐标、接触状态和机身高度，场景结果包含落脚交替比例。
+
 ## AutoDL RTX 4090 上续训 G1
 
 在仓库根目录执行 `bash script/train_g1_from200.sh`。脚本自动激活
