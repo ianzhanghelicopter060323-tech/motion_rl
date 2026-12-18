@@ -1,0 +1,138 @@
+{
+  "forward_command_range_m_s": [
+    0.0,
+    2.0
+  ],
+  "task": "Isaac-Velocity-Flat-G1-v0",
+  "control_mode": "variable_gain",
+  "gait": "phase",
+  "alternation_weight": 0.0,
+  "foot_progression_weight": 0.0,
+  "swing_clearance_target_m": null,
+  "phase_contact_reduction": "sum",
+  "kp_step": 1.0,
+  "kd_step": 0.1,
+  "gain_scope": "lower",
+  "full_gain_observation": false,
+  "seed": 42,
+  "num_envs": 2048,
+  "max_iterations": 1000,
+  "entropy_coef": 0.0,
+  "resume": null,
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "git_commit": "0015a340ab74ffc89f208989e158b7a7f5482719",
+  "joint_motion": {
+    "phase_mode": "adaptive",
+    "normalization": "fixed",
+    "turn_period_s": [
+      1.2,
+      0.8
+    ]
+  },
+  "action_dim": 61,
+  "action_scales_and_limits": {
+    "position_scale": 0.5,
+    "gain_scale": 0.5,
+    "gain_ratio_range": [
+      0.5,
+      1.5
+    ],
+    "kp_step": 1.0,
+    "kd_step": 0.1,
+    "position_mean_limit": 16.0,
+    "gain_mean_limit": 256.0
+  },
+  "command_sampling": {
+    "stand": 0.15,
+    "walk_05": 0.1,
+    "walk_10": 0.1,
+    "walk_20": 0.15,
+    "walk_random": 0.25,
+    "turn": 0.1,
+    "arc": 0.15
+  },
+  "arc_yaw_limit": "1 - 0.3 * vx",
+  "command_resample_s": [
+    3.0,
+    6.0
+  ],
+  "phase_contact_weight": 0.18,
+  "standing_quality_weight": 0.2,
+  "gait_refinement": {
+    "frequency_weight": 0.1,
+    "length_weight": 0.04,
+    "length_sigma_m": 0.08,
+    "interval_tolerance": 0.15,
+    "min_air_s": 0.06,
+    "confirm_contact_s": 0.04,
+    "arc_interval_relaxation": 0.25,
+    "arc_length_reduction": 0.5,
+    "gate_start_m_s": 0.05,
+    "gate_full_m_s": 0.25,
+    "restart_ramp_s": 0.15,
+    "history_timeout_s": 1.5,
+    "targets": {
+      "columns": [
+        "speed_m_s",
+        "step_length_m",
+        "landing_interval_s",
+        "ankle_min_m",
+        "ankle_max_m"
+      ],
+      "rows": [
+        [
+          0.5,
+          0.18,
+          0.36,
+          0.06,
+          0.08
+        ],
+        [
+          1.0,
+          0.25,
+          0.25,
+          0.07,
+          0.1
+        ],
+        [
+          1.5,
+          0.32,
+          0.213,
+          0.08,
+          0.12
+        ],
+        [
+          2.0,
+          0.38,
+          0.19,
+          0.08,
+          0.14
+        ]
+      ]
+    },
+    "clearance_weight": -20.0,
+    "turn_clearance_target_m": 0.08,
+    "event_normalization": "divide by control dt; early landings cannot earn length reward"
+  },
+  "monitor": {
+    "protection_updates": 300,
+    "check_interval": 50,
+    "trend_updates": 150,
+    "bad_windows": 3,
+    "min_samples_per_class": 128,
+    "min_improvement": 0.03,
+    "max_tracking_error": 0.45,
+    "stable_contact": 0.2,
+    "stable_length_fraction": 0.8,
+    "collapse_contact": 0.7,
+    "collapse_length_fraction": 0.4,
+    "collapse_tracking_delta": 0.15
+  },
+  "early_stop": "enforce",
+  "automatic_evaluation": true
+}

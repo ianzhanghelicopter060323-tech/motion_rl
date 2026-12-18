@@ -1,0 +1,7 @@
+commit 0015a340ab74ffc89f208989e158b7a7f5482719
+Author:     IanIchinose0323 <ianzhanghelicopter060323@gmail.com>
+AuthorDate: Sun Dec 13 21:21:04 2026 +0800
+Commit:     IanIchinose0323 <ianzhanghelicopter060323@gmail.com>
+CommitDate: Sun Dec 13 21:21:04 2026 +0800
+
+    Add opt-in G1 gait refinement experiment

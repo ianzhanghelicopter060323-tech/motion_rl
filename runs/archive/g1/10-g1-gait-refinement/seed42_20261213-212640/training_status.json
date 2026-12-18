@@ -1,0 +1,7 @@
+{
+  "status": "early_stopped",
+  "reason": "long_low_performance",
+  "last_valid_iteration": 899,
+  "completed_updates": 900,
+  "latest_checkpoint": "/root/autodl-tmp/motion_ws/runs/10-g1-gait-refinement/seed42_20261213-212640/latest.pt"
+}

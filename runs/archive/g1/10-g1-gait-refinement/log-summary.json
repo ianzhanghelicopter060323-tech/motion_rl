@@ -1,0 +1,77 @@
+{
+  "server": "AutoDL RTX 5090",
+  "server_directory": "/root/autodl-tmp/motion_ws/runs/10-g1-gait-refinement/seed42_20261213-212640",
+  "archived_at": "2026-12-14T01:06:27+08:00",
+  "training_commit": "0015a340ab74ffc89f208989e158b7a7f5482719",
+  "seed": 42,
+  "num_envs": 2048,
+  "requested_updates": 1000,
+  "first_update": 0,
+  "last_update": 899,
+  "recorded_updates": 900,
+  "status": "early_stopped",
+  "early_stop_reason": "long_low_performance",
+  "versions": {
+    "isaaclab": "0.47.2",
+    "isaacsim": "5.1.0.0",
+    "rsl-rl-lib": "3.0.1",
+    "torch": "2.7.0+cu128"
+  },
+  "scalar_series": 79,
+  "ppo_wall_time_s_excluding_reviews_and_evaluation": 1829.9883134365082,
+  "review_outcomes": [
+    {
+      "updates": 600,
+      "confirmed": false,
+      "review_time_s": 352.3114141598344
+    },
+    {
+      "updates": 750,
+      "confirmed": false,
+      "review_time_s": 353.8644218817353
+    },
+    {
+      "updates": 900,
+      "confirmed": true,
+      "review_time_s": 22.00123232603073
+    }
+  ],
+  "best_model_training_window": {
+    "updates": [
+      351,
+      400
+    ],
+    "mean_reward": 22.321937230300904,
+    "mean_episode_length_fraction": 0.959036,
+    "contact_termination_fraction": 0.08740157480314961
+  },
+  "last_50_updates": {
+    "updates": [
+      851,
+      900
+    ],
+    "mean_reward": 8.13864938931465,
+    "mean_episode_length_fraction": 0.592405,
+    "contact_termination_fraction": 0.8834322351817748
+  },
+  "automatically_evaluated_candidates": 19,
+  "finalists": 5,
+  "rejected_checkpoints": 0,
+  "scenario_errors": 0,
+  "best": {
+    "sha256": "e37876ef18944fb1a7cb0595b812f1fcc11d3a70a50c160d374362ddfcd244ed",
+    "path": "/root/autodl-tmp/motion_ws/runs/10-g1-gait-refinement/seed42_20261213-212640/model_399.pt",
+    "iteration": 399,
+    "worst_completion": 0.96875,
+    "mean_error_rank": 3.5
+  },
+  "latest": {
+    "path": "/root/autodl-tmp/motion_ws/runs/10-g1-gait-refinement/seed42_20261213-212640/model_899.pt",
+    "sha256": "8b4717a62f7599515bd90c1a466b47a0bd3bab8d651503ab6573b729ad04fcf4"
+  },
+  "evaluation_protocol_sha256": "05d8d06d82a415c8b6f4782aad3fb981bf9e2f222c73d1a4d4fafa8730db173a",
+  "console_log": {
+    "file": "evaluation-console-excerpt.log",
+    "scope": "surviving evaluation lines in tmux scrollback"
+  }
+}

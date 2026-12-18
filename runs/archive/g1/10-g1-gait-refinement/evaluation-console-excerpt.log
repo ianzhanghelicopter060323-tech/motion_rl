@@ -1,0 +1,143 @@
+Evaluating model_749.pt arc_right      
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.207409 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.436404 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt steady_0.25    
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.199791 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.448757 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt steady_0.75    
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.195781 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.438513 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt steady_1.5     
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.194155 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.444867 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt steady_1.75    
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.203152 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.435978 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt speed_changes  
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.185286 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.436940 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt start_stop     
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.214496 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.471313 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt turn_left      
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.202926 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.440250 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt turn_right     
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.191183 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.475023 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt arc_left       
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.166307 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.452177 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
+Evaluating model_899.pt arc_right      
+Setting seed: 42                       
+[INFO]: Base environment:              
+[INFO]: Time taken for scene creation : 0.195885 seconds                      
+[INFO]: Scene manager:  <class InteractiveScene>                              
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...  
+[INFO]: Time taken for simulation start : 0.437447 seconds                    
+[INFO]: Completed setting up the environment...                               
+--------------------------------------------------------------------------------                                                                            
+Resolved observation sets:             
+         policy :  ['policy', 'history']                                      
+         critic :  ['critic']          
+--------------------------------------------------------------------------------                                                                            
