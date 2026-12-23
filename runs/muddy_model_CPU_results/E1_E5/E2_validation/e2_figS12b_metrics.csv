@@ -1,0 +1,3 @@
+sigma_Y_mode,hold_mean_exp_kPa,hold_mean_sim_kPa,hold_mean_paper_model_kPa,retract_peak_exp_kPa,retract_peak_sim_kPa,retract_peak_paper_model_kPa,J_neg_exp_kPa_s,J_neg_sim_kPa_s,J_neg_paper_model_kPa_s,t_release_exp_s,t_release_sim_s,t_geo_release_s,rmse_full_sim_vs_exp_kPa,rmse_contact_sim_vs_exp_kPa,rmse_full_sim_vs_paper_model_kPa,rmse_full_paper_model_vs_exp_kPa
+table,9.406,9.717,9.679,-10.513,-11.509,-10.096,6.864,2.414,7.032,8.42,8.0,8.02,1.632,1.131,1.794,0.993
+derived,9.406,9.717,9.679,-10.513,-11.773,-10.096,6.864,2.501,7.032,8.42,8.0,8.02,1.615,1.102,1.776,0.993

@@ -1,0 +1,13 @@
+platform,checkpoint,speed_key,foot,step_dur_s,peak_F_req_N,max_abs_pitch_deg,max_abs_roll_deg,W25_1d_flat_mm,W25_prescribed_deep_mm,W25_prescribed_center_mm,W25_3dof_deep_mm,W25_3dof_center_mm,delta_3dof_deep_minus_1d_mm,angle_limit_hits
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_0.5,L,0.135,389.128,3.3,10.4,8.15,14.24,9.07,10.53,9.02,2.38,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_0.5,R,0.165,586.272,2.72,3.08,11.03,15.18,11.21,11.41,11.23,0.37,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_1,L,0.155,510.695,9.28,12.12,10.3,24.65,11.54,13.57,11.7,3.27,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_1,R,0.165,634.68,6.25,4.27,11.76,19.55,12.81,13.59,12.84,1.83,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_2,L,0.13,878.414,7.77,15.46,14.34,21.69,15.81,18.67,15.94,4.33,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp09_m699,steady_2,R,0.175,927.683,17.5,5.97,13.52,39.17,16.15,17.93,15.9,4.41,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_0.5,L,0.555,1195.591,11.84,13.12,26.12,32.6,27.11,27.48,27.05,1.36,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_0.5,R,0.365,922.692,14.02,9.64,22.82,26.63,24.37,25.68,24.2,2.86,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_1,L,0.35,1189.381,22.35,5.73,18.05,30.17,20.93,22.95,20.55,4.9,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_1,R,0.275,1390.033,13.26,10.88,23.5,42.27,25.53,26.83,25.28,3.33,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_2,L,0.2,1368.265,17.19,5.01,18.6,37.91,21.33,22.92,20.78,4.32,0
+IsaacLab_PhysX_rigid_NO_MUD_GT,exp10_m399,steady_2,R,0.205,1204.503,18.74,6.8,17.84,36.56,20.73,22.75,20.17,4.91,0

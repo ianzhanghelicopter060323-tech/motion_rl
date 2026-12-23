@@ -1,0 +1,13 @@
+case_id,ckpt,k_W25,front_foot,suction_rear,gain_scale,dt_ms,n_substeps,duration_s,fell,full_sole_lifted,full_lift_time_s,front_init_Fz_N,front_z_start_mm,front_z_max_mm,front_delta_z_mm,front_peak_Fz_N,rear_min_depth_mm,rear_pull_peak_N,rear_pull_impulse_Ns,rear_max_clearance_mm,newton_bwd_rms_N
+exp09_m699_k2.0_sucON,exp09_m699,2.0,R,True,1.0,1.0,800,0.8,False,False,,143.8,9.065,35.783,26.718,281.53,5.15,0.0,0.0,,0.083
+exp09_m699_k2.0_sucOFF,exp09_m699,2.0,R,False,1.0,1.0,800,0.8,False,False,,143.8,9.065,36.284,27.219,294.2,0.367,0.0,0.0,,0.1001
+exp09_m699_k3.2_sucON,exp09_m699,3.2,L,True,1.0,1.0,800,0.8,False,False,,125.34,10.309,13.544,3.235,210.19,4.811,0.0,0.0,,0.0326
+exp09_m699_k3.2_sucOFF,exp09_m699,3.2,L,False,1.0,1.0,800,0.8,False,False,,125.34,10.309,13.352,3.043,228.34,4.168,0.0,0.0,,0.1309
+exp10_m399_k3.2_sucON,exp10_m399,3.2,L,True,1.0,1.0,800,0.8,False,False,,193.62,8.388,33.191,24.803,255.04,7.092,0.0,0.0,,0.4639
+exp10_m399_k3.2_sucOFF,exp10_m399,3.2,L,False,1.0,1.0,800,0.8,False,False,,193.62,8.388,34.158,25.77,260.41,6.036,0.0,0.0,,0.4328
+exp09_m699_k3.2_gain0.75x,exp09_m699,3.2,L,True,0.75,1.0,800,0.8,False,False,,125.34,10.309,12.956,2.646,429.73,1.011,16.79,0.2087,,0.633
+exp09_m699_k3.2_gain1.25x,exp09_m699,3.2,L,True,1.25,1.0,800,0.8,False,False,,125.34,10.309,14.24,3.931,213.32,5.137,0.0,0.0,,0.0831
+exp09_m699_k3.2_dt0.50ms,exp09_m699,3.2,L,True,1.0,0.5,1600,0.8,False,False,,121.76,10.309,13.008,2.699,196.91,4.946,0.0,0.0,,0.0202
+exp09_m699_k3.2_dt0.25ms,exp09_m699,3.2,L,True,1.0,0.25,3200,0.8,False,False,,115.79,10.309,12.393,2.083,179.06,5.118,0.0,0.0,,0.0009
+exp09_v10_k3.5_truelift_sucON,exp09_m699,3.5,R,True,1.0,1.0,600,0.6,False,True,0.006,396.0,16.132,26.275,10.144,969.24,0.0,42.49,0.4173,77.715,2.4353
+exp09_v10_k3.5_truelift_sucOFF,exp09_m699,3.5,R,False,1.0,1.0,600,0.6,False,True,0.006,396.0,16.132,26.731,10.599,968.14,0.0,26.92,0.1256,73.227,2.3145

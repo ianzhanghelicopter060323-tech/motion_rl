@@ -1,0 +1,7 @@
+checkpoint,speed_key,e3a_physx_p95_Fz_N,e4_mujoco_p95_Fz_N,e4_survived_s,e4_terminated,e4_term_reason,e4_end_x_m,e4_end_y_drift_m,e4_newton_rms_N
+exp09_m699,steady_0.5,501.37,560.29,10.0,False,none,3.42,-0.387,2.7104
+exp09_m699,steady_1,587.37,671.93,10.0,False,none,8.111,-2.784,5.5567
+exp09_m699,steady_2,687.66,860.02,10.0,False,none,18.655,-1.026,12.5674
+exp10_m399,steady_0.5,597.1,638.12,9.96,True,root_height_collapse,3.845,-3.689,9.9084
+exp10_m399,steady_1,747.16,858.22,10.0,False,none,8.755,-3.973,9.7074
+exp10_m399,steady_2,783.12,1089.58,10.0,False,none,16.392,-10.787,16.7973

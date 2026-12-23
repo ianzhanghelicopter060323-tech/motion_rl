@@ -1,0 +1,14 @@
+case_id,group,k_front,k_rear,suction_rear,gain_scale,dt_s,n_substeps,duration_s,fell,hard_bottom_hit,min_root_z_m,front_z_start_mm,front_z_max_mm,front_delta_z_mm,front_peak_Fz_N,rear_z_start_mm,rear_pull_peak_N,rear_pull_impulse_Ns,rear_suction_comp_peak_N,rear_max_clearance_mm,newton_bwd_rms_N
+quiet_stand_W25_free,quiet_standing,1.0,1.0,True,1.0,0.001,1506,1.506,True,False,0.3484,0.0,69.7,69.7,250.894,0.0,0.0,0.0,32.138,13.388,0.1528
+quiet_stand_k2_free,quiet_standing,2.0,2.0,True,1.0,0.001,2000,2.0,False,False,0.666,0.0,25.747,25.747,282.317,0.0,0.0,0.0,58.588,8.477,0.1687
+snapshot_repeat_baseline,repeatability,1.0,1.0,True,1.0,0.001,800,0.8,False,False,0.5435,40.449,75.602,35.153,189.16,22.073,0.0,0.0,35.883,17.035,0.1267
+front_strength_k0.6,front_strength_sweep,0.6,1.0,True,1.0,0.001,800,0.8,False,False,0.5095,40.449,95.216,54.768,167.898,22.073,0.0,0.0,35.772,30.428,0.0724
+front_strength_k1.0,front_strength_sweep,1.0,1.0,True,1.0,0.001,800,0.8,False,False,0.5435,40.449,75.602,35.153,189.16,22.073,0.0,0.0,35.883,17.035,0.1267
+front_strength_k2.0,front_strength_sweep,2.0,1.0,True,1.0,0.001,800,0.8,False,False,0.5567,40.449,48.637,8.188,258.081,22.073,0.0,0.0,36.32,9.81,0.2199
+rear_suction_ON,suction_switch,1.0,1.0,True,1.0,0.001,800,0.8,False,False,0.5435,40.449,75.602,35.153,189.16,22.073,0.0,0.0,35.883,17.035,0.1267
+rear_suction_OFF,suction_switch,1.0,1.0,False,1.0,0.001,800,0.8,False,False,0.5396,40.449,74.814,34.366,190.257,22.073,0.0,0.0,-0.0,18.575,0.1217
+knee_ankle_gain_0.75x,gain_perturbation,1.0,1.0,True,0.75,0.001,800,0.8,False,False,0.5437,40.449,76.178,35.73,195.314,22.073,0.0,0.0,35.995,19.221,0.1055
+knee_ankle_gain_1.00x,gain_perturbation,1.0,1.0,True,1.0,0.001,800,0.8,False,False,0.5435,40.449,75.602,35.153,189.16,22.073,0.0,0.0,35.883,17.035,0.1267
+knee_ankle_gain_1.25x,gain_perturbation,1.0,1.0,True,1.25,0.001,800,0.8,False,False,0.5424,40.449,74.778,34.329,187.076,22.073,0.0,0.0,35.841,15.673,0.124
+timestep_dt_0.5ms,dt_sensitivity,1.0,1.0,True,1.0,0.0005,1600,0.8,False,False,0.5731,40.449,73.265,32.816,177.518,22.073,0.0,0.0,35.545,15.571,0.0093
+normal_only_no_tangential_ctrl,tangential_control,1.0,1.0,True,1.0,0.001,517,0.517,True,False,0.3485,40.449,62.117,21.669,147.552,22.073,19.967,0.7724,36.232,37.081,0.1077

@@ -1,0 +1,5 @@
+model,n_used,K_Pa_per_m_n,leakage_note,rmse_Pa,mae_Pa,mre_pct
+fixed_n_0.12_tableS2,0.12,9960.22,No (Table S2 prior),1553.67,1401.6,23.37
+fixed_n_0.412_fit8line,0.412,23786.52,Yes (full-figure dashed line),651.56,516.95,8.0
+fixed_n_0.493_fullscatter,0.493,30283.37,Yes (full plate8 scatter),617.41,518.46,7.13
+free_n_refit,0.4927,30253.59,No (refit inside each fold),617.19,518.15,7.13

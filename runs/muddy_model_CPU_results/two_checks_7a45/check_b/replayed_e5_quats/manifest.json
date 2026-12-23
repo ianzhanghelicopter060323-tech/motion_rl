@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "e09_v10_suff_k3.5_s42",
+    "vx": 1.0,
+    "k_W25": 3.5,
+    "n_substeps": 5000,
+    "npz": "/home/ian/motion_rl/runs/muddy_model_CPU_results/two_checks_7a45/check_b/replayed_e5_quats/e09_v10_suff_k3.5_s42.npz"
+  },
+  {
+    "case_id": "e09_v05_suff_k3.5_s42",
+    "vx": 0.5,
+    "k_W25": 3.5,
+    "n_substeps": 2036,
+    "npz": "/home/ian/motion_rl/runs/muddy_model_CPU_results/two_checks_7a45/check_b/replayed_e5_quats/e09_v05_suff_k3.5_s42.npz"
+  },
+  {
+    "case_id": "e09_v10_lim_k2.0",
+    "vx": 1.0,
+    "k_W25": 2.0,
+    "n_substeps": 2124,
+    "npz": "/home/ian/motion_rl/runs/muddy_model_CPU_results/two_checks_7a45/check_b/replayed_e5_quats/e09_v10_lim_k2.0.npz"
+  },
+  {
+    "case_id": "e10_v05_suff_k3.5",
+    "vx": 0.5,
+    "k_W25": 3.5,
+    "n_substeps": 2602,
+    "npz": "/home/ian/motion_rl/runs/muddy_model_CPU_results/two_checks_7a45/check_b/replayed_e5_quats/e10_v05_suff_k3.5.npz"
+  },
+  {
+    "case_id": "e10_v10_suff_k3.5",
+    "vx": 1.0,
+    "k_W25": 3.5,
+    "n_substeps": 1159,
+    "npz": "/home/ian/motion_rl/runs/muddy_model_CPU_results/two_checks_7a45/check_b/replayed_e5_quats/e10_v10_suff_k3.5.npz"
+  }
+]

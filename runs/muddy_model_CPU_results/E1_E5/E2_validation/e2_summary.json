@@ -1,0 +1,75 @@
+{
+  "digitization_meta": {
+    "box_px": {
+      "x0": 186,
+      "x1": 890,
+      "y0": 84,
+      "y1": 630
+    },
+    "ticks_x_px": [
+      334.0,
+      482.0,
+      631.0,
+      779.0
+    ],
+    "px_per_sec": 74.15,
+    "px_per_MPa": 15600.0,
+    "t_max_s": 9.494,
+    "exp_linewidth_px_median": 5.0,
+    "exp_linewidth_uncertainty_kPa": 0.16,
+    "model_linewidth_px_median": 5.0
+  },
+  "inferred_protocol_from_linear_and_S12c": {
+    "z_max_m": 0.014,
+    "t_push_end_s": 0.96,
+    "t_ret_start_s": 7.42,
+    "t_geo_release_s": 8.02,
+    "u_push_mps": 0.01458,
+    "u_ret_mps": -0.02333
+  },
+  "assumptions_zero_tuning": {
+    "Lc_m": 0.08,
+    "Tr_s": 1.0,
+    "nu_inv_s": 0.02
+  },
+  "metrics": [
+    {
+      "sigma_Y_mode": "table",
+      "hold_mean_exp_kPa": 9.406,
+      "hold_mean_sim_kPa": 9.717,
+      "hold_mean_paper_model_kPa": 9.679,
+      "retract_peak_exp_kPa": -10.513,
+      "retract_peak_sim_kPa": -11.509,
+      "retract_peak_paper_model_kPa": -10.096,
+      "J_neg_exp_kPa_s": 6.864,
+      "J_neg_sim_kPa_s": 2.414,
+      "J_neg_paper_model_kPa_s": 7.032,
+      "t_release_exp_s": 8.42,
+      "t_release_sim_s": 8.0,
+      "t_geo_release_s": 8.02,
+      "rmse_full_sim_vs_exp_kPa": 1.632,
+      "rmse_contact_sim_vs_exp_kPa": 1.131,
+      "rmse_full_sim_vs_paper_model_kPa": 1.794,
+      "rmse_full_paper_model_vs_exp_kPa": 0.993
+    },
+    {
+      "sigma_Y_mode": "derived",
+      "hold_mean_exp_kPa": 9.406,
+      "hold_mean_sim_kPa": 9.717,
+      "hold_mean_paper_model_kPa": 9.679,
+      "retract_peak_exp_kPa": -10.513,
+      "retract_peak_sim_kPa": -11.773,
+      "retract_peak_paper_model_kPa": -10.096,
+      "J_neg_exp_kPa_s": 6.864,
+      "J_neg_sim_kPa_s": 2.501,
+      "J_neg_paper_model_kPa_s": 7.032,
+      "t_release_exp_s": 8.42,
+      "t_release_sim_s": 8.0,
+      "t_geo_release_s": 8.02,
+      "rmse_full_sim_vs_exp_kPa": 1.615,
+      "rmse_contact_sim_vs_exp_kPa": 1.102,
+      "rmse_full_sim_vs_paper_model_kPa": 1.776,
+      "rmse_full_paper_model_vs_exp_kPa": 0.993
+    }
+  ]
+}

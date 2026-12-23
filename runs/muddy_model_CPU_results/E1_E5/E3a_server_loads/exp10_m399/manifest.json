@@ -1,0 +1,92 @@
+{
+  "checkpoint": "replay/10/model_399.pt",
+  "num_envs": 4,
+  "duration_s": 8.0,
+  "seed": 42,
+  "speeds": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "collection_mode": "per_speed_isolated_process",
+  "runs": [
+    {
+      "scenario": "steady_0.5",
+      "npz": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_0.5.npz",
+      "meta": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_0.5_meta.json",
+      "validation": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_0.5_validation.json",
+      "val_pass": true,
+      "stats": {
+        "num_substeps": 1600,
+        "num_envs": 4,
+        "valid_substeps_per_env": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "total_mass_kg": 32.23893,
+        "mg_N": 316.264,
+        "left_Fz_max_N": 1382.518,
+        "right_Fz_max_N": 1233.393,
+        "other_body_force_max_N": 0.0,
+        "newton_z_bwd_residual_rms_N": 0.000407,
+        "newton_z_bwd_residual_p95_N": 0.000888,
+        "newton_z_bwd_over_mg": 1e-06,
+        "newton_z_central_residual_rms_N": 60.157448
+      }
+    },
+    {
+      "scenario": "steady_1",
+      "npz": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_1.npz",
+      "meta": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_1_meta.json",
+      "validation": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_1_validation.json",
+      "val_pass": true,
+      "stats": {
+        "num_substeps": 1600,
+        "num_envs": 4,
+        "valid_substeps_per_env": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "total_mass_kg": 32.23893,
+        "mg_N": 316.264,
+        "left_Fz_max_N": 1530.502,
+        "right_Fz_max_N": 1714.189,
+        "other_body_force_max_N": 0.0,
+        "newton_z_bwd_residual_rms_N": 0.000552,
+        "newton_z_bwd_residual_p95_N": 0.0012,
+        "newton_z_bwd_over_mg": 2e-06,
+        "newton_z_central_residual_rms_N": 90.863779
+      }
+    },
+    {
+      "scenario": "steady_2",
+      "npz": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_2.npz",
+      "meta": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_2_meta.json",
+      "validation": "/root/autodl-tmp/e3a_d912_run/out/exp10_m399/steady_2_validation.json",
+      "val_pass": true,
+      "stats": {
+        "num_substeps": 1600,
+        "num_envs": 4,
+        "valid_substeps_per_env": [
+          1600,
+          1600,
+          1600,
+          1600
+        ],
+        "total_mass_kg": 32.23893,
+        "mg_N": 316.264,
+        "left_Fz_max_N": 1669.808,
+        "right_Fz_max_N": 1564.781,
+        "other_body_force_max_N": 0.0,
+        "newton_z_bwd_residual_rms_N": 0.000568,
+        "newton_z_bwd_residual_p95_N": 0.00121,
+        "newton_z_bwd_over_mg": 2e-06,
+        "newton_z_central_residual_rms_N": 103.733206
+      }
+    }
+  ]
+}

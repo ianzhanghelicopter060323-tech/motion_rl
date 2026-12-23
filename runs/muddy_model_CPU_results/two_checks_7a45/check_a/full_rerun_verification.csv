@@ -1,0 +1,6 @@
+label,factors_lam_Y_b_l_e,push_rmse_kPa,hold_rmse_kPa,pull_rmse_kPa,peak_kPa,integral_tot_kPa_s,integral_pre802_kPa_s,integral_post802_kPa_s,t_neg_start_s,last_below_minus1_s,max_diff_vs_exact_prefix_kPa,max_diff_vs_old_cache_kPa
+baseline,"(1.0, 1.0, 1.0, 1.0, 1.0)",1.079109,0.431844,3.400839,-11.509124,2.413562,2.413562,0.0,7.6,8.0,0.0,0.0
+best_exact_min_pull_rmse,"(1.0, 0.75, 0.25, 2.0, 0.5)",1.079109,0.431844,3.202024,-10.970327,2.72591,2.72591,0.0,7.54,8.0,0.0,0.0
+best_exact_max_integral,"(1.0, 0.75, 0.25, 2.0, 0.5)",1.079109,0.431844,3.202024,-10.970327,2.72591,2.72591,0.0,7.54,8.0,0.0,0.0
+old_cache_min_pull_rmse,"(1.0, 0.75, 0.25, 2.0, 0.5)",1.079109,0.431844,3.202024,-10.970327,2.72591,2.72591,0.0,7.54,8.0,0.0,0.0
+old_cache_max_integral,"(1.0, 0.75, 0.25, 2.0, 0.5)",1.079109,0.431844,3.202024,-10.970327,2.72591,2.72591,0.0,7.54,8.0,0.0,0.0

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "num_substeps": 1600,
+    "num_envs": 4,
+    "valid_substeps_per_env": [
+      1600,
+      1600,
+      1600,
+      1600
+    ],
+    "total_mass_kg": 32.23893,
+    "mg_N": 316.264,
+    "left_Fz_max_N": 1530.502,
+    "right_Fz_max_N": 1714.189,
+    "other_body_force_max_N": 0.0,
+    "newton_z_bwd_residual_rms_N": 0.000552,
+    "newton_z_bwd_residual_p95_N": 0.0012,
+    "newton_z_bwd_over_mg": 2e-06,
+    "newton_z_central_residual_rms_N": 90.863779
+  }
+}

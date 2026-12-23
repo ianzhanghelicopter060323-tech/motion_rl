@@ -1,0 +1,10 @@
+{
+  "check_a_summary.json": "cf8bbeccff8390c41f6e77f55a8545a5a17cad6ba130a9e484d2363b3f52ed11",
+  "comparison_curves.csv": "7495efbcabae4ec42977e9f104bbffc61b559d0cdec687a301bcc86765f43d74",
+  "fig_check_a_s12b_audit.png": "7d1962f1d534d61d5fba72ebb97b19c88b49301b6d70063359b3bcdf04737858",
+  "full_rerun_verification.csv": "1f43ec80f10ec2d903bfbb6d76f65548266fd318e97ca318fd4d50b6ba0163ac",
+  "hashes.json": "577d0e83619b35d758337b1b55e56cd59669e91b0848daa1b4ce55d09ab0dcd1",
+  "report_check_a.md": "0e35f971c838b8db9cb643deaf2c4e236cffb3527659a26dbece56f6107471a2",
+  "sweep_540.csv": "a331f1cc8c92473aab4cfd31103188f09bd57c730faadcc22e53ff0b3ac553f2",
+  "script_check_a_suction_audit.py": "cd1de5bfa5a17d02a751db18f545a42cdf9e1f9d106b0b0e87c6b83747cc5142"
+}

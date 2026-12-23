@@ -1,0 +1,58 @@
+{
+  "input_dir": "/home/ian/motion_rl/runs/muddy_model_CPU_results/E1_E5/E3a_server_loads",
+  "output_dir": "/home/ian/motion_rl/runs/muddy_model_CPU_results/E1_E5/E3b_bearing",
+  "z_max_allowed_m": 0.04,
+  "hard_bottom_z_m": 0.025,
+  "sole_geometry_m": {
+    "x_min": -0.06563756,
+    "x_max": 0.13747166,
+    "y_half": 0.03273462,
+    "z_sole": -0.034424,
+    "flat_area_m2": 0.013297406270392798
+  },
+  "n_cases_processed": 6,
+  "critical_boundary_summary": {
+    "exp09_m699/steady_0.5": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.011015,
+      "lit_W25_region": "sufficient",
+      "hard_bottom_max_force_N": 0.0
+    },
+    "exp09_m699/steady_1": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.012022,
+      "lit_W25_region": "sufficient",
+      "hard_bottom_max_force_N": 0.0
+    },
+    "exp09_m699/steady_2": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.013521,
+      "lit_W25_region": "sufficient",
+      "hard_bottom_max_force_N": 0.0
+    },
+    "exp10_m399/steady_0.5": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.026113,
+      "lit_W25_region": "limited",
+      "hard_bottom_max_force_N": 43.889
+    },
+    "exp10_m399/steady_1": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.023494,
+      "lit_W25_region": "sufficient",
+      "hard_bottom_max_force_N": 0.0
+    },
+    "exp10_m399/steady_2": {
+      "k_crit_W25": null,
+      "alpha_crit_Pa": null,
+      "lit_W25_max_sinkage_m": 0.018591,
+      "lit_W25_region": "sufficient",
+      "hard_bottom_max_force_N": 0.0
+    }
+  }
+}

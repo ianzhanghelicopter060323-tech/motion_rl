@@ -1,0 +1,14 @@
+{
+  "benchmark_step_comparison.csv": "da1c6186b652527178b92d9b17a7f4496cca579ffcd58cc306c108ea2e46d351",
+  "benchmark_step_traces.npz": "e176d0e6a15b79e941cdc6bd9ada05efb0eb67d63d093cd5bc574a0bf8d8550a",
+  "check_b_summary.json": "9a8c80a5cfc3fd25fc9e4eccbb7a3bb64069b3fd7b154b871eef7002532a8077",
+  "e3a_isaac_3dof_screening.csv": "054da8078636beebcad6cdf2bb3fc7bb58467b452280b7158a0f8cce9478e6e1",
+  "e5_multistep_comparison.csv": "c34ad752d67761ec13c01eff099dcc3ac2843081128e427ea2c5e1d6c31cc4b4",
+  "e5_replay_consistency_audit.csv": "630d66e1b8a0f5f9e5656dfc92eaf138f035aa5eacf9672650586e2d572e98eb",
+  "fig_check_b_benchmark.png": "58dd322579a948907f94bdcae85a195ce0e6c2f2a0dbbe61a8282e655c9f7d92",
+  "fig_check_b_multistep_summary.png": "0eda8f424d4d0446f7a651c142ce9f0eb4e3f74e4d7d95c92a0d45c88bf6527b",
+  "hashes.json": "41b2586523eec06ab135ff77a61af4035d97b8a43cfb92abf031bab26670e316",
+  "report_check_b.md": "ed08e516b52311b148b8113dd8b7d527d17ea885b46aefd5a2e9627b01909082",
+  "script_foot_3dof_bench.py": "b6d9eff647f0e5c8622f7b447daa5a697f5e59c4ad68bc35f0789faf0f30606e",
+  "script_check_b_3dof_experiments.py": "7dd12322aad3ad2907bd1b363ed7577d67627874cd6526a37a118da678f00693"
+}

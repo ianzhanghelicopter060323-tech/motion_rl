@@ -1,0 +1,12 @@
+model,viscous_mode,K_C,init_mode,data_leak_note,max_deepest_mm,center_at_deepest_mm,max_center_mm,deepest_rmse_mm,center_rmse_mm,mean_area_frac,max_abs_tau_pitch_Nm,max_abs_tau_roll_Nm,angle_limit_hits,air_vel_clamp_hits
+1D_flat_exact_d4a,exact_d4a,N/A,z0=0_flat,no_depth_area_leak,3.418,3.418,3.418,12.579,6.348,1.0,0.0,0.0,0,0
+1D_actual_area_oracle_ctrl,exact_d4a,N/A,z0=0_flat,USES_TRUE_AREA_CONTROL_ONLY,6.365,6.365,6.365,9.703,8.099,0.5005,0.0,0.0,0,0
+1D_flat_e5_0p6kg,e5_0p6kg_approx,N/A,z0=0_flat,no_depth_area_leak,9.185,9.185,9.185,11.465,6.479,0.9993,0.0,0.0,0,0
+8patch_prescribed_exact_d4a,exact_d4a,prescribed,just_touching,no_depth_area_leak,24.64,-2.996,3.499,5.203,5.203,0.4115,147.1183,11.6336,0,0
+8patch_prescribed_e5_0p6kg,e5_0p6kg_approx,prescribed,just_touching,no_depth_area_leak,32.473,4.455,11.306,6.898,6.898,0.4892,27.8494,3.8444,0,0
+8patch_3dof_K20_C2_exact,exact_d4a,"K=20,C=2",just_touching,no_depth_area_leak,7.883,4.039,4.058,9.386,6.598,0.6997,23.0139,12.5712,0,0
+8patch_3dof_K50_C5_exact,exact_d4a,"K=50,C=5",just_touching,no_depth_area_leak,10.642,3.935,3.936,7.287,6.294,0.561,18.8886,5.9272,0,0
+8patch_3dof_K150_C15_exact,exact_d4a,"K=150,C=15",just_touching,no_depth_area_leak,12.96,3.624,3.654,5.432,5.623,0.4342,24.5961,5.9492,0,0
+8patch_3dof_K20_C2_e5_0p6kg,e5_0p6kg_approx,"K=20,C=2",just_touching,no_depth_area_leak,14.591,9.814,9.838,7.584,6.589,0.69,9.0915,2.8725,0,0
+8patch_3dof_K150_C15_e5_0p6kg,e5_0p6kg_approx,"K=150,C=15",just_touching,no_depth_area_leak,19.599,10.909,10.943,4.409,6.527,0.5597,14.9357,3.4838,0,0
+8patch_3dof_K20_C2_known_z0_ref,exact_d4a,"K=20,C=2",KNOWN_TRUE_Z0_REF,USES_TRUE_Z0_REF_ONLY,7.925,4.053,4.073,9.303,6.583,0.7025,23.562,12.8167,0,0

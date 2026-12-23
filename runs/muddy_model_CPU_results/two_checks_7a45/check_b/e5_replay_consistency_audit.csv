@@ -1,0 +1,6 @@
+case_id,n_substeps_compared,max_diff_F_N,max_diff_z_m,max_diff_area_m2
+e09_v10_suff_k3.5_s42,5000,0.0,0.0,0.0
+e09_v05_suff_k3.5_s42,2036,0.0,0.0,0.0
+e09_v10_lim_k2.0,2124,0.0,0.0,0.0
+e10_v05_suff_k3.5,2602,0.0,0.0,0.0
+e10_v10_suff_k3.5,1159,0.0,0.0,0.0
