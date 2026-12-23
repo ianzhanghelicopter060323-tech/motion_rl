@@ -1,0 +1,4 @@
+sigma_Y_mode,dt_ms,sigma_Y_kPa,push_end_kPa,hold_end_kPa,retract_start_right_kPa,origin_left_kPa,peak_pos_kPa,peak_neg_kPa,J_neg_stress_kPa_s,J_neg_force_ref_Ns,work_ref_area_J
+table,0.5,13.0,78.2693,22.7085,17.7085,-68.1142,78.2693,-68.1142,28.984974,46.375959,-5.371222
+derived,0.5,139.5,78.2693,22.7085,17.7085,-167.9492,78.2693,-167.9492,89.675327,143.480523,-9.292259
+none,0.5,0.0,78.2693,22.7085,17.7085,-57.8545,78.2693,-57.8545,22.850973,36.561556,-4.96827

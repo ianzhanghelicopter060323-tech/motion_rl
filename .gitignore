@@ -1,5 +1,6 @@
 .vscode
 .codex/
+.gemini/
 
 docs/
 
@@ -7,3 +8,6 @@ __pycache__/
 *.pyc
 
 /runs/10-g1-gait-refinement/
+
+Agy
+Codex
