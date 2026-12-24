@@ -1,0 +1,234 @@
+{
+  "ok": true,
+  "rigid_dir": "/home/ian/motion_rl/runs/g1_mud/m3_d71ea9/short2/rigid",
+  "mud_dir": "/home/ian/motion_rl/runs/g1_mud/m3_d71ea9/short2/mud",
+  "rigid_checks": {
+    "required_keys_present": true,
+    "auto_reset_isolated": true,
+    "time_continuous": true,
+    "finite": true,
+    "command_3d_ok": true,
+    "steps_and_exit_ok": true,
+    "zero_floor_ok": true
+  },
+  "mud_checks": {
+    "required_keys_present": true,
+    "auto_reset_isolated": true,
+    "time_continuous": true,
+    "finite": true,
+    "command_3d_ok": true,
+    "steps_and_exit_ok": true,
+    "zero_floor_ok": true
+  },
+  "rigid_errors": [],
+  "mud_errors": [],
+  "paired_checks": {
+    "required_files_and_keys_present": true,
+    "checkpoint_sha256_match": true,
+    "physics_dt_match": true,
+    "control_dt_match": true,
+    "seed_match": true,
+    "num_envs_match": true,
+    "speed_cmd_match": true,
+    "duration_match": true,
+    "command_3d_max_abs_diff": 0.0,
+    "command_3d_match": true,
+    "first_obs_max_abs_diff": 0.0,
+    "first_obs_history_max_abs_diff": 0.0,
+    "first_action_max_abs_diff": 0.0,
+    "init_state_max_abs_diffs": {
+      "init_root_pos_w": 0.0,
+      "init_root_quat_wxyz": 0.0,
+      "init_joint_pos": 0.0,
+      "init_joint_vel": 0.0
+    },
+    "first_step_identical": true
+  },
+  "common_valid_window": {
+    "common_valid_substeps_per_env": [
+      2560
+    ],
+    "common_valid_duration_per_env_s": [
+      0.4
+    ],
+    "rigid": {
+      "valid_substeps_total": 2560,
+      "vx_rmse_body_mps": 0.758153,
+      "max_lateral_drift_m": 0.024099,
+      "mean_positive_support_slip_mps": 0.024324,
+      "max_positive_support_slip_mps": 0.500333
+    },
+    "mud": {
+      "valid_substeps_total": 2560,
+      "vx_rmse_body_mps": 0.877679,
+      "max_lateral_drift_m": 0.021331,
+      "mean_positive_support_slip_mps": 0.026103,
+      "max_positive_support_slip_mps": 0.610907
+    }
+  },
+  "rigid_first_episode_metrics": {
+    "finite": true,
+    "nonfinite_fields": [],
+    "command_match_ok": true,
+    "command_vx_max_err_mps": 0.0,
+    "full_steps_ok": true,
+    "expected_full_substeps": 2560,
+    "num_envs": 1,
+    "completed_envs": 1,
+    "fallen_envs": 0,
+    "completion_rate": 1.0,
+    "fall_times_s": [],
+    "fall_reasons": [],
+    "valid_substeps_per_env": [
+      2560
+    ],
+    "valid_duration_per_env_s": [
+      0.4
+    ],
+    "post_fall_tail_substeps_total": 0,
+    "post_fall_after_auto_reset_substeps": 0,
+    "vx_rmse_body_mps": 0.758153,
+    "mean_abs_vy_body_mps": 0.048002,
+    "max_lateral_drift_m": 0.024099,
+    "max_center_sinkage_mm": 0.0008,
+    "max_deepest_patch_sinkage_mm": 0.0008,
+    "total_negative_impulse_Ns": 0.0,
+    "foot_torque_measured": false,
+    "max_foot_torque_norm_Nm": null,
+    "orig_sensor_foot_force_max_norm_N": 5034.5205,
+    "mean_positive_support_slip_mps": 0.024324,
+    "max_positive_support_slip_mps": 0.500333,
+    "submerged_fraction": 0.932227,
+    "positive_support_fraction": 0.932227,
+    "suction_only_fraction": 0.0
+  },
+  "mud_first_episode_metrics": {
+    "finite": true,
+    "nonfinite_fields": [],
+    "command_match_ok": true,
+    "command_vx_max_err_mps": 0.0,
+    "full_steps_ok": true,
+    "expected_full_substeps": 2560,
+    "num_envs": 1,
+    "completed_envs": 1,
+    "fallen_envs": 0,
+    "completion_rate": 1.0,
+    "fall_times_s": [],
+    "fall_reasons": [],
+    "valid_substeps_per_env": [
+      2560
+    ],
+    "valid_duration_per_env_s": [
+      0.4
+    ],
+    "post_fall_tail_substeps_total": 0,
+    "post_fall_after_auto_reset_substeps": 0,
+    "vx_rmse_body_mps": 0.877679,
+    "mean_abs_vy_body_mps": 0.058099,
+    "max_lateral_drift_m": 0.021331,
+    "max_center_sinkage_mm": 10.2341,
+    "max_deepest_patch_sinkage_mm": 35.7542,
+    "total_negative_impulse_Ns": 0.0,
+    "foot_torque_measured": true,
+    "max_foot_torque_norm_Nm": 21.9824,
+    "orig_sensor_foot_force_max_norm_N": 0.0,
+    "mean_positive_support_slip_mps": 0.026103,
+    "max_positive_support_slip_mps": 0.610907,
+    "submerged_fraction": 0.916211,
+    "positive_support_fraction": 0.916211,
+    "suction_only_fraction": 0.0
+  },
+  "rigid_metrics": {
+    "finite": true,
+    "nonfinite_fields": [],
+    "command_match_ok": true,
+    "command_vx_max_err_mps": 0.0,
+    "full_steps_ok": true,
+    "expected_full_substeps": 2560,
+    "num_envs": 1,
+    "completed_envs": 1,
+    "fallen_envs": 0,
+    "completion_rate": 1.0,
+    "fall_times_s": [],
+    "fall_reasons": [],
+    "valid_substeps_per_env": [
+      2560
+    ],
+    "valid_duration_per_env_s": [
+      0.4
+    ],
+    "post_fall_tail_substeps_total": 0,
+    "post_fall_after_auto_reset_substeps": 0,
+    "vx_rmse_body_mps": 0.758153,
+    "mean_abs_vy_body_mps": 0.048002,
+    "max_lateral_drift_m": 0.024099,
+    "max_center_sinkage_mm": 0.0008,
+    "max_deepest_patch_sinkage_mm": 0.0008,
+    "total_negative_impulse_Ns": 0.0,
+    "foot_torque_measured": false,
+    "max_foot_torque_norm_Nm": null,
+    "orig_sensor_foot_force_max_norm_N": 5034.5205,
+    "mean_positive_support_slip_mps": 0.024324,
+    "max_positive_support_slip_mps": 0.500333,
+    "submerged_fraction": 0.932227,
+    "positive_support_fraction": 0.932227,
+    "suction_only_fraction": 0.0
+  },
+  "mud_metrics": {
+    "finite": true,
+    "nonfinite_fields": [],
+    "command_match_ok": true,
+    "command_vx_max_err_mps": 0.0,
+    "full_steps_ok": true,
+    "expected_full_substeps": 2560,
+    "num_envs": 1,
+    "completed_envs": 1,
+    "fallen_envs": 0,
+    "completion_rate": 1.0,
+    "fall_times_s": [],
+    "fall_reasons": [],
+    "valid_substeps_per_env": [
+      2560
+    ],
+    "valid_duration_per_env_s": [
+      0.4
+    ],
+    "post_fall_tail_substeps_total": 0,
+    "post_fall_after_auto_reset_substeps": 0,
+    "vx_rmse_body_mps": 0.877679,
+    "mean_abs_vy_body_mps": 0.058099,
+    "max_lateral_drift_m": 0.021331,
+    "max_center_sinkage_mm": 10.2341,
+    "max_deepest_patch_sinkage_mm": 35.7542,
+    "total_negative_impulse_Ns": 0.0,
+    "foot_torque_measured": true,
+    "max_foot_torque_norm_Nm": 21.9824,
+    "orig_sensor_foot_force_max_norm_N": 0.0,
+    "mean_positive_support_slip_mps": 0.026103,
+    "max_positive_support_slip_mps": 0.610907,
+    "submerged_fraction": 0.916211,
+    "positive_support_fraction": 0.916211,
+    "suction_only_fraction": 0.0
+  },
+  "mud_terrain_removed": true,
+  "mud_disabled_ground_colliders": 0,
+  "contact_mapping_spec": {
+    "mapped_from_mud_contact_tracker": [
+      "data.current_contact_time[:, foot_sensor_ids] <- MudContactTimeTracker.current_contact_time (positive_support)",
+      "data.last_contact_time[:, foot_sensor_ids] <- MudContactTimeTracker.last_contact_time",
+      "data.current_air_time[:, foot_sensor_ids] <- MudContactTimeTracker.current_air_time",
+      "data.last_air_time[:, foot_sensor_ids] <- MudContactTimeTracker.last_air_time",
+      "compute_first_contact(dt)[:, foot_sensor_ids] <- MudContactTimeTracker.compute_first_contact(dt)",
+      "cfg.rewards.feet_slide (when present in mud mode) <- replaced with positive-support mud feet_slide term without altering ContactSensor.net_forces_w_history"
+    ],
+    "preserved_from_legacy_contact_sensor": [
+      "All non-foot body indices across current_contact_time, last_contact_time, current_air_time, last_air_time, compute_first_contact (self-collision preserved)",
+      "data.net_forces_w and data.net_forces_w_history (unmodified raw PhysX sensor readings, also logged as orig_sensor_foot_force_w in substeps.npz)",
+      "body_names, cfg, and all other sensor attributes delegated transparently"
+    ],
+    "unused_or_not_overridden": [
+      "Rigid ground plane is removed at creation time (cfg.scene.terrain = None) in mud mode; virtual mud support does not populate PhysX net_forces_w.",
+      "Non-foot fall detection against the virtual mud surface is evaluated separately via NonFootFallDetector (not injected into net_forces_w)."
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt0.3125ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.0003125,
+      "actual_physics_dt_s": 0.0003125,
+      "control_dt_s": 0.02,
+      "decimation": 64,
+      "total_substeps": 1280,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/m2_ad2917/fine/diag_raw_d4a_dt0.3125ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 358.2537,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.52759,
+      "max_sinkage_m": 0.015305,
+      "final_pelvis_z_rel_m": 0.700201,
+      "oscillation": {
+        "sign_flips": 572,
+        "diff_rms": 4.7474
+      }
+    },
+    "implicit_06kg_dt0.3125ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.0003125,
+      "actual_physics_dt_s": 0.0003125,
+      "control_dt_s": 0.02,
+      "decimation": 64,
+      "total_substeps": 1280,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/m2_ad2917/fine/diag_implicit_06kg_dt0.3125ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 366.3148,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.867819,
+      "max_sinkage_m": 0.020323,
+      "final_pelvis_z_rel_m": 0.696545,
+      "oscillation": {
+        "sign_flips": 466,
+        "diff_rms": 2.6921
+      }
+    }
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "timestamp_utc": "2026-12-24T10:50:49.297308+00:00",
+  "device": "cpu",
+  "dtype": "float64",
+  "torch_version": "2.7.0+cpu",
+  "cuda_available": false,
+  "tolerances": {
+    "stress_Pa": {
+      "atol": 1e-09,
+      "rtol": 1e-11
+    },
+    "dimensionless": {
+      "atol": 1e-12,
+      "rtol": 1e-12
+    },
+    "force_N": {
+      "atol": 1e-09,
+      "rtol": 1e-11
+    },
+    "torque_Nm": {
+      "atol": 1e-10,
+      "rtol": 1e-11
+    },
+    "impulse_Ns": {
+      "atol": 1e-10,
+      "rtol": 1e-11
+    },
+    "depth_m": {
+      "atol": 1e-12,
+      "rtol": 1e-12
+    },
+    "area_m2": {
+      "atol": 1e-12,
+      "rtol": 1e-12
+    }
+  },
+  "hot_path_purity": {
+    "passed": true,
+    "methods": {
+      "BatchedScalarMudChannel.step": {
+        "passed": true,
+        "forbidden_hits": []
+      },
+      "BatchedDualFootMudModel.step": {
+        "passed": true,
+        "forbidden_hits": []
+      }
+    }
+  },
+  "line_a": {
+    "line": "A_exact_vertical_D4A",
+    "passed": true,
+    "cases": {
+      "W25": {
+        "passed": true,
+        "num_steps": 100,
+        "dt_s": 0.005,
+        "metrics": {
+          "sigma_b": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_th": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_raw": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_gated": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_tot": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "q": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "s": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "xi": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "gamma0": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "Fz": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          }
+        },
+        "impulse_Fz_Ns": {
+          "ref": 57.18735696119814,
+          "cand": 57.18735696119814,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed": true
+        },
+        "event_mismatches": {
+          "in_contact": 0,
+          "suction_active": 0,
+          "released": 0,
+          "reversal": 0
+        }
+      },
+      "W35": {
+        "passed": true,
+        "num_steps": 100,
+        "dt_s": 0.005,
+        "metrics": {
+          "sigma_b": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_th": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_raw": {
+            "max_abs_err": 2.842170943040401e-14,
+            "max_rel_err": 1.2891823518881233e-16,
+            "worst_step": 44,
+            "worst_time_s": 0.225,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_gated": {
+            "max_abs_err": 2.842170943040401e-14,
+            "max_rel_err": 1.2891823518881233e-16,
+            "worst_step": 44,
+            "worst_time_s": 0.225,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_tot": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "q": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "s": {
+            "max_abs_err": 2.842170943040401e-14,
+            "max_rel_err": 1.2891823518881233e-16,
+            "worst_step": 44,
+            "worst_time_s": 0.225,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "xi": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "gamma0": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "Fz": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          }
+        },
+        "impulse_Fz_Ns": {
+          "ref": 35.84340508644364,
+          "cand": 35.84340508644364,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed": true
+        },
+        "event_mismatches": {
+          "in_contact": 0,
+          "suction_active": 0,
+          "released": 0,
+          "reversal": 0
+        }
+      },
+      "W45": {
+        "passed": true,
+        "num_steps": 100,
+        "dt_s": 0.005,
+        "metrics": {
+          "sigma_b": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_th": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_raw": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_s_gated": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "sigma_tot": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "q": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "s": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          },
+          "xi": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "gamma0": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-12,
+            "rtol": 1e-12,
+            "passed": true
+          },
+          "Fz": {
+            "max_abs_err": 0.0,
+            "max_rel_err": 0.0,
+            "worst_step": 0,
+            "worst_time_s": 0.005,
+            "atol": 1e-09,
+            "rtol": 1e-11,
+            "passed": true
+          }
+        },
+        "impulse_Fz_Ns": {
+          "ref": 29.905415505847373,
+          "cand": 29.905415505847373,
+          "abs_err": 0.0,
+          "rel_err": 0.0,
+          "passed": true
+        },
+        "event_mismatches": {
+          "in_contact": 0,
+          "suction_active": 0,
+          "released": 0,
+          "reversal": 0
+        }
+      }
+    }
+  },
+  "line_b": {
+    "line": "B_zoned_foot_E4_4x2",
+    "water_content_pct": 25,
+    "used_mujoco_import_stub": true,
+    "passed": true,
+    "cases": {
+      "vertical_cycle": {
+        "passed": true,
+        "num_steps": 100,
+        "F_total_w": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 2.765368216750152e-16,
+          "worst_step": 13,
+          "worst_time_s": 0.07,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "tau_total_w": {
+          "max_abs_err": 2.6645352591003757e-15,
+          "max_rel_err": 6.896700691482216e-16,
+          "worst_step": 39,
+          "worst_time_s": 0.2,
+          "atol": 1e-10,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_mud_z": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 2.765368216750152e-16,
+          "worst_step": 13,
+          "worst_time_s": 0.07,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_suction_z": {
+          "max_abs_err": 1.4210854715202004e-14,
+          "max_rel_err": 2.7714818749448267e-16,
+          "worst_step": 94,
+          "worst_time_s": 0.475,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "max_depth_m": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "submerged_area_m2": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "impulse_max_abs_err_Ns": 0.0,
+        "impulse_passed": true
+      },
+      "tilted_eccentric": {
+        "passed": true,
+        "num_steps": 60,
+        "F_total_w": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 1.0593858974039069e-15,
+          "worst_step": 19,
+          "worst_time_s": 0.1,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "tau_total_w": {
+          "max_abs_err": 3.3306690738754696e-15,
+          "max_rel_err": 3.8518075231835853e-14,
+          "worst_step": 46,
+          "worst_time_s": 0.235,
+          "atol": 1e-10,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_mud_z": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 1.0217541881611084e-15,
+          "worst_step": 19,
+          "worst_time_s": 0.1,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_suction_z": {
+          "max_abs_err": 7.105427357601002e-15,
+          "max_rel_err": 1.706046190139527e-15,
+          "worst_step": 35,
+          "worst_time_s": 0.18,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "max_depth_m": {
+          "max_abs_err": 1.3877787807814457e-17,
+          "max_rel_err": 1.351408448467765e-15,
+          "worst_step": 32,
+          "worst_time_s": 0.165,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "submerged_area_m2": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "impulse_max_abs_err_Ns": 3.552713678800501e-15,
+        "impulse_passed": true
+      },
+      "tangential_slip": {
+        "passed": true,
+        "num_steps": 50,
+        "F_total_w": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 4.154317607713331e-16,
+          "worst_step": 49,
+          "worst_time_s": 0.25,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "tau_total_w": {
+          "max_abs_err": 2.6645352591003757e-15,
+          "max_rel_err": 5.5861858622494256e-14,
+          "worst_step": 10,
+          "worst_time_s": 0.055,
+          "atol": 1e-10,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_mud_z": {
+          "max_abs_err": 2.842170943040401e-14,
+          "max_rel_err": 2.2029136938962245e-16,
+          "worst_step": 5,
+          "worst_time_s": 0.03,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_suction_z": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "max_depth_m": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "submerged_area_m2": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "impulse_max_abs_err_Ns": 0.0,
+        "impulse_passed": true
+      },
+      "yaw_and_spin": {
+        "passed": true,
+        "num_steps": 50,
+        "F_total_w": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 1.0328596842366852e-15,
+          "worst_step": 19,
+          "worst_time_s": 0.1,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "tau_total_w": {
+          "max_abs_err": 2.6645352591003757e-15,
+          "max_rel_err": 1.4079519917251716e-14,
+          "worst_step": 39,
+          "worst_time_s": 0.2,
+          "atol": 1e-10,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_mud_z": {
+          "max_abs_err": 5.684341886080802e-14,
+          "max_rel_err": 7.696959914718526e-16,
+          "worst_step": 19,
+          "worst_time_s": 0.1,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_suction_z": {
+          "max_abs_err": 7.105427357601002e-15,
+          "max_rel_err": 2.9999347261626265e-15,
+          "worst_step": 36,
+          "worst_time_s": 0.185,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "max_depth_m": {
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err": 1.5167396668896233e-15,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "submerged_area_m2": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "impulse_max_abs_err_Ns": 0.0,
+        "impulse_passed": true
+      },
+      "mirror_symmetry": {
+        "passed": true,
+        "num_steps": 40,
+        "F_total_w": {
+          "max_abs_err": 8.526512829121202e-14,
+          "max_rel_err": 4.4405421837345457e-16,
+          "worst_step": 23,
+          "worst_time_s": 0.12,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "tau_total_w": {
+          "max_abs_err": 2.6645352591003757e-15,
+          "max_rel_err": 5.8249671129375044e-15,
+          "worst_step": 20,
+          "worst_time_s": 0.105,
+          "atol": 1e-10,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_mud_z": {
+          "max_abs_err": 8.526512829121202e-14,
+          "max_rel_err": 4.4405421837345457e-16,
+          "worst_step": 23,
+          "worst_time_s": 0.12,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "F_suction_z": {
+          "max_abs_err": 8.881784197001252e-15,
+          "max_rel_err": 2.2865713466432763e-15,
+          "worst_step": 29,
+          "worst_time_s": 0.15,
+          "atol": 1e-09,
+          "rtol": 1e-11,
+          "passed": true
+        },
+        "max_depth_m": {
+          "max_abs_err": 6.938893903907228e-18,
+          "max_rel_err": 4.990375277081989e-16,
+          "worst_step": 5,
+          "worst_time_s": 0.03,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "submerged_area_m2": {
+          "max_abs_err": 0.0,
+          "max_rel_err": 0.0,
+          "worst_step": 0,
+          "worst_time_s": 0.005,
+          "atol": 1e-12,
+          "rtol": 1e-12,
+          "passed": true
+        },
+        "impulse_max_abs_err_Ns": 3.552713678800501e-15,
+        "impulse_passed": true,
+        "mirror_symmetry": {
+          "max_force_asym_N": 2.842170943040401e-14,
+          "max_torque_asym_Nm": 4.440892098500626e-16,
+          "passed": true
+        }
+      },
+      "multi_env_isolation_and_partial_reset": {
+        "passed": true,
+        "num_envs": 4,
+        "reset_step": 20,
+        "reset_ids": [
+          1,
+          3
+        ],
+        "reset_state_clean": true,
+        "max_F_isolation_err_N": 5.684341886080802e-14,
+        "max_tau_isolation_err_Nm": 2.220446049250313e-15
+      },
+      "diagnostic_viscous_06kg_vs_raw_d4a": {
+        "note": "Diagnostic only (not pass/fail); documents E4 0.6kg implicit dashpot vs raw D4-A viscous term for M2 verification",
+        "peak_Fz_06kg_N": 284.4306,
+        "peak_Fz_raw_N": 986.7149,
+        "impulse_06kg_Ns": 94.013973,
+        "impulse_raw_Ns": 146.239138,
+        "max_abs_diff_N": 885.1723
+      }
+    }
+  },
+  "unverified_items": [
+    "CUDA float32 execution not run in this invocation (run with `--device cuda --dtype float32` on a CUDA-enabled PyTorch host).",
+    "Isaac Lab / PhysX live external force injection, substep timing, and closed-loop G1 policy rollout (deferred to M2/M3).",
+    "0.6 kg equivalent ankle damping approximation validity in Isaac Lab closed-loop dynamics (must be verified in M2).",
+    "Arbitrary 3D horizontal turning mud constitutive law (only bounded tangential engineering control is implemented)."
+  ],
+  "passed": true
+}

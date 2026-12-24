@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt2.5ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.0025,
+      "actual_physics_dt_s": 0.0025,
+      "control_dt_s": 0.02,
+      "decimation": 8,
+      "total_substeps": 160,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_raw_d4a_dt2.5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 699.9116,
+      "min_F_mud_z_total_N": -245.4904,
+      "impulse_F_mud_z_total_Ns": 124.630452,
+      "max_sinkage_m": 0.006563,
+      "final_pelvis_z_rel_m": 0.701999,
+      "oscillation": {
+        "sign_flips": 108,
+        "diff_rms": 368.2711
+      }
+    },
+    "implicit_06kg_dt2.5ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.0025,
+      "actual_physics_dt_s": 0.0025,
+      "control_dt_s": 0.02,
+      "decimation": 8,
+      "total_substeps": 160,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_implicit_06kg_dt2.5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 412.3138,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.708666,
+      "max_sinkage_m": 0.026047,
+      "final_pelvis_z_rel_m": 0.698099,
+      "oscillation": {
+        "sign_flips": 138,
+        "diff_rms": 23.6786
+      }
+    }
+  }
+}

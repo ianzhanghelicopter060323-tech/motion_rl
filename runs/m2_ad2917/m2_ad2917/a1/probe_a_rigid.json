@@ -1,0 +1,199 @@
+{
+  "timestamp_utc": "2026-12-24T11:01:53.293995+00:00",
+  "stage": "M2-A_rigid_body_wrench_probe",
+  "device": "cuda:0",
+  "sim_dt_s": 0.005,
+  "gravity_mps2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "box_size_m": [
+    0.2,
+    0.1,
+    0.04
+  ],
+  "mass_configured_kg": 2.0,
+  "mass_physx_kg": 2.0,
+  "inertia_analytic_diag_kgm2": [
+    0.00193333,
+    0.00693333,
+    0.00833333
+  ],
+  "inertia_physx_diag_kgm2": [
+    0.00193333,
+    0.00693333,
+    0.00833333
+  ],
+  "checks": {
+    "free_fall_pass_through": {
+      "passed": true,
+      "steps": 40,
+      "z_start_m": 0.02,
+      "z_final_m": -0.181105,
+      "vz_expected_mps": -1.962,
+      "vz_measured_mps": -1.961999,
+      "max_vz_err_mps": 7.152557373046875e-07,
+      "max_ang_vel_err_radps": 0.0
+    },
+    "vertical_const_force": {
+      "passed": true,
+      "steps": 10,
+      "Fz_N": 30.0,
+      "dv_expected_mps": [
+        0.0,
+        0.0,
+        0.2595
+      ],
+      "dv_measured_mps": [
+        0.0,
+        0.0,
+        0.2595
+      ],
+      "momentum_z_expected_Ns": 0.519,
+      "momentum_z_measured_Ns": 0.519,
+      "max_dv_err_mps": 2.9802322387695312e-08,
+      "max_ang_vel_err_radps": 0.0
+    },
+    "eccentric_force_and_torque": {
+      "passed": true,
+      "r_offset_w_m": [
+        0.08,
+        0.0,
+        0.0
+      ],
+      "F_w_N": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "tau_w_Nm": [
+        0.0,
+        -1.6,
+        0.0
+      ],
+      "dv_expected_mps": [
+        0.0,
+        0.0,
+        0.00095
+      ],
+      "dv_measured_mps": [
+        0.0,
+        0.0,
+        0.00095
+      ],
+      "dw_expected_radps": [
+        0.0,
+        -1.153846,
+        0.0
+      ],
+      "dw_measured_radps": [
+        0.0,
+        -1.153847,
+        0.0
+      ],
+      "dL_expected_Nms": [
+        0.0,
+        -0.008,
+        0.0
+      ],
+      "dL_measured_Nms": [
+        0.0,
+        -0.008,
+        0.0
+      ],
+      "max_dv_err_mps": 1.4551915228366852e-09,
+      "max_dw_err_radps": 1.1920928955078125e-07,
+      "max_dL_err_Nms": 9.313225746154785e-10
+    },
+    "rotated_frame_consistency": {
+      "passed": true,
+      "cases": {
+        "yaw_90deg": {
+          "passed": true,
+          "max_dv_err_body_mode_mps": 3.725290298461914e-09,
+          "max_dw_err_body_mode_radps": 0.0030248165130615234,
+          "max_dv_err_global_mode_mps": 9.313225746154785e-10,
+          "max_dw_err_global_mode_radps": 0.0030248165130615234,
+          "max_dv_body_vs_global_mps": 4.6566128730773926e-09,
+          "max_dw_body_vs_global_radps": 4.76837158203125e-07
+        },
+        "tilt_3d": {
+          "passed": true,
+          "max_dv_err_body_mode_mps": 9.313225746154785e-10,
+          "max_dw_err_body_mode_radps": 0.0018984973430633545,
+          "max_dv_err_global_mode_mps": 9.313225746154785e-10,
+          "max_dw_err_global_mode_radps": 0.001898437738418579,
+          "max_dv_body_vs_global_mps": 9.313225746154785e-10,
+          "max_dw_body_vs_global_radps": 9.569339454174042e-08
+        }
+      }
+    },
+    "clear_wrench_no_residual": {
+      "passed": true,
+      "step2_dv_expected_mps": [
+        0.0,
+        0.0,
+        -0.04905
+      ],
+      "step2_dv_measured_mps": [
+        0.0,
+        0.0,
+        -0.04905
+      ],
+      "step2_max_dv_err_mps": 0.0,
+      "step2_max_dw_err_radps": 1.1920928955078125e-07
+    },
+    "multi_env_isolation": {
+      "passed": true,
+      "num_envs": 4,
+      "max_dv_err_mps": 1.862645149230957e-09,
+      "max_dw_err_radps": 5.960464477539063e-08,
+      "per_env_dv_measured_mps": [
+        [
+          0.0,
+          0.0,
+          -0.04905
+        ],
+        [
+          0.0,
+          0.0,
+          0.02595
+        ],
+        [
+          0.0,
+          0.0,
+          -0.04905
+        ],
+        [
+          0.025,
+          0.0,
+          0.0
+        ]
+      ],
+      "per_env_dw_measured_radps": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.9
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "passed": true
+}

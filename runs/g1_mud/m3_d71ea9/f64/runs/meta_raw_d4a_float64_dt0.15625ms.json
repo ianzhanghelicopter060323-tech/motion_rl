@@ -1,0 +1,25 @@
+{
+  "tag": "raw_d4a_float64_dt0.15625ms",
+  "mode": "raw_d4a",
+  "mud_dtype": "float64",
+  "requested_dt_s": 0.00015625,
+  "actual_physics_dt_s": 0.00015625,
+  "control_dt_s": 0.02,
+  "decimation": 128,
+  "total_substeps": 2560,
+  "wall_time_s": 36.6072,
+  "ms_per_substep": 14.2997,
+  "max_joint_pos_err_rad": 0.16581,
+  "solver_pos_iters": null,
+  "solver_vel_iters": null,
+  "init_state": {
+    "init_left_min_patch_z_rel_m": 1e-06,
+    "init_right_min_patch_z_rel_m": 1e-06,
+    "init_min_patch_z_rel_m": 1e-06,
+    "init_left_max_depth_m": 0.0,
+    "init_right_max_depth_m": 0.0,
+    "init_max_depth_m": 0.0,
+    "init_pelvis_z_rel_m": 0.721321
+  },
+  "npz_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/f64/runs/diag_raw_d4a_float64_dt0.15625ms.npz"
+}

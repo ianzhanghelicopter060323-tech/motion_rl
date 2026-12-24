@@ -1,0 +1,233 @@
+{
+  "timestamp_utc": "2026-12-24T10:53:27.280787+00:00",
+  "mode": "preflight",
+  "git": {
+    "repo_root": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813",
+    "branch": null,
+    "commit": null,
+    "dirty_lines": []
+  },
+  "frozen_mud_v1": {
+    "manifest_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/src/muddy_model_CPU_test/mud_model_v1.sha256",
+    "exists": true,
+    "passed": true,
+    "entries": [
+      {
+        "path": "src/muddy_model_CPU_test/core.py",
+        "expected": "13888f56a22c12f228cdbbb943fa4fb565db94036262d0c35b496cd080cd49de",
+        "actual": "13888f56a22c12f228cdbbb943fa4fb565db94036262d0c35b496cd080cd49de",
+        "status": "OK"
+      },
+      {
+        "path": "src/muddy_model_CPU_test/params.py",
+        "expected": "e78d9388858b762aa593213fea148f1b9ddd524d69207172007fb26e821b1cdb",
+        "actual": "e78d9388858b762aa593213fea148f1b9ddd524d69207172007fb26e821b1cdb",
+        "status": "OK"
+      },
+      {
+        "path": "src/muddy_model_CPU_test/e3b_bearing/free_sinkage_bench.py",
+        "expected": "30fb8cde70e7687615e0774ccc2fd8857b0ca98b93bded2a2f82e072955d9918",
+        "actual": "30fb8cde70e7687615e0774ccc2fd8857b0ca98b93bded2a2f82e072955d9918",
+        "status": "OK"
+      },
+      {
+        "path": "src/muddy_model_CPU_test/two_checks_7a45/foot_3dof_bench.py",
+        "expected": "b6d9eff647f0e5c8622f7b447daa5a697f5e59c4ad68bc35f0789faf0f30606e",
+        "actual": "b6d9eff647f0e5c8622f7b447daa5a697f5e59c4ad68bc35f0789faf0f30606e",
+        "status": "OK"
+      },
+      {
+        "path": "src/muddy_model_CPU_test/e4_mujoco/mud_coupling.py",
+        "expected": "1f862367ce598a996321e4d19ee3b043c9ebbed6c20a1c6c97ef0f0923543728",
+        "actual": "1f862367ce598a996321e4d19ee3b043c9ebbed6c20a1c6c97ef0f0923543728",
+        "status": "OK"
+      }
+    ],
+    "errors": []
+  },
+  "gpu_vulkan": {
+    "nvidia_smi_ok": true,
+    "gpus": [
+      {
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 4090",
+        "driver_version": "580.76.05",
+        "memory_total": "24564 MiB",
+        "compute_cap": "8.9"
+      }
+    ],
+    "nvidia_smi_error": null,
+    "vk_icd_filenames": "/root/autodl-tmp/nvidia-headless-icd.json",
+    "vk_icd_readable": true,
+    "vulkaninfo_ok": true,
+    "vulkan_devices": [
+      "deviceName         = NVIDIA GeForce RTX 4090"
+    ],
+    "vulkaninfo_error": null,
+    "display": null,
+    "xdg_runtime_dir": "/tmp/motion-rl-runtime-0",
+    "omni_kit_allow_root": "1"
+  },
+  "python": {
+    "executable": "/root/autodl-tmp/motion_ws/env/bin/python",
+    "version": "3.11.18",
+    "baseline": "3.11",
+    "status": "match",
+    "packages": {
+      "torch": {
+        "installed": true,
+        "version": "2.7.0+cu128",
+        "baseline": "2.7",
+        "status": "match"
+      },
+      "isaacsim": {
+        "installed": true,
+        "version": "5.1.0.0",
+        "baseline": "5.1.0",
+        "status": "match"
+      },
+      "isaaclab": {
+        "installed": true,
+        "version": "0.47.2",
+        "dist_version": "0.47.2",
+        "release_version": "2.3.0",
+        "baseline_release": "2.3.0",
+        "baseline_dist": "0.47.2",
+        "baseline": "release 2.3.0 (dist 0.47.2)",
+        "status": "match"
+      },
+      "rsl-rl-lib": {
+        "installed": true,
+        "version": "3.0.1",
+        "baseline": "3.0.1",
+        "status": "match"
+      },
+      "numpy": {
+        "installed": true,
+        "version": "1.26.0",
+        "baseline": null,
+        "status": "present"
+      },
+      "pytest": {
+        "installed": true,
+        "version": "9.1.1",
+        "baseline": null,
+        "status": "present"
+      }
+    },
+    "torch_cuda": {
+      "available": true,
+      "cuda_version": "12.8",
+      "device_count": 1,
+      "devices": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce RTX 4090",
+          "capability": [
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "usd_asset": {
+    "env_MOTION_RL_G1_USD": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd",
+    "checked_path": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd",
+    "exists": true,
+    "size_bytes": 22195512,
+    "sha256": "4f5e0600f24bed04d4c45b3921b6f3d7b6205463b0b1ac051cf2883dd3aaee67",
+    "resolved_path": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd"
+  },
+  "checkpoints": [
+    {
+      "input_path": "runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt",
+      "resolved_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt",
+      "exists": true,
+      "size_bytes": 11861559,
+      "sha256": "059fd60cb5aec9ad51f8690175df09723a552b844edd9ca3bd4e572016b79dc5",
+      "matched_e3a_ref": "exp09_m699",
+      "params_dir": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/params",
+      "env_pkl_exists": true,
+      "env_pkl_sha256": "4c0978569de89d4afea1d7194c1fb696a59ecb7494ea6acc764faefb4fb542c7",
+      "agent_json_exists": true,
+      "agent_json_sha256": "0cd0f2e5109993c92392de5bd517d9fd514a6787c8f8cdd432ca63749e88d835",
+      "env_yaml_exists": true,
+      "env_yaml_sha256": "c7caf8c8f37e5ae8ac5b2b935e2d2c36911156297e82f899f09e6d49b6a4f5b6",
+      "agent_summary": {},
+      "config_hints": {
+        "dt": "0.005",
+        "decimation": "4",
+        "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd",
+        "episode_length_s": "20.0"
+      },
+      "missing": []
+    },
+    {
+      "input_path": "runs/archive/g1/10-g1-gait-refinement/seed42_20261213-212640/model_399.pt",
+      "resolved_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/archive/g1/10-g1-gait-refinement/seed42_20261213-212640/model_399.pt",
+      "exists": true,
+      "size_bytes": 11874103,
+      "sha256": "e37876ef18944fb1a7cb0595b812f1fcc11d3a70a50c160d374362ddfcd244ed",
+      "matched_e3a_ref": "exp10_m399",
+      "params_dir": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/archive/g1/10-g1-gait-refinement/seed42_20261213-212640/params",
+      "env_pkl_exists": true,
+      "env_pkl_sha256": "8f2d0a98acfe4fcd9d9c887e045d6edcb8ee0a8142bb8fe9cdff6fc8bb13e547",
+      "agent_json_exists": true,
+      "agent_json_sha256": "0cd0f2e5109993c92392de5bd517d9fd514a6787c8f8cdd432ca63749e88d835",
+      "env_yaml_exists": true,
+      "env_yaml_sha256": "bb936bcb0927540b6dc378705a649903a740593e1ff8a39a776dc4a91ae11153",
+      "agent_summary": {},
+      "config_hints": {
+        "dt": "0.005",
+        "decimation": "4",
+        "usd_path": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/IsaacLab/Robots/Unitree/G1/g1_minimal.usd",
+        "episode_length_s": "20.0"
+      },
+      "missing": []
+    }
+  ],
+  "e3a_reference": {
+    "root": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/muddy_model_CPU_results/E1_E5/E3a_server_loads",
+    "exists": true,
+    "datasets": {
+      "exp09_m699": {
+        "exists": true,
+        "manifest_exists": true,
+        "speeds_present": [
+          "0.5",
+          "1",
+          "2"
+        ]
+      },
+      "exp10_m399": {
+        "exists": true,
+        "manifest_exists": true,
+        "speeds_present": [
+          "0.5",
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  "isaac_preflight": {
+    "ok": true,
+    "returncode": 0,
+    "stdout": "[INFO][AppLauncher]: Using device: cuda:0\n[INFO][AppLauncher]: Loading experience file: /root/autodl-tmp/motion_rl/repos/IsaacLab/apps/isaaclab.python.headless.kit\nLoading user config located at: '/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'\n[Info] [carb] Logging to file: /root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261224_185314.log\n2026-12-24T10:53:14Z [153ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX\n2026-12-24T10:53:15Z [713ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.\n2026-12-24T10:53:15Z [918ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.\n2026-12-24T10:53:15Z [1,249ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.\n\n|---------------------------------------------------------------------------------------------|\n| Driver Version: 580.76.05     | Graphics API: Vulkan\n|=============================================================================================|\n| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |\n|     |                                  |        |     |            | Device-ID | UUID       |\n|     |                                  |        |     |            | Bus-ID    |            |\n|---------------------------------------------------------------------------------------------|\n| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24810   MB | 10de      | 0          |\n|     |                                  |        |     |            | 2684      | 48868a73.. |\n|     |                                  |        |     |            | 3d        |            |\n|=============================================================================================|\n| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-125-generic\n| Processor: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz\n| Bare Metal Cores: 64 | Bare Metal Logical Cores: 128\n| Core Usage Quota: 16\n|---------------------------------------------------------------------------------------------|\n| Total Memory (MB): 122880 | Free Memory: 119919\n| Total Page/Swap (MB): 0 | Free Page/Swap: 0\n|---------------------------------------------------------------------------------------------|\n2026-12-24T10:53:21Z [7,414ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.\n[INFO]: Parsing configuration from: isaaclab_tasks.manager_based.locomotion.velocity.config.g1.flat_env_cfg:G1FlatEnvCfg\n[INFO]: Parsing configuration from: isaaclab_tasks.manager_based.locomotion.velocity.config.g1.agents.rsl_rl_ppo_cfg:G1FlatPPORunnerCfg\nPyTorch 2.7.0+cu128, CUDA 12.8, NVIDIA GeForce RTX 4090, capability (8, 9)\nSetting seed: 42\n[INFO]: Base environment:\n\tEnvironment device    : cuda:0\n\tEnvironment seed      : 42\n\tPhysics step-size     : 0.005\n\tRendering step-size   : 0.02\n\tEnvironment step-size : 0.02\n2026-12-24T10:53:22Z [8,464ms] [Warning] [isaaclab.terrains.terrain_importer] Visual material specified for ground plane but no diffuse color found. Using default color: (0.0, 0.0, 0.0)\n[INFO]: Time taken for scene creation : 1.434996 seconds\n[INFO]: Scene manager:  <class InteractiveScene>\n\tNumber of environments: 1\n\tEnvironment spacing   : 2.5\n\tSource prim name      : /World/envs/env_0\n\tGlobal prim paths     : ['/World/ground']\n\tReplicate physics     : True\n[INFO]: Starting the simulation. This may take a few seconds. Please wait...\n[INFO]: Time taken for simulation start : 0.795009 seconds\n[INFO] Command Manager:  <CommandManager> contains 1 active terms.\n+------------------------------------------------+\n|              Active Command Terms              |\n+-------+---------------+------------------------+\n| Index | Name          |          Type          |\n+-------+---------------+------------------------+\n|   0   | base_velocity | UniformVelocityCommand |\n+-------+---------------+------------------------+\n\n[INFO] Event Manager:  <EventManager> contains 2 active terms.\n+--------------------------------------+\n| Active Event Terms in Mode: 'startup' |\n+----------+---------------------------+\n|  Index   | Name                      |\n+----------+---------------------------+\n|    0     | physics_material          |\n+----------+---------------------------+\n+---------------------------------------+\n|  Active Event Terms in Mode: 'reset'  |\n+--------+------------------------------+\n| Index  | Name                         |\n+--------+------------------------------+\n|   0    | base_external_force_torque   |\n|   1    | reset_base                   |\n|   2    | reset_robot_joints           |\n+--------+------------------------------+\n\n[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.\n+---------------------+\n| Active Recorder Terms |\n+-----------+---------+\n|   Index   | Name    |\n+-----------+---------+\n+-----------+---------+\n\n[INFO] Action Manager:  <ActionManager> contains 1 active terms.\n+------------------------------------+\n|  Active Action Terms (shape: 37)   |\n+--------+-------------+-------------+\n| Index  | Name        |   Dimension |\n+--------+-------------+-------------+\n|   0    | joint_pos   |          37 |\n+--------+-------------+-------------+\n\n[INFO] Observation Manager: <ObservationManager> contains 1 groups.\n+---------------------------------------------------------+\n| Active Observation Terms in Group: 'policy' (shape: (123,)) |\n+-----------+---------------------------------+-----------+\n|   Index   | Name                            |   Shape   |\n+-----------+---------------------------------+-----------+\n|     0     | base_lin_vel                    |    (3,)   |\n|     1     | base_ang_vel                    |    (3,)   |\n|     2     | projected_gravity               |    (3,)   |\n|     3     | velocity_commands               |    (3,)   |\n|     4     | joint_pos                       |   (37,)   |\n|     5     | joint_vel                       |   (37,)   |\n|     6     | actions                         |   (37,)   |\n+-----------+---------------------------------+-----------+\n\n[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.\n+---------------------------------+\n|     Active Termination Terms    |\n+-------+--------------+----------+\n| Index | Name         | Time Out |\n+-------+--------------+----------+\n|   0   | time_out     |   True   |\n|   1   | base_contact |  False   |\n+-------+--------------+----------+\n\n[INFO] Reward Manager:  <RewardManager> contains 16 active terms.\n+------------------------------------------+\n|           Active Reward Terms            |\n+-------+-------------------------+--------+\n| Index | Name                    | Weight |\n+-------+-------------------------+--------+\n|   0   | track_lin_vel_xy_exp    |    1.0 |\n|   1   | track_ang_vel_z_exp     |    1.0 |\n|   2   | lin_vel_z_l2            |   -0.2 |\n|   3   | ang_vel_xy_l2           |  -0.05 |\n|   4   | dof_torques_l2          | -2e-06 |\n|   5   | dof_acc_l2              | -1e-07 |\n|   6   | action_rate_l2          | -0.005 |\n|   7   | feet_air_time           |   0.75 |\n|   8   | flat_orientation_l2     |   -1.0 |\n|   9   | dof_pos_limits          |   -1.0 |\n|   10  | termination_penalty     | -200.0 |\n|   11  | feet_slide              |   -0.1 |\n|   12  | joint_deviation_hip     |   -0.1 |\n|   13  | joint_deviation_arms    |   -0.1 |\n|   14  | joint_deviation_fingers |  -0.05 |\n|   15  | joint_deviation_torso   |   -0.1 |\n+-------+-------------------------+--------+\n\n[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.\n+----------------------+\n| Active Curriculum Terms |\n+-----------+----------+\n|   Index   | Name     |\n+-----------+----------+\n+-----------+----------+\n\n[INFO]: Completed setting up the environment...\n2026-12-24T10:53:25Z [11,412ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/velocity_goal.\n2026-12-24T10:53:25Z [11,412ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/velocity_current.\n--------------------------------------------------------------------------------\nResolved observation sets: \n\t policy :  ['policy']\n\t critic :  ['policy']\n--------------------------------------------------------------------------------\nActor MLP: MLP(\n  (0): Linear(in_features=123, out_features=256, bias=True)\n  (1): ELU(alpha=1.0)\n  (2): Linear(in_features=256, out_features=128, bias=True)\n  (3): ELU(alpha=1.0)\n  (4): Linear(in_features=128, out_features=128, bias=True)\n  (5): ELU(alpha=1.0)\n  (6): Linear(in_features=128, out_features=37, bias=True)\n)\nCritic MLP: MLP(\n  (0): Linear(in_features=123, out_features=256, bias=True)\n  (1): ELU(alpha=1.0)\n  (2): Linear(in_features=256, out_features=128, bias=True)\n  (3): ELU(alpha=1.0)\n  (4): Linear(in_features=128, out_features=128, bias=True)\n  (5): ELU(alpha=1.0)\n  (6): Linear(in_features=128, out_features=1, bias=True)\n)\nG1 preflight passed: 1 environments, 37 actions",
+    "stderr": "/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/rsl_rl/utils/utils.py:244: UserWarning: The observation configuration dictionary 'obs_groups' must contain the 'policy' key. As an observation group with the name 'policy' was found, this is assumed to be the observation set. Consider adding the 'policy' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.\n  warnings.warn(\n/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/rsl_rl/utils/utils.py:290: UserWarning: The observation configuration dictionary 'obs_groups' must contain the 'critic' key. As the configuration for 'critic' is missing, the observations from the 'policy' set are used. Consider adding the 'critic' key to the 'obs_groups' dictionary for clarity. This behavior will be removed in a future version.\n  warnings.warn(",
+    "command": [
+      "bash",
+      "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/script/g1_baseline.sh",
+      "train",
+      "--preflight",
+      "--num_envs",
+      "1",
+      "--device",
+      "cuda:0"
+    ]
+  },
+  "missing_items": [],
+  "warnings": [],
+  "ready_for_server_replay": true
+}

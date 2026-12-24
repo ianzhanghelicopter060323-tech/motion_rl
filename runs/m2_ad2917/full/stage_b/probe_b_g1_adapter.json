@@ -1,0 +1,273 @@
+{
+  "timestamp_utc": "2026-12-24T11:16:39.477001+00:00",
+  "stage": "M2-B_g1_adapter_and_diagnostics",
+  "usd_path": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd",
+  "water_content_pct": 25,
+  "isolated_subprocesses": true,
+  "interface_checks": {
+    "mud_off_vs_mud_on_first_step": {
+      "passed": true,
+      "actual_physics_dt_s": 0.005,
+      "touch_clearance_m": 1e-06,
+      "root_z_touch_m": 0.721321,
+      "root_z_submerged_15mm_m": 0.70632,
+      "init_state_off": {
+        "init_left_min_patch_z_rel_m": -0.015,
+        "init_right_min_patch_z_rel_m": -0.015,
+        "init_min_patch_z_rel_m": -0.015,
+        "init_left_max_depth_m": 0.015,
+        "init_right_max_depth_m": 0.015,
+        "init_max_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70632
+      },
+      "init_state_on": {
+        "init_left_min_patch_z_rel_m": -0.015,
+        "init_right_min_patch_z_rel_m": -0.015,
+        "init_min_patch_z_rel_m": -0.015,
+        "init_left_max_depth_m": 0.015,
+        "init_right_max_depth_m": 0.015,
+        "init_max_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70632
+      },
+      "mud_off_step1_foot_vz_mps": -0.04905,
+      "mud_off_step20_sole_z_rel_m": -0.066102,
+      "mud_on_step1_foot_vz_mps": 0.049909,
+      "mud_on_step1_F_mud_z_L_N": 127.8184,
+      "mud_on_step1_F_mud_z_R_N": 127.8184,
+      "whole_body_mass_kg": 32.238927,
+      "whole_body_Pz_off_Ns": -1.581319,
+      "whole_body_Pz_on_Ns": -0.303135,
+      "whole_body_dPz_measured_Ns": 1.278184,
+      "whole_body_dPz_expected_Fdt_Ns": 1.278184,
+      "whole_body_dPz_abs_err_Ns": 0.0,
+      "whole_body_dPz_rel_err": 0.0,
+      "finite": true
+    },
+    "disturbance_merge_and_no_duplicate": {
+      "passed": true,
+      "duplicate_substep_blocked": true,
+      "pelvis_disturbance_preserved_after_apply": true,
+      "pelvis_disturbance_preserved_after_clear": true,
+      "feet_wrench_zero_after_clear": true,
+      "has_external_wrench_kept_true_for_pelvis": true
+    },
+    "partial_reset_isolation": {
+      "passed": true,
+      "env0_untouched": true,
+      "env1_cleared_no_ghost_force": true
+    }
+  },
+  "interface_passed": true,
+  "physics_diagnostics": {
+    "engineering_note": "0.6 kg equivalent damping approximation is an engineering approximation from CPU E4 and cannot be assumed as production config without closed-loop M2/M3 validation. Diagnostics are reported independently of interface_passed without clipping.",
+    "runs": {
+      "raw_d4a_dt5ms": {
+        "viscous_mode": "raw_d4a",
+        "use_viscous_implicit_06kg": false,
+        "requested_dt_s": 0.005,
+        "actual_physics_dt_s": 0.005,
+        "control_dt_s": 0.02,
+        "decimation": 4,
+        "total_substeps": 80,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_raw_d4a_dt5ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 2021.9271,
+        "min_F_mud_z_total_N": 0.0,
+        "impulse_F_mud_z_total_Ns": 107.098525,
+        "max_sinkage_m": 0.007957,
+        "final_pelvis_z_rel_m": 0.623866,
+        "oscillation": {
+          "sign_flips": 41,
+          "diff_rms": 583.6369
+        }
+      },
+      "implicit_06kg_dt5ms": {
+        "viscous_mode": "implicit_06kg",
+        "use_viscous_implicit_06kg": true,
+        "requested_dt_s": 0.005,
+        "actual_physics_dt_s": 0.005,
+        "control_dt_s": 0.02,
+        "decimation": 4,
+        "total_substeps": 80,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_implicit_06kg_dt5ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 429.7816,
+        "min_F_mud_z_total_N": 0.0,
+        "impulse_F_mud_z_total_Ns": 125.122884,
+        "max_sinkage_m": 0.027566,
+        "final_pelvis_z_rel_m": 0.698854,
+        "oscillation": {
+          "sign_flips": 61,
+          "diff_rms": 25.0423
+        }
+      },
+      "raw_d4a_dt2.5ms": {
+        "viscous_mode": "raw_d4a",
+        "use_viscous_implicit_06kg": false,
+        "requested_dt_s": 0.0025,
+        "actual_physics_dt_s": 0.0025,
+        "control_dt_s": 0.02,
+        "decimation": 8,
+        "total_substeps": 160,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_raw_d4a_dt2.5ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 699.9116,
+        "min_F_mud_z_total_N": -245.4904,
+        "impulse_F_mud_z_total_Ns": 124.630452,
+        "max_sinkage_m": 0.006563,
+        "final_pelvis_z_rel_m": 0.701999,
+        "oscillation": {
+          "sign_flips": 108,
+          "diff_rms": 368.2711
+        }
+      },
+      "implicit_06kg_dt2.5ms": {
+        "viscous_mode": "implicit_06kg",
+        "use_viscous_implicit_06kg": true,
+        "requested_dt_s": 0.0025,
+        "actual_physics_dt_s": 0.0025,
+        "control_dt_s": 0.02,
+        "decimation": 8,
+        "total_substeps": 160,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_implicit_06kg_dt2.5ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 412.3138,
+        "min_F_mud_z_total_N": 0.0,
+        "impulse_F_mud_z_total_Ns": 125.708666,
+        "max_sinkage_m": 0.026047,
+        "final_pelvis_z_rel_m": 0.698099,
+        "oscillation": {
+          "sign_flips": 138,
+          "diff_rms": 23.6786
+        }
+      },
+      "raw_d4a_dt1.25ms": {
+        "viscous_mode": "raw_d4a",
+        "use_viscous_implicit_06kg": false,
+        "requested_dt_s": 0.00125,
+        "actual_physics_dt_s": 0.00125,
+        "control_dt_s": 0.02,
+        "decimation": 16,
+        "total_substeps": 320,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_raw_d4a_dt1.25ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 381.1439,
+        "min_F_mud_z_total_N": 0.0,
+        "impulse_F_mud_z_total_Ns": 125.352027,
+        "max_sinkage_m": 0.010903,
+        "final_pelvis_z_rel_m": 0.702607,
+        "oscillation": {
+          "sign_flips": 302,
+          "diff_rms": 39.7722
+        }
+      },
+      "implicit_06kg_dt1.25ms": {
+        "viscous_mode": "implicit_06kg",
+        "use_viscous_implicit_06kg": true,
+        "requested_dt_s": 0.00125,
+        "actual_physics_dt_s": 0.00125,
+        "control_dt_s": 0.02,
+        "decimation": 16,
+        "total_substeps": 320,
+        "init_state": {
+          "init_left_min_patch_z_rel_m": 1e-06,
+          "init_right_min_patch_z_rel_m": 1e-06,
+          "init_min_patch_z_rel_m": 1e-06,
+          "init_left_max_depth_m": 0.0,
+          "init_right_max_depth_m": 0.0,
+          "init_max_depth_m": 0.0,
+          "init_pelvis_z_rel_m": 0.721321
+        },
+        "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/full/stage_b/subtasks/diag_implicit_06kg_dt1.25ms.npz",
+        "finite": true,
+        "first_nonfinite_step": null,
+        "peak_F_mud_z_total_N": 393.772,
+        "min_F_mud_z_total_N": 0.0,
+        "impulse_F_mud_z_total_Ns": 126.052743,
+        "max_sinkage_m": 0.023896,
+        "final_pelvis_z_rel_m": 0.696663,
+        "oscillation": {
+          "sign_flips": 273,
+          "diff_rms": 15.1339
+        }
+      }
+    },
+    "dt_sensitivity_vs_5ms": {
+      "raw_d4a": {
+        "dt2.5ms": {
+          "peak_Fz_diff_N": -1322.0155,
+          "impulse_diff_Ns": 17.531927,
+          "max_sinkage_diff_m": -0.001394
+        },
+        "dt1.25ms": {
+          "peak_Fz_diff_N": -1640.7832,
+          "impulse_diff_Ns": 18.253502,
+          "max_sinkage_diff_m": 0.002946
+        }
+      },
+      "implicit_06kg": {
+        "dt2.5ms": {
+          "peak_Fz_diff_N": -17.4678,
+          "impulse_diff_Ns": 0.585782,
+          "max_sinkage_diff_m": -0.001519
+        },
+        "dt1.25ms": {
+          "peak_Fz_diff_N": -36.0096,
+          "impulse_diff_Ns": 0.929859,
+          "max_sinkage_diff_m": -0.00367
+        }
+      }
+    }
+  },
+  "passed": true
+}

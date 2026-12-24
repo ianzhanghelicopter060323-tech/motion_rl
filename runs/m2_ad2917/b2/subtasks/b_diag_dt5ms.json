@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt5ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.005,
+      "actual_physics_dt_s": 0.005,
+      "control_dt_s": 0.02,
+      "decimation": 4,
+      "total_substeps": 80,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/b2/subtasks/diag_raw_d4a_dt5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 2021.9271,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 107.098525,
+      "max_sinkage_m": 0.007957,
+      "final_pelvis_z_rel_m": 0.623866,
+      "oscillation": {
+        "sign_flips": 41,
+        "diff_rms": 583.6369
+      }
+    },
+    "implicit_06kg_dt5ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.005,
+      "actual_physics_dt_s": 0.005,
+      "control_dt_s": 0.02,
+      "decimation": 4,
+      "total_substeps": 80,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/b2/subtasks/diag_implicit_06kg_dt5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 429.7816,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.122884,
+      "max_sinkage_m": 0.027566,
+      "final_pelvis_z_rel_m": 0.698854,
+      "oscillation": {
+        "sign_flips": 61,
+        "diff_rms": 25.0423
+      }
+    }
+  }
+}

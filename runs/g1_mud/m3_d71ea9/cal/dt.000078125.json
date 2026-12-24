@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt0.078125ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 7.8125e-05,
+      "actual_physics_dt_s": 7.8125e-05,
+      "control_dt_s": 0.02,
+      "decimation": 256,
+      "total_substeps": 5120,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/g1_mud/m3_d71ea9/cal/diag_raw_d4a_dt0.078125ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 355.8704,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.497004,
+      "max_sinkage_m": 0.016292,
+      "final_pelvis_z_rel_m": 0.699324,
+      "oscillation": {
+        "sign_flips": 156,
+        "diff_rms": 2.1109
+      }
+    },
+    "implicit_06kg_dt0.078125ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 7.8125e-05,
+      "actual_physics_dt_s": 7.8125e-05,
+      "control_dt_s": 0.02,
+      "decimation": 256,
+      "total_substeps": 5120,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/g1_mud/m3_d71ea9/cal/diag_implicit_06kg_dt0.078125ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 358.2219,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.587894,
+      "max_sinkage_m": 0.018178,
+      "final_pelvis_z_rel_m": 0.697963,
+      "oscillation": {
+        "sign_flips": 136,
+        "diff_rms": 1.5695
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "usd_path": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd",
+  "root_z_touch_m": 0.721321,
+  "interface_checks": {
+    "mud_off_vs_mud_on_first_step": {
+      "passed": true,
+      "actual_physics_dt_s": 0.005,
+      "touch_clearance_m": 1e-06,
+      "root_z_touch_m": 0.721321,
+      "root_z_submerged_15mm_m": 0.70632,
+      "init_state_off": {
+        "init_left_min_patch_z_rel_m": -0.015,
+        "init_right_min_patch_z_rel_m": -0.015,
+        "init_min_patch_z_rel_m": -0.015,
+        "init_left_max_depth_m": 0.015,
+        "init_right_max_depth_m": 0.015,
+        "init_max_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70632
+      },
+      "init_state_on": {
+        "init_left_min_patch_z_rel_m": -0.015,
+        "init_right_min_patch_z_rel_m": -0.015,
+        "init_min_patch_z_rel_m": -0.015,
+        "init_left_max_depth_m": 0.015,
+        "init_right_max_depth_m": 0.015,
+        "init_max_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70632
+      },
+      "mud_off_step1_foot_vz_mps": -0.04905,
+      "mud_off_step20_sole_z_rel_m": -0.066102,
+      "mud_on_step1_foot_vz_mps": 0.049909,
+      "mud_on_step1_F_mud_z_L_N": 127.8184,
+      "mud_on_step1_F_mud_z_R_N": 127.8184,
+      "whole_body_mass_kg": 32.238927,
+      "whole_body_Pz_off_Ns": -1.581319,
+      "whole_body_Pz_on_Ns": -0.303135,
+      "whole_body_dPz_measured_Ns": 1.278184,
+      "whole_body_dPz_expected_Fdt_Ns": 1.278184,
+      "whole_body_dPz_abs_err_Ns": 0.0,
+      "whole_body_dPz_rel_err": 0.0,
+      "finite": true
+    },
+    "disturbance_merge_and_no_duplicate": {
+      "passed": true,
+      "duplicate_substep_blocked": true,
+      "pelvis_disturbance_preserved_after_apply": true,
+      "pelvis_disturbance_preserved_after_clear": true,
+      "feet_wrench_zero_after_clear": true,
+      "has_external_wrench_kept_true_for_pelvis": true
+    },
+    "partial_reset_isolation": {
+      "passed": true,
+      "env0_untouched": true,
+      "env1_cleared_no_ghost_force": true
+    }
+  },
+  "interface_passed": true
+}

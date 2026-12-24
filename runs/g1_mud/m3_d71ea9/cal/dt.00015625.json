@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt0.15625ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.00015625,
+      "actual_physics_dt_s": 0.00015625,
+      "control_dt_s": 0.02,
+      "decimation": 128,
+      "total_substeps": 2560,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/g1_mud/m3_d71ea9/cal/diag_raw_d4a_dt0.15625ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 356.0529,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.508394,
+      "max_sinkage_m": 0.015935,
+      "final_pelvis_z_rel_m": 0.699636,
+      "oscillation": {
+        "sign_flips": 56,
+        "diff_rms": 3.0826
+      }
+    },
+    "implicit_06kg_dt0.15625ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.00015625,
+      "actual_physics_dt_s": 0.00015625,
+      "control_dt_s": 0.02,
+      "decimation": 128,
+      "total_substeps": 2560,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/g1_mud/m3_d71ea9/cal/diag_implicit_06kg_dt0.15625ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 360.735,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.686066,
+      "max_sinkage_m": 0.019126,
+      "final_pelvis_z_rel_m": 0.697295,
+      "oscillation": {
+        "sign_flips": 50,
+        "diff_rms": 2.247
+      }
+    }
+  }
+}

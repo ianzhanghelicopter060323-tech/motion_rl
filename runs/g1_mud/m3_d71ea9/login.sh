@@ -1,0 +1,1 @@
+exec ssh -MN -S /home/ian/.ssh/cm-m3-w -o ServerAliveInterval=10 -o ServerAliveCountMax=3 -o "ProxyCommand=/mnt/c/Espressif/tools/python/python.exe -u $(wslpath -w "$PWD/runs/g1_mud/m3_d71ea9/tcp.py" | tr '\\' /)" -p 12965 root@connect.bjb1.seetacloud.com

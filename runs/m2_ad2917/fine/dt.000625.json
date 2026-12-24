@@ -1,0 +1,64 @@
+{
+  "runs": {
+    "raw_d4a_dt0.625ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.000625,
+      "actual_physics_dt_s": 0.000625,
+      "control_dt_s": 0.02,
+      "decimation": 32,
+      "total_substeps": 640,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/m2_ad2917/fine/diag_raw_d4a_dt0.625ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 369.6564,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 125.532841,
+      "max_sinkage_m": 0.013956,
+      "final_pelvis_z_rel_m": 0.701247,
+      "oscillation": {
+        "sign_flips": 613,
+        "diff_rms": 20.3574
+      }
+    },
+    "implicit_06kg_dt0.625ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.000625,
+      "actual_physics_dt_s": 0.000625,
+      "control_dt_s": 0.02,
+      "decimation": 32,
+      "total_substeps": 640,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "series_npz": "runs/m2_ad2917/fine/diag_implicit_06kg_dt0.625ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 377.9829,
+      "min_F_mud_z_total_N": 0.0,
+      "impulse_F_mud_z_total_Ns": 126.077634,
+      "max_sinkage_m": 0.021845,
+      "final_pelvis_z_rel_m": 0.696217,
+      "oscillation": {
+        "sign_flips": 576,
+        "diff_rms": 6.7257
+      }
+    }
+  }
+}

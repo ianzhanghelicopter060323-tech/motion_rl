@@ -1,0 +1,125 @@
+{
+  "timestamp_utc": "2026-12-24T11:14:59.503339+00:00",
+  "stage": "M2-C_contact_and_reset_diagnostics",
+  "device": "cuda:0",
+  "dt_s": 0.00125,
+  "water_content_pct": 35,
+  "legacy_g1_gain_contact_audit": {
+    "src/g1_gain/action.py": {
+      "legacy_dependency": "G1JointGainAction resolves sensor.body_names indices for left/right_ankle_roll_link and owns SupportTracker.",
+      "mud_integration_note": "Keep foot_body_ids from robot.body_names; in M3 map 2-column MudContactTimeTracker.in_contact ([left, right]) into SupportTracker rather than indexing with whole-body foot_ids."
+    },
+    "src/g1_gain/gait.py": {
+      "legacy_dependency": "foot_state(), foot_landings(), swing_clearance_error(), refinement_clearance_error() read sensor.data.{current_contact_time, current_air_time, last_air_time} and sensor.compute_first_contact(step_dt) via whole-body foot_ids.",
+      "mud_integration_note": "MudContactTimeTracker provides 2-column [left, right] timing tensors & compute_first_contact(step_dt) driven by positive_support (excluding suction_only); M3 must adapt indexing from whole-body foot_ids to [0, 1]."
+    },
+    "src/g1_gain/rewards.py": {
+      "legacy_dependency": "feet_alternation() checks sensor.data.current_contact_time[:, action.foot_ids] > 0.",
+      "mud_integration_note": "In M3, adapt feet_alternation to read MudContactTimeTracker.current_contact_time > 0 (2-column [left, right])."
+    },
+    "src/g1_gain/evaluation.py": {
+      "legacy_dependency": "sample_gain_replay() logs sensor.data.current_contact_time[:, term.foot_ids] > 0 and foot_landings(env).",
+      "mud_integration_note": "In M3, log MudContactTimeTracker positive_support alongside separate submerged & suction_only flags."
+    },
+    "inherited_G1FlatEnvCfg_terminations_and_rewards": {
+      "legacy_dependency": "base_contact termination relies on ContactSensor non-foot collision forces (which still sense self-collisions but read zero against a virtual mud surface); feet_slide / feet_air_time rely on ContactSensor.",
+      "mud_integration_note": "Add NonFootFallDetector as virtual-mud proximity/attitude fall diagnostic alongside (not silently discarding) self-collision sensing; adapt feet_air_time / feet_slide to 2-column MudContactTimeTracker in M3."
+    }
+  },
+  "checks": {
+    "airborne": {
+      "passed": true,
+      "air_time_s": 0.0125,
+      "submerged": [
+        false,
+        false
+      ],
+      "positive_support": [
+        false,
+        false
+      ],
+      "suction_only": [
+        false,
+        false
+      ]
+    },
+    "static_press": {
+      "passed": true,
+      "first_contact_steps": [
+        0
+      ],
+      "contact_time_s": 0.0125,
+      "F_mud_z_N": [
+        123.6831,
+        123.6831
+      ]
+    },
+    "single_foot_stance": {
+      "passed": true,
+      "positive_support": [
+        true,
+        false
+      ],
+      "left_contact_time_s": 0.01,
+      "right_air_time_s": 0.01
+    },
+    "suction_only_retract": {
+      "passed": true,
+      "suction_only_detected": true,
+      "airborne_clean_after_exit": true,
+      "min_F_mud_z_N": -92.2896,
+      "min_F_suction_z_N": -77.8356,
+      "suction_only_time_s": 0.0
+    },
+    "viscous_negative_without_suction_not_misclassified": {
+      "passed": true,
+      "negative_viscous_seen": true,
+      "min_F_mud_z_N": -265.301,
+      "max_abs_F_suction_z_N": 0.0,
+      "ever_misclassified_as_suction_only": false
+    },
+    "topple_fall": {
+      "passed": true,
+      "fallen": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "pelvis_too_low": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "bad_orientation": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "non_foot_below_mud": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "tilt_deg": [
+        0.0,
+        0.0,
+        75.0,
+        0.0
+      ]
+    },
+    "partial_reset": {
+      "passed": true,
+      "reset_ids": [
+        1,
+        3
+      ],
+      "env0_contact_time_preserved_s": 0.0075,
+      "env1_contact_time_after_reset_s": 0.0
+    }
+  },
+  "passed": true
+}

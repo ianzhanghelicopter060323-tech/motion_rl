@@ -1,0 +1,250 @@
+=== G1 Mud M0 Preflight Report ===
+Repo: /home/ian/motion_rl (branch=patent, commit=5ad3cb9)
+Mud Model V1.0 sha256: PASS (5 files)
+GPU: {'index': '0', 'name': 'NVIDIA T600 Laptop GPU', 'driver_version': '597.34', 'memory_total': '4096 MiB', 'compute_cap': '7.5'}
+Vulkan ICD: None (readable=False), devices=[]
+Python: 3.11.18 (baseline 3.11, status=match) @ /home/ian/miniconda3/envs/motion-rl/bin/python
+  torch: 2.7.0+cpu (baseline=2.7, status=match)
+  isaacsim: None (baseline=5.1.0, status=missing)
+  isaaclab: dist=None release=None (baseline=release 2.3.0 (dist 0.47.2), status=missing)
+  rsl-rl-lib: 3.0.1 (baseline=3.0.1, status=match)
+  numpy: 1.26.0 (baseline=None, status=present)
+  pytest: None (baseline=None, status=missing)
+Torch CUDA: available=False, cuda=None, devices=[]
+G1 USD: path=None, exists=False, sha256=None
+Checkpoint: /tmp/tmpfqgn5uq4/no_pkl/model.pt exists=True sha256=48c398be740aa655b034aaec527e3103be7636c00123a76c30f9abb8be57d9e0 e3a_ref=None env_pkl=False agent_json=True env_yaml=False
+Warnings:
+  - Checkpoint /tmp/tmpfqgn5uq4/no_pkl/model.pt sha256=48c398be740aa655b034aaec527e3103be7636c00123a76c30f9abb8be57d9e0 does not match E3a exp09_m699/exp10_m399
+Diagnostic missing/failed items:
+  - Vulkan device not exposed (check vulkaninfo / VK_ICD_FILENAMES)
+  - Python package missing: isaacsim
+  - Python package missing: isaaclab
+  - torch.cuda.is_available() is False
+  - G1 USD asset not found (set MOTION_RL_G1_USD or pass --usd-path)
+  - missing required sibling config: /tmp/tmpfqgn5uq4/no_pkl/params/env.pkl
+Ready for server replay: False
+ERROR: Checkpoint validation failed: ['missing required sibling config: /tmp/tmpfqgn5uq4/no_pkl/params/env.pkl']
+=== G1 Mud M0 Preflight Report ===
+Repo: /home/ian/motion_rl (branch=patent, commit=5ad3cb9)
+Mud Model V1.0 sha256: PASS (5 files)
+GPU: {'index': '0', 'name': 'NVIDIA T600 Laptop GPU', 'driver_version': '597.34', 'memory_total': '4096 MiB', 'compute_cap': '7.5'}
+Vulkan ICD: None (readable=False), devices=[]
+Python: 3.11.18 (baseline 3.11, status=match) @ /home/ian/miniconda3/envs/motion-rl/bin/python
+  torch: 2.7.0+cpu (baseline=2.7, status=match)
+  isaacsim: None (baseline=5.1.0, status=missing)
+  isaaclab: dist=None release=None (baseline=release 2.3.0 (dist 0.47.2), status=missing)
+  rsl-rl-lib: 3.0.1 (baseline=3.0.1, status=match)
+  numpy: 1.26.0 (baseline=None, status=present)
+  pytest: None (baseline=None, status=missing)
+Torch CUDA: available=False, cuda=None, devices=[]
+G1 USD: path=None, exists=False, sha256=None
+Checkpoint: /tmp/tmpfqgn5uq4/no_json/model.pt exists=True sha256=48c398be740aa655b034aaec527e3103be7636c00123a76c30f9abb8be57d9e0 e3a_ref=None env_pkl=True agent_json=False env_yaml=False
+Warnings:
+  - Checkpoint /tmp/tmpfqgn5uq4/no_json/model.pt sha256=48c398be740aa655b034aaec527e3103be7636c00123a76c30f9abb8be57d9e0 does not match E3a exp09_m699/exp10_m399
+Diagnostic missing/failed items:
+  - Vulkan device not exposed (check vulkaninfo / VK_ICD_FILENAMES)
+  - Python package missing: isaacsim
+  - Python package missing: isaaclab
+  - torch.cuda.is_available() is False
+  - G1 USD asset not found (set MOTION_RL_G1_USD or pass --usd-path)
+  - missing required sibling config: /tmp/tmpfqgn5uq4/no_json/params/agent.json
+Ready for server replay: False
+ERROR: Checkpoint validation failed: ['missing required sibling config: /tmp/tmpfqgn5uq4/no_json/params/agent.json']
+..{
+  "candidate_dir": "/tmp/tmpou5wro7q/empty_cand",
+  "reference_dir": "/tmp/tmpou5wro7q/empty_ref",
+  "comparable": false,
+  "reason": "Missing comparison files for 1/1 scenario(s)",
+  "requested_count": 1,
+  "compared_count": 0,
+  "missing_count": 1,
+  "comparisons": [
+    {
+      "tag": "steady_1",
+      "compared": false,
+      "missing_files": [
+        "/tmp/tmpou5wro7q/empty_cand/steady_1.npz",
+        "/tmp/tmpou5wro7q/empty_cand/steady_1_meta.json",
+        "/tmp/tmpou5wro7q/empty_ref/steady_1.npz",
+        "/tmp/tmpou5wro7q/empty_ref/steady_1_meta.json"
+      ]
+    }
+  ]
+}
+{
+  "candidate_dir": "/tmp/tmpou5wro7q/empty_cand",
+  "reference_dir": "/tmp/tmpou5wro7q/empty_ref",
+  "comparable": false,
+  "reason": "No steady_*.npz files found to compare in /tmp/tmpou5wro7q/empty_cand",
+  "requested_count": 0,
+  "compared_count": 0,
+  "missing_count": 0,
+  "comparisons": []
+}
+.....=== G1 Mud M0 Preflight Report ===
+Repo: /home/ian/motion_rl (branch=patent, commit=5ad3cb9)
+Mud Model V1.0 sha256: PASS (5 files)
+GPU: {'index': '0', 'name': 'NVIDIA T600 Laptop GPU', 'driver_version': '597.34', 'memory_total': '4096 MiB', 'compute_cap': '7.5'}
+Vulkan ICD: None (readable=False), devices=[]
+Python: 3.11.18 (baseline 3.11, status=match) @ /home/ian/miniconda3/envs/motion-rl/bin/python
+  torch: 2.7.0+cpu (baseline=2.7, status=match)
+  isaacsim: None (baseline=5.1.0, status=missing)
+  isaaclab: dist=None release=None (baseline=release 2.3.0 (dist 0.47.2), status=missing)
+  rsl-rl-lib: 3.0.1 (baseline=3.0.1, status=match)
+  numpy: 1.26.0 (baseline=None, status=present)
+  pytest: None (baseline=None, status=missing)
+Torch CUDA: available=False, cuda=None, devices=[]
+G1 USD: path=None, exists=False, sha256=None
+Checkpoint: /home/ian/motion_rl/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt exists=True sha256=059fd60cb5aec9ad51f8690175df09723a552b844edd9ca3bd4e572016b79dc5 e3a_ref=exp09_m699 env_pkl=True agent_json=True env_yaml=True
+Diagnostic missing/failed items:
+  - Vulkan device not exposed (check vulkaninfo / VK_ICD_FILENAMES)
+  - Python package missing: isaacsim
+  - Python package missing: isaaclab
+  - torch.cuda.is_available() is False
+  - G1 USD asset not found (set MOTION_RL_G1_USD or pass --usd-path)
+Ready for server replay: False
+Replay command: bash /home/ian/motion_rl/script/collect_g1_mud_loads.sh --checkpoint /home/ian/motion_rl/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt --output-dir /tmp/tmpn6cebifw/out_exp09_m699_single --speeds 1 --num-envs 1 --duration 8 --seed 42 --device cuda:0
+=== G1 Mud M0 Preflight Report ===
+Repo: /home/ian/motion_rl (branch=patent, commit=5ad3cb9)
+Mud Model V1.0 sha256: PASS (5 files)
+GPU: {'index': '0', 'name': 'NVIDIA T600 Laptop GPU', 'driver_version': '597.34', 'memory_total': '4096 MiB', 'compute_cap': '7.5'}
+Vulkan ICD: None (readable=False), devices=[]
+Python: 3.11.18 (baseline 3.11, status=match) @ /home/ian/miniconda3/envs/motion-rl/bin/python
+  torch: 2.7.0+cpu (baseline=2.7, status=match)
+  isaacsim: None (baseline=5.1.0, status=missing)
+  isaaclab: dist=None release=None (baseline=release 2.3.0 (dist 0.47.2), status=missing)
+  rsl-rl-lib: 3.0.1 (baseline=3.0.1, status=match)
+  numpy: 1.26.0 (baseline=None, status=present)
+  pytest: None (baseline=None, status=missing)
+Torch CUDA: available=False, cuda=None, devices=[]
+G1 USD: path=None, exists=False, sha256=None
+Checkpoint: /home/ian/motion_rl/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt exists=True sha256=059fd60cb5aec9ad51f8690175df09723a552b844edd9ca3bd4e572016b79dc5 e3a_ref=exp09_m699 env_pkl=True agent_json=True env_yaml=True
+Diagnostic missing/failed items:
+  - Vulkan device not exposed (check vulkaninfo / VK_ICD_FILENAMES)
+  - Python package missing: isaacsim
+  - Python package missing: isaaclab
+  - torch.cuda.is_available() is False
+  - G1 USD asset not found (set MOTION_RL_G1_USD or pass --usd-path)
+Ready for server replay: False
+Replay command: bash /home/ian/motion_rl/script/collect_g1_mud_loads.sh --checkpoint /home/ian/motion_rl/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt --output-dir /tmp/tmpn6cebifw/out_exp09_m699_baseline4 --speeds 1 --num-envs 4 --duration 8 --seed 42 --device cuda:0
+=== G1 Mud M0 Preflight Report ===
+Repo: /home/ian/motion_rl (branch=patent, commit=5ad3cb9)
+Mud Model V1.0 sha256: PASS (5 files)
+GPU: {'index': '0', 'name': 'NVIDIA T600 Laptop GPU', 'driver_version': '597.34', 'memory_total': '4096 MiB', 'compute_cap': '7.5'}
+Vulkan ICD: None (readable=False), devices=[]
+Python: 3.11.18 (baseline 3.11, status=match) @ /home/ian/miniconda3/envs/motion-rl/bin/python
+  torch: 2.7.0+cpu (baseline=2.7, status=match)
+  isaacsim: None (baseline=5.1.0, status=missing)
+  isaaclab: dist=None release=None (baseline=release 2.3.0 (dist 0.47.2), status=missing)
+  rsl-rl-lib: 3.0.1 (baseline=3.0.1, status=match)
+  numpy: 1.26.0 (baseline=None, status=present)
+  pytest: None (baseline=None, status=missing)
+Torch CUDA: available=False, cuda=None, devices=[]
+G1 USD: path=None, exists=False, sha256=None
+Checkpoint: /home/ian/motion_rl/runs/archive/g1/10-g1-gait-refinement/seed42_20261213-212640/model_399.pt exists=True sha256=e37876ef18944fb1a7cb0595b812f1fcc11d3a70a50c160d374362ddfcd244ed e3a_ref=exp10_m399 env_pkl=True agent_json=True env_yaml=True
+Diagnostic missing/failed items:
+  - Vulkan device not exposed (check vulkaninfo / VK_ICD_FILENAMES)
+  - Python package missing: isaacsim
+  - Python package missing: isaaclab
+  - torch.cuda.is_available() is False
+  - G1 USD asset not found (set MOTION_RL_G1_USD or pass --usd-path)
+Ready for server replay: False
+Replay command: bash /home/ian/motion_rl/script/collect_g1_mud_loads.sh --checkpoint /home/ian/motion_rl/runs/archive/g1/10-g1-gait-refinement/seed42_20261213-212640/model_399.pt --output-dir /tmp/tmpn6cebifw/out_exp10_m399_full4 --speeds 0.5 1 2 --num-envs 4 --duration 8 --seed 42 --device cuda:0
+.................[M2-C] Saved report -> /tmp/tmpnx7y8w00/stage_c/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+.[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w25_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w25_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w25_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w35_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w35_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w35_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w45_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w45_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpsz59lzh1/c_w45_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+.....[M2-A parent] FAIL: Report JSON /tmp/tmpy70dit22/case_fail_rc0/probe_a_rigid.json has passed=False (expected True)
+[M2-A parent] FAIL: Expected fresh report JSON missing after worker exit: /tmp/tmpy70dit22/case_stale/probe_a_rigid.json
+....[M3-mud parent] FAIL: Report JSON /tmp/tmptq3g8o5d/bad_run/eval_mud.json has ok=False (expected True)
+.........
+----------------------------------------------------------------------
+Ran 43 tests in 8.195s
+
+OK

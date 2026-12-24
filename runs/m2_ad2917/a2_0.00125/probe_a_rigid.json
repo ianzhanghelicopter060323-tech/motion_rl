@@ -1,0 +1,200 @@
+{
+  "timestamp_utc": "2026-12-24T11:05:58.057873+00:00",
+  "stage": "M2-A_rigid_body_wrench_probe",
+  "device": "cuda:0",
+  "sim_dt_s": 0.00125,
+  "gravity_mps2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "box_size_m": [
+    0.2,
+    0.1,
+    0.04
+  ],
+  "mass_configured_kg": 2.0,
+  "mass_physx_kg": 2.0,
+  "inertia_analytic_diag_kgm2": [
+    0.00193333,
+    0.00693333,
+    0.00833333
+  ],
+  "inertia_physx_diag_kgm2": [
+    0.00193333,
+    0.00693333,
+    0.00833333
+  ],
+  "checks": {
+    "free_fall_pass_through": {
+      "passed": true,
+      "steps": 160,
+      "physical_duration_s": 0.2,
+      "z_start_m": 0.02,
+      "z_final_m": -0.177426,
+      "vz_expected_mps": -1.962,
+      "vz_measured_mps": -1.961998,
+      "max_vz_err_mps": 2.1457672119140625e-06,
+      "max_ang_vel_err_radps": 0.0
+    },
+    "vertical_const_force": {
+      "passed": true,
+      "steps": 10,
+      "Fz_N": 30.0,
+      "dv_expected_mps": [
+        0.0,
+        0.0,
+        0.064875
+      ],
+      "dv_measured_mps": [
+        0.0,
+        0.0,
+        0.064875
+      ],
+      "momentum_z_expected_Ns": 0.12975,
+      "momentum_z_measured_Ns": 0.12975,
+      "max_dv_err_mps": 7.450580596923828e-09,
+      "max_ang_vel_err_radps": 0.0
+    },
+    "eccentric_force_and_torque": {
+      "passed": true,
+      "r_offset_w_m": [
+        0.08,
+        0.0,
+        0.0
+      ],
+      "F_w_N": [
+        0.0,
+        0.0,
+        20.0
+      ],
+      "tau_w_Nm": [
+        0.0,
+        -1.6,
+        0.0
+      ],
+      "dv_expected_mps": [
+        0.0,
+        0.0,
+        0.000237
+      ],
+      "dv_measured_mps": [
+        0.0,
+        0.0,
+        0.000237
+      ],
+      "dw_expected_radps": [
+        0.0,
+        -0.288462,
+        0.0
+      ],
+      "dw_measured_radps": [
+        0.0,
+        -0.288462,
+        0.0
+      ],
+      "dL_expected_Nms": [
+        0.0,
+        -0.002,
+        0.0
+      ],
+      "dL_measured_Nms": [
+        0.0,
+        -0.002,
+        0.0
+      ],
+      "max_dv_err_mps": 3.637978807091713e-10,
+      "max_dw_err_radps": 2.9802322387695312e-08,
+      "max_dL_err_Nms": 2.3283064365386963e-10
+    },
+    "rotated_frame_consistency": {
+      "passed": true,
+      "cases": {
+        "yaw_90deg": {
+          "passed": true,
+          "max_dv_err_body_mode_mps": 9.313225746154785e-10,
+          "max_dw_err_body_mode_radps": 4.722177982330322e-05,
+          "max_dv_err_global_mode_mps": 2.3283064365386963e-10,
+          "max_dw_err_global_mode_radps": 4.721060395240784e-05,
+          "max_dv_body_vs_global_mps": 1.1641532182693481e-09,
+          "max_dw_body_vs_global_radps": 1.1920928955078125e-07
+        },
+        "tilt_3d": {
+          "passed": true,
+          "max_dv_err_body_mode_mps": 2.3283064365386963e-10,
+          "max_dw_err_body_mode_radps": 2.9671937227249146e-05,
+          "max_dv_err_global_mode_mps": 2.3283064365386963e-10,
+          "max_dw_err_global_mode_radps": 2.967938780784607e-05,
+          "max_dv_body_vs_global_mps": 2.3283064365386963e-10,
+          "max_dw_body_vs_global_radps": 5.960464477539063e-08
+        }
+      }
+    },
+    "clear_wrench_no_residual": {
+      "passed": true,
+      "step2_dv_expected_mps": [
+        0.0,
+        0.0,
+        -0.012262
+      ],
+      "step2_dv_measured_mps": [
+        0.0,
+        0.0,
+        -0.012262
+      ],
+      "step2_max_dv_err_mps": 0.0,
+      "step2_max_dw_err_radps": 0.0
+    },
+    "multi_env_isolation": {
+      "passed": true,
+      "num_envs": 4,
+      "max_dv_err_mps": 4.656612873077393e-10,
+      "max_dw_err_radps": 1.4901161193847656e-08,
+      "per_env_dv_measured_mps": [
+        [
+          0.0,
+          0.0,
+          -0.012262
+        ],
+        [
+          0.0,
+          0.0,
+          0.006487
+        ],
+        [
+          0.0,
+          0.0,
+          -0.012262
+        ],
+        [
+          0.00625,
+          0.0,
+          0.0
+        ]
+      ],
+      "per_env_dw_measured_radps": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.225
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "passed": true
+}

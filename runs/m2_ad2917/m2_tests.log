@@ -1,0 +1,118 @@
+test_env_origins_and_substep_duplicate_guard (test_m2_adapter.TestM2BIsaacAdapter.test_env_origins_and_substep_duplicate_guard) ... ok
+test_external_disturbance_merge_and_clear_preserves_other_forces (test_m2_adapter.TestM2BIsaacAdapter.test_external_disturbance_merge_and_clear_preserves_other_forces) ... ok
+test_partial_reset_only_clears_target_env (test_m2_adapter.TestM2BIsaacAdapter.test_partial_reset_only_clears_target_env) ... ok
+test_probe_b_compiles_cleanly (test_m2_adapter.TestM2BIsaacAdapter.test_probe_b_compiles_cleanly) ... ok
+test_robot_reset_before_and_after_adapter_reset_no_ghost_force (test_m2_adapter.TestM2BIsaacAdapter.test_robot_reset_before_and_after_adapter_reset_no_ghost_force)
+Regression for R2 (-106 N ghost force when robot.reset() zeroes buffer before adapter.reset()). ... ok
+test_rotated_sole_patch_min_z_calibration (test_m2_adapter.TestM2BIsaacAdapter.test_rotated_sole_patch_min_z_calibration) ... ok
+test_uses_external_wrench_positions_rejected (test_m2_adapter.TestM2BIsaacAdapter.test_uses_external_wrench_positions_rejected) ... ok
+test_probe_c_all_six_scenarios_pass_cpu (test_m2_contact.TestM2CContactDiagnostics.test_probe_c_all_six_scenarios_pass_cpu) ... [M2-C] Saved report -> /tmp/tmpoydkd09n/stage_c/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+ok
+test_probe_c_all_water_contents_and_dts (test_m2_contact.TestM2CContactDiagnostics.test_probe_c_all_water_contents_and_dts)
+Verify M2-C passes across W25/W35/W45 and dt=5/2.5/1.25 ms with consistent kinematics. ... [M2-C] Saved report -> /tmp/tmpffj7oruh/c_w25_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w25_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w25_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w35_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w35_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w35_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w45_dt5000/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w45_dt2500/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+[M2-C] Saved report -> /tmp/tmpffj7oruh/c_w45_dt1250/probe_c_contact_reset.json
+[M2-C]   airborne: PASS
+[M2-C]   static_press: PASS
+[M2-C]   single_foot_stance: PASS
+[M2-C]   suction_only_retract: PASS
+[M2-C]   viscous_negative_without_suction_not_misclassified: PASS
+[M2-C]   topple_fall: PASS
+[M2-C]   partial_reset: PASS
+[M2-C] Overall: PASS
+ok
+test_suction_disabled_negative_viscous_not_classified_as_suction_only (test_m2_contact.TestM2CContactDiagnostics.test_suction_disabled_negative_viscous_not_classified_as_suction_only)
+Exact regression for R4: suction_enabled=False with F_mud_z < 0 and F_suction_z == 0. ... ok
+test_eccentric_torque_and_angular_momentum_consistency (test_m2_wrench_utils.TestM2AWrenchUtils.test_eccentric_torque_and_angular_momentum_consistency) ... ok
+test_fresh_output_dir_guard (test_m2_wrench_utils.TestM2AWrenchUtils.test_fresh_output_dir_guard) ... ok
+test_linear_velocity_delta (test_m2_wrench_utils.TestM2AWrenchUtils.test_linear_velocity_delta) ... ok
+test_parent_report_verification_catches_kit_rc0_on_fail_and_stale_json (test_m2_wrench_utils.TestM2AWrenchUtils.test_parent_report_verification_catches_kit_rc0_on_fail_and_stale_json)
+Regression for R6: SimulationApp.close() returning rc=0 despite passed=False or missing JSON. ... [M2-A parent] FAIL: Report JSON /tmp/tmp4tx4ip0r/case_fail_rc0/probe_a_rigid.json has passed=False (expected True)
+[M2-A parent] FAIL: Expected fresh report JSON missing after worker exit: /tmp/tmp4tx4ip0r/case_stale/probe_a_rigid.json
+ok
+test_probe_a_dt_validation_and_fixed_duration_steps (test_m2_wrench_utils.TestM2AWrenchUtils.test_probe_a_dt_validation_and_fixed_duration_steps) ... ok
+test_probe_modules_compile_cleanly (test_m2_wrench_utils.TestM2AWrenchUtils.test_probe_modules_compile_cleanly) ... ok
+test_world_body_wrench_roundtrip_and_yaw90 (test_m2_wrench_utils.TestM2AWrenchUtils.test_world_body_wrench_roundtrip_and_yaw90) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 3.943s
+
+OK

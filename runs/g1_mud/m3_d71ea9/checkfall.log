@@ -1,0 +1,580 @@
+Training environment ready in /root/autodl-tmp/motion_ws/repos/m0m1-5bc813
+Python: /root/autodl-tmp/motion_ws/env/bin/python
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /root/autodl-tmp/motion_rl/repos/IsaacLab/apps/isaaclab.python.headless.kit
+Loading user config located at: '/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261224_210846.log
+2026-12-24T13:08:47Z [225ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-24T13:08:47Z [672ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-12-24T13:08:47Z [963ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-12-24T13:08:48Z [1,300ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.76.05     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 4090          | Yes: 0 |     | 24810   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2684      | 48868a73.. |
+|     |                                  |        |     |            | 3d        |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 5.15.0-125-generic
+| Processor: Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+| Bare Metal Cores: 64 | Bare Metal Logical Cores: 128
+| Core Usage Quota: 16
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 122880 | Free Memory: 115993
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-24T13:08:52Z [5,858ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-12-24T13:08:52Z [5,918ms] [Warning] [omni.kvdb.plugin] Disabling key-value database because another kit process is locking it
+Setting seed: 42
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : 42
+	Physics step-size     : 0.00015625
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 0.302371 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 2.5
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.923642 seconds
+[INFO] Command Manager:  <CommandManager> contains 1 active terms.
++------------------------------------------------+
+|              Active Command Terms              |
++-------+---------------+------------------------+
+| Index | Name          |          Type          |
++-------+---------------+------------------------+
+|   0   | base_velocity | UniformVelocityCommand |
++-------+---------------+------------------------+
+
+[INFO] Event Manager:  <EventManager> contains 2 active terms.
++--------------------------------------+
+| Active Event Terms in Mode: 'startup' |
++----------+---------------------------+
+|  Index   | Name                      |
++----------+---------------------------+
+|    0     | physics_material          |
++----------+---------------------------+
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | base_external_force_torque   |
+|   1    | reset_base                   |
+|   2    | reset_robot_joints           |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 1 active terms.
++-----------------------------------+
+|  Active Action Terms (shape: 61)  |
++--------+-------------+------------+
+| Index  | Name        |  Dimension |
++--------+-------------+------------+
+|   0    | joint_gain  |         61 |
++--------+-------------+------------+
+
+[INFO] Observation Manager: <ObservationManager> contains 4 groups.
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'policy' (shape: (146,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | gait_phase                    |    (2,)    |
++------------+-------------------------------+------------+
++-------------------------------------------------------------+
+| Active Observation Terms in Group: 'history' (shape: (5, 146)) |
++------------+-------------------------------+----------------+
+|   Index    | Name                          |     Shape      |
++------------+-------------------------------+----------------+
+|     0      | ang_vel                       |     (5, 3)     |
+|     1      | gravity                       |     (5, 3)     |
+|     2      | command                       |     (5, 3)     |
+|     3      | q                             |    (5, 37)     |
+|     4      | dq                            |    (5, 37)     |
+|     5      | previous_action               |    (5, 61)     |
+|     6      | gait_phase                    |     (5, 2)     |
++------------+-------------------------------+----------------+
++---------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (149,)) |
++------------+-------------------------------+------------+
+|   Index    | Name                          |   Shape    |
++------------+-------------------------------+------------+
+|     0      | ang_vel                       |    (3,)    |
+|     1      | gravity                       |    (3,)    |
+|     2      | command                       |    (3,)    |
+|     3      | q                             |   (37,)    |
+|     4      | dq                            |   (37,)    |
+|     5      | previous_action               |   (61,)    |
+|     6      | true_velocity                 |    (3,)    |
+|     7      | gait_phase                    |    (2,)    |
++------------+-------------------------------+------------+
++----------------------------------------------------------+
+| Active Observation Terms in Group: 'velocity_target' (shape: (3,)) |
++----------------+------------------------+----------------+
+|     Index      | Name                   |     Shape      |
++----------------+------------------------+----------------+
+|       0        | velocity               |      (3,)      |
++----------------+------------------------+----------------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 2 active terms.
++---------------------------------+
+|     Active Termination Terms    |
++-------+--------------+----------+
+| Index | Name         | Time Out |
++-------+--------------+----------+
+|   0   | time_out     |   True   |
+|   1   | base_contact |  False   |
++-------+--------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 22 active terms.
++------------------------------------------+
+|           Active Reward Terms            |
++-------+-------------------------+--------+
+| Index | Name                    | Weight |
++-------+-------------------------+--------+
+|   0   | track_lin_vel_xy_exp    |    1.0 |
+|   1   | track_ang_vel_z_exp     |    1.0 |
+|   2   | lin_vel_z_l2            |   -0.2 |
+|   3   | ang_vel_xy_l2           |  -0.05 |
+|   4   | dof_torques_l2          | -2e-06 |
+|   5   | dof_acc_l2              | -1e-07 |
+|   6   | action_rate_l2          | -0.005 |
+|   7   | feet_air_time           |   0.75 |
+|   8   | flat_orientation_l2     |   -1.0 |
+|   9   | dof_pos_limits          |   -1.0 |
+|   10  | termination_penalty     | -200.0 |
+|   11  | feet_slide              |   -0.1 |
+|   12  | joint_deviation_hip     |   -0.1 |
+|   13  | joint_deviation_arms    |   -0.1 |
+|   14  | joint_deviation_fingers |  -0.05 |
+|   15  | joint_deviation_torso   |   -0.1 |
+|   16  | gain_change             |  -0.01 |
+|   17  | foot_progression        |    0.0 |
+|   18  | swing_clearance_error   |  -20.0 |
+|   19  | phase_contact_match     |   0.18 |
+|   20  | standing_quality        |    0.2 |
+|   21  | feet_alternation        |    0.0 |
++-------+-------------------------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+[INFO]: Completed setting up the environment...
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 policy :  ['policy', 'history']
+	 critic :  ['critic']
+--------------------------------------------------------------------------------
+CROSSING 1.2428125000000592 [(0.019975924864411354, 'right_ankle_pitch_link'), (0.0462324358522892, 'left_ankle_pitch_link'), (0.21951693296432495, 'right_knee_link')]
+CROSSING 1.2429687500000592 [(0.01993713527917862, 'right_ankle_pitch_link'), (0.0462363176047802, 'left_ankle_pitch_link'), (0.21951201558113098, 'right_knee_link')]
+CROSSING 1.2431250000000593 [(0.019897673279047012, 'right_ankle_pitch_link'), (0.04623981937766075, 'left_ankle_pitch_link'), (0.21950751543045044, 'right_knee_link')]
+CROSSING 1.2432812500000594 [(0.019858019426465034, 'right_ankle_pitch_link'), (0.046243444085121155, 'left_ankle_pitch_link'), (0.2195032835006714, 'right_knee_link')]
+CROSSING 1.2434375000000595 [(0.019818343222141266, 'right_ankle_pitch_link'), (0.04624742642045021, 'left_ankle_pitch_link'), (0.2194996476173401, 'right_knee_link')]
+CROSSING 1.2435937500000596 [(0.019778549671173096, 'right_ankle_pitch_link'), (0.046251073479652405, 'left_ankle_pitch_link'), (0.21949619054794312, 'right_knee_link')]
+CROSSING 1.2437500000000596 [(0.01973865181207657, 'right_ankle_pitch_link'), (0.04625505581498146, 'left_ankle_pitch_link'), (0.21949344873428345, 'right_knee_link')]
+CROSSING 1.2439062500000597 [(0.01969897374510765, 'right_ankle_pitch_link'), (0.04625893384218216, 'left_ankle_pitch_link'), (0.21949125826358795, 'right_knee_link')]
+CROSSING 1.2440625000000598 [(0.01965920999646187, 'right_ankle_pitch_link'), (0.0462627112865448, 'left_ankle_pitch_link'), (0.21948936581611633, 'right_knee_link')]
+CROSSING 1.2442187500000599 [(0.01961953192949295, 'right_ankle_pitch_link'), (0.04626632481813431, 'left_ankle_pitch_link'), (0.21948781609535217, 'right_knee_link')]
+CROSSING 1.24437500000006 [(0.019580058753490448, 'right_ankle_pitch_link'), (0.04627003148198128, 'left_ankle_pitch_link'), (0.2194870114326477, 'right_knee_link')]
+CROSSING 1.24453125000006 [(0.019540861248970032, 'right_ankle_pitch_link'), (0.04627354070544243, 'left_ankle_pitch_link'), (0.21948665380477905, 'right_knee_link')]
+CROSSING 1.2446875000000601 [(0.01950189098715782, 'right_ankle_pitch_link'), (0.046277470886707306, 'left_ankle_pitch_link'), (0.21948692202568054, 'right_knee_link')]
+CROSSING 1.2448437500000602 [(0.019463151693344116, 'right_ankle_pitch_link'), (0.046281393617391586, 'left_ankle_pitch_link'), (0.21948769688606262, 'right_knee_link')]
+CROSSING 1.2450000000000603 [(0.019424473866820335, 'right_ankle_pitch_link'), (0.04628484323620796, 'left_ankle_pitch_link'), (0.21948875486850739, 'right_knee_link')]
+CROSSING 1.2451562500000604 [(0.019386328756809235, 'right_ankle_pitch_link'), (0.046288855373859406, 'left_ankle_pitch_link'), (0.2194906771183014, 'right_knee_link')]
+CROSSING 1.2453125000000604 [(0.019348319619894028, 'right_ankle_pitch_link'), (0.04629267752170563, 'left_ankle_pitch_link'), (0.21949289739131927, 'right_knee_link')]
+CROSSING 1.2454687500000605 [(0.019310444593429565, 'right_ankle_pitch_link'), (0.04629652574658394, 'left_ankle_pitch_link'), (0.21949559450149536, 'right_knee_link')]
+CROSSING 1.2456250000000606 [(0.019273191690444946, 'right_ankle_pitch_link'), (0.0463004931807518, 'left_ankle_pitch_link'), (0.21949905157089233, 'right_knee_link')]
+CROSSING 1.2457812500000607 [(0.019236072897911072, 'right_ankle_pitch_link'), (0.04630441591143608, 'left_ankle_pitch_link'), (0.21950280666351318, 'right_knee_link')]
+CROSSING 1.2459375000000608 [(0.019199218600988388, 'right_ankle_pitch_link'), (0.046308450400829315, 'left_ankle_pitch_link'), (0.21950705349445343, 'right_knee_link')]
+CROSSING 1.2460937500000608 [(0.019162632524967194, 'right_ankle_pitch_link'), (0.04631265997886658, 'left_ankle_pitch_link'), (0.21951186656951904, 'right_knee_link')]
+CROSSING 1.246250000000061 [(0.019126009196043015, 'right_ankle_pitch_link'), (0.04631636664271355, 'left_ankle_pitch_link'), (0.2195170819759369, 'right_knee_link')]
+CROSSING 1.246406250000061 [(0.01909002661705017, 'right_ankle_pitch_link'), (0.046320363879203796, 'left_ankle_pitch_link'), (0.21952299773693085, 'right_knee_link')]
+CROSSING 1.246562500000061 [(0.019053887575864792, 'right_ankle_pitch_link'), (0.04632410779595375, 'left_ankle_pitch_link'), (0.21952925622463226, 'right_knee_link')]
+CROSSING 1.2467187500000612 [(0.019018122926354408, 'right_ankle_pitch_link'), (0.046327877789735794, 'left_ankle_pitch_link'), (0.21953600645065308, 'right_knee_link')]
+CROSSING 1.2468750000000612 [(0.01898285187780857, 'right_ankle_pitch_link'), (0.04633190110325813, 'left_ankle_pitch_link'), (0.2195434868335724, 'right_knee_link')]
+CROSSING 1.2470312500000613 [(0.018947873264551163, 'right_ankle_pitch_link'), (0.04633572697639465, 'left_ankle_pitch_link'), (0.2195512354373932, 'right_knee_link')]
+CROSSING 1.2471875000000614 [(0.018913207575678825, 'right_ankle_pitch_link'), (0.04633975401520729, 'left_ankle_pitch_link'), (0.21955987811088562, 'right_knee_link')]
+CROSSING 1.2473437500000615 [(0.018878567963838577, 'right_ankle_pitch_link'), (0.04634356498718262, 'left_ankle_pitch_link'), (0.21956875920295715, 'right_knee_link')]
+CROSSING 1.2475000000000616 [(0.01884433999657631, 'right_ankle_pitch_link'), (0.04634751379489899, 'left_ankle_pitch_link'), (0.21957819163799286, 'right_knee_link')]
+CROSSING 1.2476562500000616 [(0.018810240551829338, 'right_ankle_pitch_link'), (0.04635147005319595, 'left_ankle_pitch_link'), (0.219588041305542, 'right_knee_link')]
+CROSSING 1.2478125000000617 [(0.01877649500966072, 'right_ankle_pitch_link'), (0.04635515809059143, 'left_ankle_pitch_link'), (0.2195984125137329, 'right_knee_link')]
+CROSSING 1.2479687500000618 [(0.018743157386779785, 'right_ankle_pitch_link'), (0.04635915905237198, 'left_ankle_pitch_link'), (0.2196095734834671, 'right_knee_link')]
+CROSSING 1.2481250000000619 [(0.018710121512413025, 'right_ankle_pitch_link'), (0.046363212168216705, 'left_ankle_pitch_link'), (0.21962115168571472, 'right_knee_link')]
+CROSSING 1.248281250000062 [(0.018677307292819023, 'right_ankle_pitch_link'), (0.04636707156896591, 'left_ankle_pitch_link'), (0.2196331024169922, 'right_knee_link')]
+CROSSING 1.248437500000062 [(0.01864473894238472, 'right_ankle_pitch_link'), (0.04637085646390915, 'left_ankle_pitch_link'), (0.21964561939239502, 'right_knee_link')]
+CROSSING 1.2485937500000621 [(0.018612157553434372, 'right_ankle_pitch_link'), (0.04637470841407776, 'left_ankle_pitch_link'), (0.2196584790945053, 'right_knee_link')]
+CROSSING 1.2487500000000622 [(0.01858016848564148, 'right_ankle_pitch_link'), (0.04637845605611801, 'left_ankle_pitch_link'), (0.2196718454360962, 'right_knee_link')]
+CROSSING 1.2489062500000623 [(0.018548358231782913, 'right_ankle_pitch_link'), (0.04638214409351349, 'left_ankle_pitch_link'), (0.2196858525276184, 'right_knee_link')]
+CROSSING 1.2490625000000624 [(0.018516812473535538, 'right_ankle_pitch_link'), (0.04638604074716568, 'left_ankle_pitch_link'), (0.21970033645629883, 'right_knee_link')]
+CROSSING 1.2492187500000624 [(0.018485579639673233, 'right_ankle_pitch_link'), (0.04639001190662384, 'left_ankle_pitch_link'), (0.21971532702445984, 'right_knee_link')]
+CROSSING 1.2493750000000625 [(0.01845475286245346, 'right_ankle_pitch_link'), (0.04639381170272827, 'left_ankle_pitch_link'), (0.219730943441391, 'right_knee_link')]
+CROSSING 1.2495312500000626 [(0.01842384785413742, 'right_ankle_pitch_link'), (0.04639764875173569, 'left_ankle_pitch_link'), (0.21974694728851318, 'right_knee_link')]
+CROSSING 1.2496875000000627 [(0.018393399193882942, 'right_ankle_pitch_link'), (0.046401508152484894, 'left_ankle_pitch_link'), (0.21976348757743835, 'right_knee_link')]
+CROSSING 1.2498437500000628 [(0.01836327649652958, 'right_ankle_pitch_link'), (0.04640516638755798, 'left_ankle_pitch_link'), (0.21978050470352173, 'right_knee_link')]
+CROSSING 1.2500000000000628 [(0.018333420157432556, 'right_ankle_pitch_link'), (0.04640915244817734, 'left_ankle_pitch_link'), (0.21979789435863495, 'right_knee_link')]
+CROSSING 1.250156250000063 [(0.018303826451301575, 'right_ankle_pitch_link'), (0.046412937343120575, 'left_ankle_pitch_link'), (0.21981605887413025, 'right_knee_link')]
+CROSSING 1.250312500000063 [(0.018274415284395218, 'right_ankle_pitch_link'), (0.04641668498516083, 'left_ankle_pitch_link'), (0.21983441710472107, 'right_knee_link')]
+CROSSING 1.250468750000063 [(0.01824541576206684, 'right_ankle_pitch_link'), (0.04642046242952347, 'left_ankle_pitch_link'), (0.2198534905910492, 'right_knee_link')]
+CROSSING 1.2506250000000632 [(0.018216494470834732, 'right_ankle_pitch_link'), (0.046424105763435364, 'left_ankle_pitch_link'), (0.21987292170524597, 'right_knee_link')]
+CROSSING 1.2507812500000632 [(0.01818830892443657, 'right_ankle_pitch_link'), (0.046428192406892776, 'left_ankle_pitch_link'), (0.21989312767982483, 'right_knee_link')]
+CROSSING 1.2509375000000633 [(0.01815999671816826, 'right_ankle_pitch_link'), (0.0464320182800293, 'left_ankle_pitch_link'), (0.21991364657878876, 'right_knee_link')]
+CROSSING 1.2510937500000634 [(0.01813172735273838, 'right_ankle_pitch_link'), (0.0464354008436203, 'left_ankle_pitch_link'), (0.21993426978588104, 'right_knee_link')]
+CROSSING 1.2512500000000635 [(0.01810414344072342, 'right_ankle_pitch_link'), (0.046439312398433685, 'left_ankle_pitch_link'), (0.21995577216148376, 'right_knee_link')]
+CROSSING 1.2514062500000636 [(0.018076825886964798, 'right_ankle_pitch_link'), (0.04644305258989334, 'left_ankle_pitch_link'), (0.21997776627540588, 'right_knee_link')]
+CROSSING 1.2515625000000636 [(0.018049877136945724, 'right_ankle_pitch_link'), (0.04644692689180374, 'left_ankle_pitch_link'), (0.22000032663345337, 'right_knee_link')]
+CROSSING 1.2517187500000637 [(0.018022943288087845, 'right_ankle_pitch_link'), (0.04645068570971489, 'left_ankle_pitch_link'), (0.22002311050891876, 'right_knee_link')]
+CROSSING 1.2518750000000638 [(0.01799638941884041, 'right_ankle_pitch_link'), (0.04645435884594917, 'left_ankle_pitch_link'), (0.22004634141921997, 'right_knee_link')]
+CROSSING 1.2520312500000639 [(0.01797030121088028, 'right_ankle_pitch_link'), (0.04645831137895584, 'left_ankle_pitch_link'), (0.22007039189338684, 'right_knee_link')]
+CROSSING 1.252187500000064 [(0.017944246530532837, 'right_ankle_pitch_link'), (0.04646206647157669, 'left_ankle_pitch_link'), (0.2200947105884552, 'right_knee_link')]
+CROSSING 1.252343750000064 [(0.017918504774570465, 'right_ankle_pitch_link'), (0.0464656762778759, 'left_ankle_pitch_link'), (0.22011950612068176, 'right_knee_link')]
+CROSSING 1.2525000000000641 [(0.017893441021442413, 'right_ankle_pitch_link'), (0.04646956920623779, 'left_ankle_pitch_link'), (0.22014498710632324, 'right_knee_link')]
+CROSSING 1.2526562500000642 [(0.01786794513463974, 'right_ankle_pitch_link'), (0.046473003923892975, 'left_ankle_pitch_link'), (0.22017042338848114, 'right_knee_link')]
+CROSSING 1.2528125000000643 [(0.017843060195446014, 'right_ankle_pitch_link'), (0.04647684469819069, 'left_ankle_pitch_link'), (0.2201967090368271, 'right_knee_link')]
+CROSSING 1.2529687500000644 [(0.017818327993154526, 'right_ankle_pitch_link'), (0.04648035019636154, 'left_ankle_pitch_link'), (0.22022320330142975, 'right_knee_link')]
+CROSSING 1.2531250000000644 [(0.01779424585402012, 'right_ankle_pitch_link'), (0.04648435860872269, 'left_ankle_pitch_link'), (0.22025051712989807, 'right_knee_link')]
+CROSSING 1.2532812500000645 [(0.01777004450559616, 'right_ankle_pitch_link'), (0.04648793116211891, 'left_ankle_pitch_link'), (0.22027802467346191, 'right_knee_link')]
+CROSSING 1.2534375000000646 [(0.017746374011039734, 'right_ankle_pitch_link'), (0.046491652727127075, 'left_ankle_pitch_link'), (0.2203061431646347, 'right_knee_link')]
+CROSSING 1.2535937500000647 [(0.017722662538290024, 'right_ankle_pitch_link'), (0.046495065093040466, 'left_ankle_pitch_link'), (0.22033438086509705, 'right_knee_link')]
+CROSSING 1.2537500000000648 [(0.017699483782052994, 'right_ankle_pitch_link'), (0.046498797833919525, 'left_ankle_pitch_link'), (0.2203633040189743, 'right_knee_link')]
+CROSSING 1.2539062500000648 [(0.017676323652267456, 'right_ankle_pitch_link'), (0.04650246724486351, 'left_ankle_pitch_link'), (0.2203926146030426, 'right_knee_link')]
+CROSSING 1.254062500000065 [(0.017653727903962135, 'right_ankle_pitch_link'), (0.04650610685348511, 'left_ankle_pitch_link'), (0.22042256593704224, 'right_knee_link')]
+CROSSING 1.254218750000065 [(0.017631130293011665, 'right_ankle_pitch_link'), (0.0465095229446888, 'left_ankle_pitch_link'), (0.22045272588729858, 'right_knee_link')]
+CROSSING 1.254375000000065 [(0.01760917901992798, 'right_ankle_pitch_link'), (0.046513497829437256, 'left_ankle_pitch_link'), (0.22048357129096985, 'right_knee_link')]
+CROSSING 1.2545312500000652 [(0.017587216570973396, 'right_ankle_pitch_link'), (0.046517230570316315, 'left_ankle_pitch_link'), (0.22051475942134857, 'right_knee_link')]
+CROSSING 1.2546875000000652 [(0.017565321177244186, 'right_ankle_pitch_link'), (0.04652055725455284, 'left_ankle_pitch_link'), (0.22054624557495117, 'right_knee_link')]
+CROSSING 1.2548437500000653 [(0.017544157803058624, 'right_ankle_pitch_link'), (0.04652436077594757, 'left_ankle_pitch_link'), (0.22057846188545227, 'right_knee_link')]
+CROSSING 1.2550000000000654 [(0.01752309687435627, 'right_ankle_pitch_link'), (0.046528104692697525, 'left_ankle_pitch_link'), (0.22061105072498322, 'right_knee_link')]
+CROSSING 1.2551562500000655 [(0.017502248287200928, 'right_ankle_pitch_link'), (0.04653164744377136, 'left_ankle_pitch_link'), (0.22064389288425446, 'right_knee_link')]
+CROSSING 1.2553125000000656 [(0.01748162880539894, 'right_ankle_pitch_link'), (0.0465354286134243, 'left_ankle_pitch_link'), (0.22067731618881226, 'right_knee_link')]
+CROSSING 1.2554687500000656 [(0.01746133714914322, 'right_ankle_pitch_link'), (0.04653885215520859, 'left_ankle_pitch_link'), (0.2207111418247223, 'right_knee_link')]
+CROSSING 1.2556250000000657 [(0.017440956085920334, 'right_ankle_pitch_link'), (0.046542465686798096, 'left_ankle_pitch_link'), (0.22074520587921143, 'right_knee_link')]
+CROSSING 1.2557812500000658 [(0.01742139272391796, 'right_ankle_pitch_link'), (0.046546049416065216, 'left_ankle_pitch_link'), (0.2207799255847931, 'right_knee_link')]
+CROSSING 1.2559375000000659 [(0.01740172877907753, 'right_ankle_pitch_link'), (0.04654967412352562, 'left_ankle_pitch_link'), (0.22081492841243744, 'right_knee_link')]
+CROSSING 1.256093750000066 [(0.01738259568810463, 'right_ankle_pitch_link'), (0.04655329883098602, 'left_ankle_pitch_link'), (0.22085054218769073, 'right_knee_link')]
+CROSSING 1.256250000000066 [(0.017363399267196655, 'right_ankle_pitch_link'), (0.04655662551522255, 'left_ankle_pitch_link'), (0.22088637948036194, 'right_knee_link')]
+CROSSING 1.2564062500000661 [(0.0173446424305439, 'right_ankle_pitch_link'), (0.04656042531132698, 'left_ankle_pitch_link'), (0.22092273831367493, 'right_knee_link')]
+CROSSING 1.2565625000000662 [(0.017325762659311295, 'right_ankle_pitch_link'), (0.04656381160020828, 'left_ankle_pitch_link'), (0.22095920145511627, 'right_knee_link')]
+CROSSING 1.2567187500000663 [(0.017307739704847336, 'right_ankle_pitch_link'), (0.046567417681217194, 'left_ankle_pitch_link'), (0.2209966629743576, 'right_knee_link')]
+CROSSING 1.2568750000000664 [(0.017289552837610245, 'right_ankle_pitch_link'), (0.046570777893066406, 'left_ankle_pitch_link'), (0.22103407979011536, 'right_knee_link')]
+CROSSING 1.2570312500000664 [(0.017271747812628746, 'right_ankle_pitch_link'), (0.04657434672117233, 'left_ankle_pitch_link'), (0.22107195854187012, 'right_knee_link')]
+CROSSING 1.2571875000000665 [(0.01725441962480545, 'right_ankle_pitch_link'), (0.046577922999858856, 'left_ankle_pitch_link'), (0.2211104929447174, 'right_knee_link')]
+CROSSING 1.2573437500000666 [(0.017237111926078796, 'right_ankle_pitch_link'), (0.04658157750964165, 'left_ankle_pitch_link'), (0.2211492508649826, 'right_knee_link')]
+CROSSING 1.2575000000000667 [(0.017219964414834976, 'right_ankle_pitch_link'), (0.046585023403167725, 'left_ankle_pitch_link'), (0.22118842601776123, 'right_knee_link')]
+CROSSING 1.2576562500000668 [(0.017203330993652344, 'right_ankle_pitch_link'), (0.04658854752779007, 'left_ankle_pitch_link'), (0.22122809290885925, 'right_knee_link')]
+CROSSING 1.2578125000000668 [(0.01718670129776001, 'right_ankle_pitch_link'), (0.046592049300670624, 'left_ankle_pitch_link'), (0.22126805782318115, 'right_knee_link')]
+CROSSING 1.257968750000067 [(0.017170604318380356, 'right_ankle_pitch_link'), (0.0465954914689064, 'left_ankle_pitch_link'), (0.22130849957466125, 'right_knee_link')]
+CROSSING 1.258125000000067 [(0.01715473271906376, 'right_ankle_pitch_link'), (0.04659919813275337, 'left_ankle_pitch_link'), (0.22134935855865479, 'right_knee_link')]
+CROSSING 1.258281250000067 [(0.01713872328400612, 'right_ankle_pitch_link'), (0.04660256206989288, 'left_ankle_pitch_link'), (0.22139033675193787, 'right_knee_link')]
+CROSSING 1.2584375000000672 [(0.017123188823461533, 'right_ankle_pitch_link'), (0.04660632461309433, 'left_ankle_pitch_link'), (0.22143204510211945, 'right_knee_link')]
+CROSSING 1.2585937500000672 [(0.01710806041955948, 'right_ankle_pitch_link'), (0.04660974070429802, 'left_ankle_pitch_link'), (0.2214740514755249, 'right_knee_link')]
+CROSSING 1.2587500000000673 [(0.017093243077397346, 'right_ankle_pitch_link'), (0.04661339521408081, 'left_ankle_pitch_link'), (0.22151660919189453, 'right_knee_link')]
+CROSSING 1.2589062500000674 [(0.01707807555794716, 'right_ankle_pitch_link'), (0.04661647975444794, 'left_ankle_pitch_link'), (0.22155889868736267, 'right_knee_link')]
+CROSSING 1.2590625000000675 [(0.01706354320049286, 'right_ankle_pitch_link'), (0.046619970351457596, 'left_ankle_pitch_link'), (0.22160205245018005, 'right_knee_link')]
+CROSSING 1.2592187500000676 [(0.0170491524040699, 'right_ankle_pitch_link'), (0.04662347584962845, 'left_ankle_pitch_link'), (0.2216455042362213, 'right_knee_link')]
+CROSSING 1.2593750000000676 [(0.017034996300935745, 'right_ankle_pitch_link'), (0.0466269925236702, 'left_ankle_pitch_link'), (0.22168928384780884, 'right_knee_link')]
+CROSSING 1.2595312500000677 [(0.017021004110574722, 'right_ankle_pitch_link'), (0.04663025587797165, 'left_ankle_pitch_link'), (0.22173327207565308, 'right_knee_link')]
+CROSSING 1.2596875000000678 [(0.01700759492814541, 'right_ankle_pitch_link'), (0.04663393646478653, 'left_ankle_pitch_link'), (0.22177806496620178, 'right_knee_link')]
+CROSSING 1.2598437500000679 [(0.016994290053844452, 'right_ankle_pitch_link'), (0.04663727059960365, 'left_ankle_pitch_link'), (0.22182297706604004, 'right_knee_link')]
+CROSSING 1.260000000000068 [(0.016981305554509163, 'right_ankle_pitch_link'), (0.046640824526548386, 'left_ankle_pitch_link'), (0.22186842560768127, 'right_knee_link')]
+CROSSING 1.260156250000068 [(0.016968771815299988, 'right_ankle_pitch_link'), (0.046643421053886414, 'left_ankle_pitch_link'), (0.2219141721725464, 'right_knee_link')]
+CROSSING 1.2603125000000681 [(0.01695685088634491, 'right_ankle_pitch_link'), (0.046644650399684906, 'left_ankle_pitch_link'), (0.2219604253768921, 'right_knee_link')]
+CROSSING 1.2604687500000682 [(0.016945870593190193, 'right_ankle_pitch_link'), (0.04664513096213341, 'left_ankle_pitch_link'), (0.22200733423233032, 'right_knee_link')]
+CROSSING 1.2606250000000683 [(0.01693512126803398, 'right_ankle_pitch_link'), (0.046644870191812515, 'left_ankle_pitch_link'), (0.22205442190170288, 'right_knee_link')]
+CROSSING 1.2607812500000684 [(0.01692521572113037, 'right_ankle_pitch_link'), (0.04664415493607521, 'left_ankle_pitch_link'), (0.22210228443145752, 'right_knee_link')]
+CROSSING 1.2609375000000684 [(0.016916099935770035, 'right_ankle_pitch_link'), (0.046643029898405075, 'left_ankle_pitch_link'), (0.22215068340301514, 'right_knee_link')]
+CROSSING 1.2610937500000685 [(0.016907017678022385, 'right_ankle_pitch_link'), (0.04664141684770584, 'left_ankle_pitch_link'), (0.2221992313861847, 'right_knee_link')]
+CROSSING 1.2612500000000686 [(0.016898494213819504, 'right_ankle_pitch_link'), (0.04663928970694542, 'left_ankle_pitch_link'), (0.22224807739257812, 'right_knee_link')]
+CROSSING 1.2614062500000687 [(0.016890812665224075, 'right_ankle_pitch_link'), (0.04663723707199097, 'left_ankle_pitch_link'), (0.22229760885238647, 'right_knee_link')]
+CROSSING 1.2615625000000688 [(0.016883332282304764, 'right_ankle_pitch_link'), (0.04663505777716637, 'left_ankle_pitch_link'), (0.22234752774238586, 'right_knee_link')]
+CROSSING 1.2617187500000688 [(0.01687600091099739, 'right_ankle_pitch_link'), (0.04663293808698654, 'left_ankle_pitch_link'), (0.22239767014980316, 'right_knee_link')]
+CROSSING 1.261875000000069 [(0.01686956360936165, 'right_ankle_pitch_link'), (0.04663099721074104, 'left_ankle_pitch_link'), (0.222448468208313, 'right_knee_link')]
+CROSSING 1.262031250000069 [(0.01686306670308113, 'right_ankle_pitch_link'), (0.04662879556417465, 'left_ankle_pitch_link'), (0.22249943017959595, 'right_knee_link')]
+CROSSING 1.262187500000069 [(0.016857583075761795, 'right_ankle_pitch_link'), (0.04662680998444557, 'left_ankle_pitch_link'), (0.2225511521100998, 'right_knee_link')]
+CROSSING 1.2623437500000692 [(0.016851939260959625, 'right_ankle_pitch_link'), (0.04662468284368515, 'left_ankle_pitch_link'), (0.2226029634475708, 'right_knee_link')]
+CROSSING 1.2625000000000692 [(0.01684708520770073, 'right_ankle_pitch_link'), (0.046622924506664276, 'left_ankle_pitch_link'), (0.2226555347442627, 'right_knee_link')]
+CROSSING 1.2626562500000693 [(0.01684238389134407, 'right_ankle_pitch_link'), (0.04662065953016281, 'left_ankle_pitch_link'), (0.22270816564559937, 'right_knee_link')]
+CROSSING 1.2628125000000694 [(0.016837846487760544, 'right_ankle_pitch_link'), (0.04661878943443298, 'left_ankle_pitch_link'), (0.2227611541748047, 'right_knee_link')]
+CROSSING 1.2629687500000695 [(0.016833871603012085, 'right_ankle_pitch_link'), (0.046616531908512115, 'left_ankle_pitch_link'), (0.2228146493434906, 'right_knee_link')]
+CROSSING 1.2631250000000696 [(0.016829732805490494, 'right_ankle_pitch_link'), (0.046614471822977066, 'left_ankle_pitch_link'), (0.22286823391914368, 'right_knee_link')]
+CROSSING 1.2632812500000696 [(0.01682652160525322, 'right_ankle_pitch_link'), (0.04661236330866814, 'left_ankle_pitch_link'), (0.22292253375053406, 'right_knee_link')]
+CROSSING 1.2634375000000697 [(0.016823504120111465, 'right_ankle_pitch_link'), (0.046610601246356964, 'left_ankle_pitch_link'), (0.22297713160514832, 'right_knee_link')]
+CROSSING 1.2635937500000698 [(0.016820687800645828, 'right_ankle_pitch_link'), (0.04660850390791893, 'left_ankle_pitch_link'), (0.22303195297718048, 'right_knee_link')]
+CROSSING 1.2637500000000699 [(0.01681845262646675, 'right_ankle_pitch_link'), (0.046606604009866714, 'left_ankle_pitch_link'), (0.2230874001979828, 'right_knee_link')]
+CROSSING 1.26390625000007 [(0.016816124320030212, 'right_ankle_pitch_link'), (0.04660465568304062, 'left_ankle_pitch_link'), (0.22314296662807465, 'right_knee_link')]
+CROSSING 1.26406250000007 [(0.016814392060041428, 'right_ankle_pitch_link'), (0.046602822840213776, 'left_ankle_pitch_link'), (0.2231990098953247, 'right_knee_link')]
+CROSSING 1.2642187500000701 [(0.016812749207019806, 'right_ankle_pitch_link'), (0.046600766479969025, 'left_ankle_pitch_link'), (0.2232552170753479, 'right_knee_link')]
+CROSSING 1.2643750000000702 [(0.01681153103709221, 'right_ankle_pitch_link'), (0.046598855406045914, 'left_ankle_pitch_link'), (0.22331175208091736, 'right_knee_link')]
+CROSSING 1.2645312500000703 [(0.01681065745651722, 'right_ankle_pitch_link'), (0.046596962958574295, 'left_ankle_pitch_link'), (0.22336891293525696, 'right_knee_link')]
+CROSSING 1.2646875000000704 [(0.016809899359941483, 'right_ankle_pitch_link'), (0.04659518599510193, 'left_ankle_pitch_link'), (0.2234262228012085, 'right_knee_link')]
+CROSSING 1.2648437500000704 [(0.016809653490781784, 'right_ankle_pitch_link'), (0.04659312963485718, 'left_ankle_pitch_link'), (0.22348392009735107, 'right_knee_link')]
+CROSSING 1.2650000000000705 [(0.01680948957800865, 'right_ankle_pitch_link'), (0.046591222286224365, 'left_ankle_pitch_link'), (0.22354185581207275, 'right_knee_link')]
+CROSSING 1.2651562500000706 [(0.016809601336717606, 'right_ankle_pitch_link'), (0.04658949747681618, 'left_ankle_pitch_link'), (0.2236001193523407, 'right_knee_link')]
+CROSSING 1.2653125000000707 [(0.016809843480587006, 'right_ankle_pitch_link'), (0.04658744856715202, 'left_ankle_pitch_link'), (0.22365865111351013, 'right_knee_link')]
+CROSSING 1.2654687500000708 [(0.016810495406389236, 'right_ankle_pitch_link'), (0.04658571630716324, 'left_ankle_pitch_link'), (0.2237176150083542, 'right_knee_link')]
+CROSSING 1.2656250000000708 [(0.0168115496635437, 'right_ankle_pitch_link'), (0.04658383131027222, 'left_ankle_pitch_link'), (0.22377699613571167, 'right_knee_link')]
+CROSSING 1.265781250000071 [(0.016812480986118317, 'right_ankle_pitch_link'), (0.04658199101686478, 'left_ankle_pitch_link'), (0.22383642196655273, 'right_knee_link')]
+CROSSING 1.265937500000071 [(0.01681394875049591, 'right_ankle_pitch_link'), (0.04658017307519913, 'left_ankle_pitch_link'), (0.2238963097333908, 'right_knee_link')]
+CROSSING 1.266093750000071 [(0.01681530475616455, 'right_ankle_pitch_link'), (0.0465782955288887, 'left_ankle_pitch_link'), (0.22395625710487366, 'right_knee_link')]
+CROSSING 1.2662500000000712 [(0.016817189753055573, 'right_ankle_pitch_link'), (0.046576470136642456, 'left_ankle_pitch_link'), (0.22401663661003113, 'right_knee_link')]
+CROSSING 1.2664062500000712 [(0.016819283366203308, 'right_ankle_pitch_link'), (0.046574778854846954, 'left_ankle_pitch_link'), (0.22407737374305725, 'right_knee_link')]
+CROSSING 1.2665625000000713 [(0.01682172156870365, 'right_ankle_pitch_link'), (0.04657312482595444, 'left_ankle_pitch_link'), (0.2241385281085968, 'right_knee_link')]
+CROSSING 1.2667187500000714 [(0.0168243870139122, 'right_ankle_pitch_link'), (0.046571534126996994, 'left_ankle_pitch_link'), (0.22419986128807068, 'right_knee_link')]
+CROSSING 1.2668750000000715 [(0.016826875507831573, 'right_ankle_pitch_link'), (0.04656955227255821, 'left_ankle_pitch_link'), (0.224261075258255, 'right_knee_link')]
+CROSSING 1.2670312500000716 [(0.016829904168844223, 'right_ankle_pitch_link'), (0.04656749963760376, 'left_ankle_pitch_link'), (0.2243228405714035, 'right_knee_link')]
+CROSSING 1.2671875000000716 [(0.016833292320370674, 'right_ankle_pitch_link'), (0.046566206961870193, 'left_ankle_pitch_link'), (0.22438514232635498, 'right_knee_link')]
+CROSSING 1.2673437500000717 [(0.016836706548929214, 'right_ankle_pitch_link'), (0.04656437039375305, 'left_ankle_pitch_link'), (0.2244473695755005, 'right_knee_link')]
+CROSSING 1.2675000000000718 [(0.01684037782251835, 'right_ankle_pitch_link'), (0.04656270891427994, 'left_ankle_pitch_link'), (0.22450998425483704, 'right_knee_link')]
+CROSSING 1.2676562500000719 [(0.01684434525668621, 'right_ankle_pitch_link'), (0.04656093567609787, 'left_ankle_pitch_link'), (0.22457283735275269, 'right_knee_link')]
+CROSSING 1.267812500000072 [(0.01684892177581787, 'right_ankle_pitch_link'), (0.046559691429138184, 'left_ankle_pitch_link'), (0.22463619709014893, 'right_knee_link')]
+CROSSING 1.267968750000072 [(0.016853250563144684, 'right_ankle_pitch_link'), (0.04655798152089119, 'left_ankle_pitch_link'), (0.224699467420578, 'right_knee_link')]
+CROSSING 1.2681250000000721 [(0.016857970505952835, 'right_ankle_pitch_link'), (0.04655627906322479, 'left_ankle_pitch_link'), (0.22476308047771454, 'right_knee_link')]
+CROSSING 1.2682812500000722 [(0.016862928867340088, 'right_ankle_pitch_link'), (0.04655463621020317, 'left_ankle_pitch_link'), (0.2248271107673645, 'right_knee_link')]
+CROSSING 1.2684375000000723 [(0.016867754980921745, 'right_ankle_pitch_link'), (0.04655291140079498, 'left_ankle_pitch_link'), (0.2248910367488861, 'right_knee_link')]
+CROSSING 1.2685937500000724 [(0.016873106360435486, 'right_ankle_pitch_link'), (0.04655122384428978, 'left_ankle_pitch_link'), (0.22495535016059875, 'right_knee_link')]
+CROSSING 1.2687500000000724 [(0.016878550872206688, 'right_ankle_pitch_link'), (0.046549711376428604, 'left_ankle_pitch_link'), (0.2250199317932129, 'right_knee_link')]
+CROSSING 1.2689062500000725 [(0.016884151846170425, 'right_ankle_pitch_link'), (0.046548061072826385, 'left_ankle_pitch_link'), (0.22508449852466583, 'right_knee_link')]
+CROSSING 1.2690625000000726 [(0.01689024642109871, 'right_ankle_pitch_link'), (0.046546295285224915, 'left_ankle_pitch_link'), (0.2251495122909546, 'right_knee_link')]
+CROSSING 1.2692187500000727 [(0.016896359622478485, 'right_ankle_pitch_link'), (0.04654508829116821, 'left_ankle_pitch_link'), (0.2252148687839508, 'right_knee_link')]
+CROSSING 1.2693750000000728 [(0.016902964562177658, 'right_ankle_pitch_link'), (0.046543486416339874, 'left_ankle_pitch_link'), (0.22528040409088135, 'right_knee_link')]
+CROSSING 1.2695312500000728 [(0.016909291967749596, 'right_ankle_pitch_link'), (0.0465417355298996, 'left_ankle_pitch_link'), (0.22534573078155518, 'right_knee_link')]
+CROSSING 1.269687500000073 [(0.01691623404622078, 'right_ankle_pitch_link'), (0.046540215611457825, 'left_ankle_pitch_link'), (0.2254118025302887, 'right_knee_link')]
+CROSSING 1.269843750000073 [(0.01692301221191883, 'right_ankle_pitch_link'), (0.0465385764837265, 'left_ankle_pitch_link'), (0.22547781467437744, 'right_knee_link')]
+CROSSING 1.270000000000073 [(0.01693033054471016, 'right_ankle_pitch_link'), (0.046537064015865326, 'left_ankle_pitch_link'), (0.22554397583007812, 'right_knee_link')]
+CROSSING 1.2701562500000732 [(0.016937553882598877, 'right_ankle_pitch_link'), (0.046535592526197433, 'left_ankle_pitch_link'), (0.22561046481132507, 'right_knee_link')]
+CROSSING 1.2703125000000732 [(0.016945146024227142, 'right_ankle_pitch_link'), (0.04653413966298103, 'left_ankle_pitch_link'), (0.22567719221115112, 'right_knee_link')]
+CROSSING 1.2704687500000733 [(0.016952797770500183, 'right_ankle_pitch_link'), (0.04653245955705643, 'left_ankle_pitch_link'), (0.2257438451051712, 'right_knee_link')]
+CROSSING 1.2706250000000734 [(0.016960710287094116, 'right_ankle_pitch_link'), (0.046530790627002716, 'left_ankle_pitch_link'), (0.22581073641777039, 'right_knee_link')]
+CROSSING 1.2707812500000735 [(0.01696876250207424, 'right_ankle_pitch_link'), (0.04652939736843109, 'left_ankle_pitch_link'), (0.2258777916431427, 'right_knee_link')]
+CROSSING 1.2709375000000736 [(0.01697695627808571, 'right_ankle_pitch_link'), (0.046527691185474396, 'left_ankle_pitch_link'), (0.22594507038593292, 'right_knee_link')]
+CROSSING 1.2710937500000736 [(0.016985710710287094, 'right_ankle_pitch_link'), (0.04652649536728859, 'left_ankle_pitch_link'), (0.22601278126239777, 'right_knee_link')]
+CROSSING 1.2712500000000737 [(0.01699420064687729, 'right_ankle_pitch_link'), (0.046524789184331894, 'left_ankle_pitch_link'), (0.22608037292957306, 'right_knee_link')]
+CROSSING 1.2714062500000738 [(0.01700304076075554, 'right_ankle_pitch_link'), (0.0465233214199543, 'left_ankle_pitch_link'), (0.22614820301532745, 'right_knee_link')]
+CROSSING 1.2715625000000739 [(0.017011966556310654, 'right_ankle_pitch_link'), (0.046521835029125214, 'left_ankle_pitch_link'), (0.2262161821126938, 'right_knee_link')]
+CROSSING 1.271718750000074 [(0.017021220177412033, 'right_ankle_pitch_link'), (0.04652032256126404, 'left_ankle_pitch_link'), (0.22628436982631683, 'right_knee_link')]
+CROSSING 1.271875000000074 [(0.017030300572514534, 'right_ankle_pitch_link'), (0.04651857167482376, 'left_ankle_pitch_link'), (0.2263525426387787, 'right_knee_link')]
+CROSSING 1.272031250000074 [(0.017040181905031204, 'right_ankle_pitch_link'), (0.046517468988895416, 'left_ankle_pitch_link'), (0.2264212667942047, 'right_knee_link')]
+CROSSING 1.2721875000000742 [(0.017049724236130714, 'right_ankle_pitch_link'), (0.046515755355358124, 'left_ankle_pitch_link'), (0.22648969292640686, 'right_knee_link')]
+CROSSING 1.2723437500000743 [(0.01705940067768097, 'right_ankle_pitch_link'), (0.04651419818401337, 'left_ankle_pitch_link'), (0.2265583872795105, 'right_knee_link')]
+CROSSING 1.2725000000000743 [(0.01706935465335846, 'right_ankle_pitch_link'), (0.046512700617313385, 'left_ankle_pitch_link'), (0.2266271710395813, 'right_knee_link')]
+CROSSING 1.2726562500000744 [(0.017079714685678482, 'right_ankle_pitch_link'), (0.04651110619306564, 'left_ankle_pitch_link'), (0.22669613361358643, 'right_knee_link')]
+CROSSING 1.2728125000000745 [(0.01708994433283806, 'right_ankle_pitch_link'), (0.046509820967912674, 'left_ankle_pitch_link'), (0.22676526010036469, 'right_knee_link')]
+CROSSING 1.2729687500000746 [(0.01710030809044838, 'right_ankle_pitch_link'), (0.046508096158504486, 'left_ankle_pitch_link'), (0.2268345206975937, 'right_knee_link')]
+CROSSING 1.2731250000000747 [(0.01711079478263855, 'right_ankle_pitch_link'), (0.04650665819644928, 'left_ankle_pitch_link'), (0.22690382599830627, 'right_knee_link')]
+CROSSING 1.2732812500000747 [(0.01712147146463394, 'right_ankle_pitch_link'), (0.0465049147605896, 'left_ankle_pitch_link'), (0.22697347402572632, 'right_knee_link')]
+CROSSING 1.2734375000000748 [(0.017132390290498734, 'right_ankle_pitch_link'), (0.04650343209505081, 'left_ankle_pitch_link'), (0.2270430326461792, 'right_knee_link')]
+CROSSING 1.273593750000075 [(0.017143623903393745, 'right_ankle_pitch_link'), (0.04650230333209038, 'left_ankle_pitch_link'), (0.22711282968521118, 'right_knee_link')]
+CROSSING 1.273750000000075 [(0.0171548780053854, 'right_ankle_pitch_link'), (0.04650084674358368, 'left_ankle_pitch_link'), (0.22718249261379242, 'right_knee_link')]
+CROSSING 1.273906250000075 [(0.017166655510663986, 'right_ankle_pitch_link'), (0.04649942368268967, 'left_ankle_pitch_link'), (0.2272525429725647, 'right_knee_link')]
+CROSSING 1.2740625000000751 [(0.017177792266011238, 'right_ankle_pitch_link'), (0.04649769887328148, 'left_ankle_pitch_link'), (0.22732248902320862, 'right_knee_link')]
+CROSSING 1.2742187500000752 [(0.017189133912324905, 'right_ankle_pitch_link'), (0.0464959442615509, 'left_ankle_pitch_link'), (0.22739244997501373, 'right_knee_link')]
+CROSSING 1.2743750000000753 [(0.017201026901602745, 'right_ankle_pitch_link'), (0.04649442434310913, 'left_ankle_pitch_link'), (0.2274627536535263, 'right_knee_link')]
+CROSSING 1.2745312500000754 [(0.01721290312707424, 'right_ankle_pitch_link'), (0.046492915600538254, 'left_ankle_pitch_link'), (0.22753311693668365, 'right_knee_link')]
+CROSSING 1.2746875000000755 [(0.017225010320544243, 'right_ankle_pitch_link'), (0.046491511166095734, 'left_ankle_pitch_link'), (0.2276035100221634, 'right_knee_link')]
+CROSSING 1.2748437500000755 [(0.01723719760775566, 'right_ankle_pitch_link'), (0.0464901365339756, 'left_ankle_pitch_link'), (0.22767400741577148, 'right_knee_link')]
+CROSSING 1.2750000000000756 [(0.017249584197998047, 'right_ankle_pitch_link'), (0.04648857191205025, 'left_ankle_pitch_link'), (0.22774457931518555, 'right_knee_link')]
+CROSSING 1.2751562500000757 [(0.01726214587688446, 'right_ankle_pitch_link'), (0.04648716747760773, 'left_ankle_pitch_link'), (0.22781533002853394, 'right_knee_link')]
+CROSSING 1.2753125000000758 [(0.017274517565965652, 'right_ankle_pitch_link'), (0.046485792845487595, 'left_ankle_pitch_link'), (0.22788599133491516, 'right_knee_link')]
+CROSSING 1.2754687500000759 [(0.01728719100356102, 'right_ankle_pitch_link'), (0.04648415744304657, 'left_ankle_pitch_link'), (0.22795675694942474, 'right_knee_link')]
+CROSSING 1.275625000000076 [(0.01729997992515564, 'right_ankle_pitch_link'), (0.0464826375246048, 'left_ankle_pitch_link'), (0.2280275523662567, 'right_knee_link')]
+CROSSING 1.275781250000076 [(0.017312709242105484, 'right_ankle_pitch_link'), (0.04648105055093765, 'left_ankle_pitch_link'), (0.22809834778308868, 'right_knee_link')]
+CROSSING 1.275937500000076 [(0.017325792461633682, 'right_ankle_pitch_link'), (0.04647981375455856, 'left_ankle_pitch_link'), (0.22816936671733856, 'right_knee_link')]
+CROSSING 1.2760937500000762 [(0.01733892783522606, 'right_ankle_pitch_link'), (0.046478137373924255, 'left_ankle_pitch_link'), (0.22824031114578247, 'right_knee_link')]
+CROSSING 1.2762500000000763 [(0.017352350056171417, 'right_ankle_pitch_link'), (0.046476878225803375, 'left_ankle_pitch_link'), (0.22831153869628906, 'right_knee_link')]
+CROSSING 1.2764062500000763 [(0.01736551895737648, 'right_ankle_pitch_link'), (0.04647517949342728, 'left_ankle_pitch_link'), (0.22838248312473297, 'right_knee_link')]
+CROSSING 1.2765625000000764 [(0.01737864315509796, 'right_ankle_pitch_link'), (0.046473510563373566, 'left_ankle_pitch_link'), (0.2284533977508545, 'right_knee_link')]
+CROSSING 1.2767187500000765 [(0.017392467707395554, 'right_ankle_pitch_link'), (0.0464722141623497, 'left_ankle_pitch_link'), (0.22852474451065063, 'right_knee_link')]
+CROSSING 1.2768750000000766 [(0.017406165599822998, 'right_ankle_pitch_link'), (0.046470627188682556, 'left_ankle_pitch_link'), (0.2285960614681244, 'right_knee_link')]
+CROSSING 1.2770312500000767 [(0.017419837415218353, 'right_ankle_pitch_link'), (0.04646919667720795, 'left_ankle_pitch_link'), (0.22866716980934143, 'right_knee_link')]
+CROSSING 1.2771875000000767 [(0.017433684319257736, 'right_ankle_pitch_link'), (0.046467579901218414, 'left_ankle_pitch_link'), (0.2287384569644928, 'right_knee_link')]
+CROSSING 1.2773437500000768 [(0.017447900027036667, 'right_ankle_pitch_link'), (0.04646623879671097, 'left_ankle_pitch_link'), (0.22880981862545013, 'right_knee_link')]
+CROSSING 1.277500000000077 [(0.017462005838751793, 'right_ankle_pitch_link'), (0.04646478593349457, 'left_ankle_pitch_link'), (0.22888116538524628, 'right_knee_link')]
+CROSSING 1.277656250000077 [(0.017475998029112816, 'right_ankle_pitch_link'), (0.04646310210227966, 'left_ankle_pitch_link'), (0.22895237803459167, 'right_knee_link')]
+CROSSING 1.277812500000077 [(0.017490606755018234, 'right_ankle_pitch_link'), (0.046461693942546844, 'left_ankle_pitch_link'), (0.22902390360832214, 'right_knee_link')]
+CROSSING 1.2779687500000771 [(0.01750488206744194, 'right_ankle_pitch_link'), (0.046460192650556564, 'left_ankle_pitch_link'), (0.22909513115882874, 'right_knee_link')]
+CROSSING 1.2781250000000772 [(0.017519716173410416, 'right_ankle_pitch_link'), (0.04645882546901703, 'left_ankle_pitch_link'), (0.22916677594184875, 'right_knee_link')]
+CROSSING 1.2782812500000773 [(0.017533961683511734, 'right_ankle_pitch_link'), (0.04645713418722153, 'left_ankle_pitch_link'), (0.22923779487609863, 'right_knee_link')]
+CROSSING 1.2784375000000774 [(0.017548713833093643, 'right_ankle_pitch_link'), (0.04645565524697304, 'left_ankle_pitch_link'), (0.22930918633937836, 'right_knee_link')]
+CROSSING 1.2785937500000775 [(0.017563767731189728, 'right_ankle_pitch_link'), (0.046454183757305145, 'left_ankle_pitch_link'), (0.22938069701194763, 'right_knee_link')]
+CROSSING 1.2787500000000775 [(0.01757870800793171, 'right_ankle_pitch_link'), (0.046452734619379044, 'left_ankle_pitch_link'), (0.22945207357406616, 'right_knee_link')]
+CROSSING 1.2789062500000776 [(0.017593644559383392, 'right_ankle_pitch_link'), (0.046450961381196976, 'left_ankle_pitch_link'), (0.22952339053153992, 'right_knee_link')]
+CROSSING 1.2790625000000777 [(0.017608772963285446, 'right_ankle_pitch_link'), (0.04644956439733505, 'left_ankle_pitch_link'), (0.2295946478843689, 'right_knee_link')]
+CROSSING 1.2792187500000778 [(0.017623992636799812, 'right_ankle_pitch_link'), (0.04644809663295746, 'left_ankle_pitch_link'), (0.22966602444648743, 'right_knee_link')]
+CROSSING 1.2793750000000779 [(0.017639294266700745, 'right_ankle_pitch_link'), (0.046446703374385834, 'left_ankle_pitch_link'), (0.22973737120628357, 'right_knee_link')]
+CROSSING 1.279531250000078 [(0.01765488274395466, 'right_ankle_pitch_link'), (0.046445101499557495, 'left_ankle_pitch_link'), (0.22980864346027374, 'right_knee_link')]
+CROSSING 1.279687500000078 [(0.017670199275016785, 'right_ankle_pitch_link'), (0.046443432569503784, 'left_ankle_pitch_link'), (0.22987976670265198, 'right_knee_link')]
+CROSSING 1.279843750000078 [(0.017685849219560623, 'right_ankle_pitch_link'), (0.04644209146499634, 'left_ankle_pitch_link'), (0.22995120286941528, 'right_knee_link')]
+CROSSING 1.2800000000000782 [(0.017701447010040283, 'right_ankle_pitch_link'), (0.04644036293029785, 'left_ankle_pitch_link'), (0.23002228140830994, 'right_knee_link')]
+CROSSING 1.2801562500000783 [(0.017718419432640076, 'right_ankle_pitch_link'), (0.04643844813108444, 'left_ankle_pitch_link'), (0.23009338974952698, 'right_knee_link')]
+CROSSING 1.2803125000000783 [(0.017737288028001785, 'right_ankle_pitch_link'), (0.04643571376800537, 'left_ankle_pitch_link'), (0.23016458749771118, 'right_knee_link')]
+CROSSING 1.2804687500000784 [(0.017757363617420197, 'right_ankle_pitch_link'), (0.04643254354596138, 'left_ankle_pitch_link'), (0.23023545742034912, 'right_knee_link')]
+CROSSING 1.2806250000000785 [(0.017778564244508743, 'right_ankle_pitch_link'), (0.046428926289081573, 'left_ankle_pitch_link'), (0.2303062379360199, 'right_knee_link')]
+CROSSING 1.2807812500000786 [(0.01780063286423683, 'right_ankle_pitch_link'), (0.0464249812066555, 'left_ankle_pitch_link'), (0.23037686944007874, 'right_knee_link')]
+CROSSING 1.2809375000000787 [(0.0178237222135067, 'right_ankle_pitch_link'), (0.04642089828848839, 'left_ankle_pitch_link'), (0.2304474115371704, 'right_knee_link')]
+CROSSING 1.2810937500000787 [(0.017847072333097458, 'right_ankle_pitch_link'), (0.04641661420464516, 'left_ankle_pitch_link'), (0.23051750659942627, 'right_knee_link')]
+CROSSING 1.2812500000000788 [(0.017871398478746414, 'right_ankle_pitch_link'), (0.04641255736351013, 'left_ankle_pitch_link'), (0.23058776557445526, 'right_knee_link')]
+CROSSING 1.281406250000079 [(0.017895882949233055, 'right_ankle_pitch_link'), (0.04640819877386093, 'left_ankle_pitch_link'), (0.23065754771232605, 'right_knee_link')]
+CROSSING 1.281562500000079 [(0.017920803278684616, 'right_ankle_pitch_link'), (0.04640382528305054, 'left_ankle_pitch_link'), (0.23072703182697296, 'right_knee_link')]
+CROSSING 1.281718750000079 [(0.017946206033229828, 'right_ankle_pitch_link'), (0.046399541199207306, 'left_ankle_pitch_link'), (0.23079636693000793, 'right_knee_link')]
+CROSSING 1.2818750000000791 [(0.017971772700548172, 'right_ankle_pitch_link'), (0.046395640820264816, 'left_ankle_pitch_link'), (0.23086529970169067, 'right_knee_link')]
+CROSSING 1.2820312500000792 [(0.017997808754444122, 'right_ankle_pitch_link'), (0.04639202356338501, 'left_ankle_pitch_link'), (0.2309342324733734, 'right_knee_link')]
+CROSSING 1.2821875000000793 [(0.018024535849690437, 'right_ankle_pitch_link'), (0.046388834714889526, 'left_ankle_pitch_link'), (0.2310030460357666, 'right_knee_link')]
+CROSSING 1.2823437500000794 [(0.018050935119390488, 'right_ankle_pitch_link'), (0.0463855005800724, 'left_ankle_pitch_link'), (0.23107129335403442, 'right_knee_link')]
+CROSSING 1.2825000000000795 [(0.01807774044573307, 'right_ankle_pitch_link'), (0.04638233035802841, 'left_ankle_pitch_link'), (0.23113936185836792, 'right_knee_link')]
+CROSSING 1.2826562500000795 [(0.018104955554008484, 'right_ankle_pitch_link'), (0.046379249542951584, 'left_ankle_pitch_link'), (0.23120708763599396, 'right_knee_link')]
+CROSSING 1.2828125000000796 [(0.018132299184799194, 'right_ankle_pitch_link'), (0.04637638479471207, 'left_ankle_pitch_link'), (0.23127490282058716, 'right_knee_link')]
+CROSSING 1.2829687500000797 [(0.018159881234169006, 'right_ankle_pitch_link'), (0.046373479068279266, 'left_ankle_pitch_link'), (0.23134222626686096, 'right_knee_link')]
+CROSSING 1.2831250000000798 [(0.01818770542740822, 'right_ankle_pitch_link'), (0.04637075215578079, 'left_ankle_pitch_link'), (0.2314092516899109, 'right_knee_link')]
+CROSSING 1.2832812500000799 [(0.018215201795101166, 'right_ankle_pitch_link'), (0.04636770114302635, 'left_ankle_pitch_link'), (0.23147574067115784, 'right_knee_link')]
+CROSSING 1.28343750000008 [(0.018243469297885895, 'right_ankle_pitch_link'), (0.04636493697762489, 'left_ankle_pitch_link'), (0.23154228925704956, 'right_knee_link')]
+CROSSING 1.28359375000008 [(0.018271826207637787, 'right_ankle_pitch_link'), (0.04636227339506149, 'left_ankle_pitch_link'), (0.23160871863365173, 'right_knee_link')]
+CROSSING 1.28375000000008 [(0.018299944698810577, 'right_ankle_pitch_link'), (0.046359531581401825, 'left_ankle_pitch_link'), (0.23167438805103302, 'right_knee_link')]
+CROSSING 1.2839062500000802 [(0.01832876354455948, 'right_ankle_pitch_link'), (0.04635709524154663, 'left_ankle_pitch_link'), (0.2317403256893158, 'right_knee_link')]
+CROSSING 1.2840625000000803 [(0.01835736632347107, 'right_ankle_pitch_link'), (0.046354442834854126, 'left_ankle_pitch_link'), (0.23180560767650604, 'right_knee_link')]
+CROSSING 1.2842187500000803 [(0.01838613674044609, 'right_ankle_pitch_link'), (0.04635181277990341, 'left_ankle_pitch_link'), (0.2318705916404724, 'right_knee_link')]
+CROSSING 1.2843750000000804 [(0.018415264785289764, 'right_ankle_pitch_link'), (0.046349357813596725, 'left_ankle_pitch_link'), (0.23193565011024475, 'right_knee_link')]
+CROSSING 1.2845312500000805 [(0.018444236367940903, 'right_ankle_pitch_link'), (0.04634695500135422, 'left_ankle_pitch_link'), (0.23200000822544098, 'right_knee_link')]
+CROSSING 1.2846875000000806 [(0.0184737890958786, 'right_ankle_pitch_link'), (0.04634477198123932, 'left_ankle_pitch_link'), (0.2320646345615387, 'right_knee_link')]
+CROSSING 1.2848437500000807 [(0.018503155559301376, 'right_ankle_pitch_link'), (0.046342529356479645, 'left_ankle_pitch_link'), (0.23212864995002747, 'right_knee_link')]
+CROSSING 1.2850000000000807 [(0.01853269152343273, 'right_ankle_pitch_link'), (0.04634005203843117, 'left_ankle_pitch_link'), (0.23219239711761475, 'right_knee_link')]
+CROSSING 1.2851562500000808 [(0.018562279641628265, 'right_ankle_pitch_link'), (0.046337783336639404, 'left_ankle_pitch_link'), (0.232255756855011, 'right_knee_link')]
+CROSSING 1.285312500000081 [(0.018592339009046555, 'right_ankle_pitch_link'), (0.046335529536008835, 'left_ankle_pitch_link'), (0.23231911659240723, 'right_knee_link')]
+CROSSING 1.285468750000081 [(0.018621813505887985, 'right_ankle_pitch_link'), (0.046333134174346924, 'left_ankle_pitch_link'), (0.23238183557987213, 'right_knee_link')]
+CROSSING 1.285625000000081 [(0.01865195669233799, 'right_ankle_pitch_link'), (0.04633094370365143, 'left_ankle_pitch_link'), (0.2324446141719818, 'right_knee_link')]
+CROSSING 1.2857812500000811 [(0.018681641668081284, 'right_ankle_pitch_link'), (0.046328410506248474, 'left_ankle_pitch_link'), (0.232506662607193, 'right_knee_link')]
+CROSSING 1.2859375000000812 [(0.018711838871240616, 'right_ankle_pitch_link'), (0.04632636159658432, 'left_ankle_pitch_link'), (0.23256871104240417, 'right_knee_link')]
+CROSSING 1.2860937500000813 [(0.018742147833108902, 'right_ankle_pitch_link'), (0.046324171125888824, 'left_ankle_pitch_link'), (0.23263049125671387, 'right_knee_link')]
+CROSSING 1.2862500000000814 [(0.018772132694721222, 'right_ankle_pitch_link'), (0.04632185399532318, 'left_ankle_pitch_link'), (0.2326917052268982, 'right_knee_link')]
+CROSSING 1.2864062500000815 [(0.018802523612976074, 'right_ankle_pitch_link'), (0.046319663524627686, 'left_ankle_pitch_link'), (0.23275282979011536, 'right_knee_link')]
+CROSSING 1.2865625000000815 [(0.018832765519618988, 'right_ankle_pitch_link'), (0.0463174507021904, 'left_ankle_pitch_link'), (0.2328135371208191, 'right_knee_link')]
+CROSSING 1.2867187500000816 [(0.018863268196582794, 'right_ankle_pitch_link'), (0.04631520062685013, 'left_ankle_pitch_link'), (0.23287391662597656, 'right_knee_link')]
+CROSSING 1.2868750000000817 [(0.018893875181674957, 'right_ankle_pitch_link'), (0.046313125640153885, 'left_ankle_pitch_link'), (0.23293426632881165, 'right_knee_link')]
+CROSSING 1.2870312500000818 [(0.018924443051218987, 'right_ankle_pitch_link'), (0.04631113260984421, 'left_ankle_pitch_link'), (0.23299410939216614, 'right_knee_link')]
+CROSSING 1.2871875000000819 [(0.018955055624246597, 'right_ankle_pitch_link'), (0.046309053897857666, 'left_ankle_pitch_link'), (0.23305371403694153, 'right_knee_link')]
+CROSSING 1.287343750000082 [(0.018985800445079803, 'right_ankle_pitch_link'), (0.0463070310652256, 'left_ankle_pitch_link'), (0.23311300575733185, 'right_knee_link')]
+CROSSING 1.287500000000082 [(0.01901640184223652, 'right_ankle_pitch_link'), (0.04630493372678757, 'left_ankle_pitch_link'), (0.23317179083824158, 'right_knee_link')]
+CROSSING 1.287656250000082 [(0.019047141075134277, 'right_ankle_pitch_link'), (0.04630284756422043, 'left_ankle_pitch_link'), (0.23323051631450653, 'right_knee_link')]
+CROSSING 1.2878125000000822 [(0.019078314304351807, 'right_ankle_pitch_link'), (0.046300992369651794, 'left_ankle_pitch_link'), (0.23328891396522522, 'right_knee_link')]
+CROSSING 1.2879687500000823 [(0.019108951091766357, 'right_ankle_pitch_link'), (0.04629869386553764, 'left_ankle_pitch_link'), (0.2333468496799469, 'right_knee_link')]
+CROSSING 1.2881250000000823 [(0.019139861688017845, 'right_ankle_pitch_link'), (0.04629664495587349, 'left_ankle_pitch_link'), (0.23340441286563873, 'right_knee_link')]
+CROSSING 1.2882812500000824 [(0.019170887768268585, 'right_ankle_pitch_link'), (0.04629475623369217, 'left_ankle_pitch_link'), (0.23346182703971863, 'right_knee_link')]
+CROSSING 1.2884375000000825 [(0.019202033057808876, 'right_ankle_pitch_link'), (0.046292781829833984, 'left_ankle_pitch_link'), (0.23351898789405823, 'right_knee_link')]
+CROSSING 1.2885937500000826 [(0.019233133643865585, 'right_ankle_pitch_link'), (0.04629093408584595, 'left_ankle_pitch_link'), (0.2335757613182068, 'right_knee_link')]
+CROSSING 1.2887500000000827 [(0.019264206290245056, 'right_ankle_pitch_link'), (0.046289198100566864, 'left_ankle_pitch_link'), (0.23363229632377625, 'right_knee_link')]
+CROSSING 1.2889062500000827 [(0.01929529197514057, 'right_ankle_pitch_link'), (0.046287231147289276, 'left_ankle_pitch_link'), (0.23368829488754272, 'right_knee_link')]
+CROSSING 1.2890625000000828 [(0.019326502457261086, 'right_ankle_pitch_link'), (0.04628537967801094, 'left_ankle_pitch_link'), (0.23374411463737488, 'right_knee_link')]
+CROSSING 1.289218750000083 [(0.019357550889253616, 'right_ankle_pitch_link'), (0.04628332331776619, 'left_ankle_pitch_link'), (0.2337995022535324, 'right_knee_link')]
+CROSSING 1.289375000000083 [(0.019388701766729355, 'right_ankle_pitch_link'), (0.046281322836875916, 'left_ankle_pitch_link'), (0.2338545024394989, 'right_knee_link')]
+CROSSING 1.289531250000083 [(0.019420087337493896, 'right_ankle_pitch_link'), (0.04627978429198265, 'left_ankle_pitch_link'), (0.23390954732894897, 'right_knee_link')]
+CROSSING 1.2896875000000831 [(0.019451163709163666, 'right_ankle_pitch_link'), (0.04627774655818939, 'left_ankle_pitch_link'), (0.23396387696266174, 'right_knee_link')]
+CROSSING 1.2898437500000832 [(0.01948259398341179, 'right_ankle_pitch_link'), (0.04627599939703941, 'left_ankle_pitch_link'), (0.23401811718940735, 'right_knee_link')]
+CROSSING 1.2900000000000833 [(0.019513782113790512, 'right_ankle_pitch_link'), (0.04627428948879242, 'left_ankle_pitch_link'), (0.23407192528247833, 'right_knee_link')]
+CROSSING 1.2901562500000834 [(0.01954500377178192, 'right_ankle_pitch_link'), (0.04627251997590065, 'left_ankle_pitch_link'), (0.23412546515464783, 'right_knee_link')]
+CROSSING 1.2903125000000835 [(0.019576359540224075, 'right_ankle_pitch_link'), (0.04627077281475067, 'left_ankle_pitch_link'), (0.23417875170707703, 'right_knee_link')]
+CROSSING 1.2904687500000835 [(0.01960797980427742, 'right_ankle_pitch_link'), (0.04626927524805069, 'left_ankle_pitch_link'), (0.23423175513744354, 'right_knee_link')]
+CROSSING 1.2906250000000836 [(0.01963922381401062, 'right_ankle_pitch_link'), (0.046267278492450714, 'left_ankle_pitch_link'), (0.2342841625213623, 'right_knee_link')]
+CROSSING 1.2907812500000837 [(0.01967044174671173, 'right_ankle_pitch_link'), (0.04626552760601044, 'left_ankle_pitch_link'), (0.23433636128902435, 'right_knee_link')]
+CROSSING 1.2909375000000838 [(0.0197020061314106, 'right_ankle_pitch_link'), (0.046263933181762695, 'left_ankle_pitch_link'), (0.23438818752765656, 'right_knee_link')]
+CROSSING 1.2910937500000839 [(0.019733482971787453, 'right_ankle_pitch_link'), (0.04626230150461197, 'left_ankle_pitch_link'), (0.2344399392604828, 'right_knee_link')]
+CROSSING 1.291250000000084 [(0.019764717668294907, 'right_ankle_pitch_link'), (0.04626055434346199, 'left_ankle_pitch_link'), (0.2344909906387329, 'right_knee_link')]
+CROSSING 1.291406250000084 [(0.019796226173639297, 'right_ankle_pitch_link'), (0.04625904560089111, 'left_ankle_pitch_link'), (0.23454195261001587, 'right_knee_link')]
+CROSSING 1.291562500000084 [(0.01982755959033966, 'right_ankle_pitch_link'), (0.04625726118683815, 'left_ankle_pitch_link'), (0.23459243774414062, 'right_knee_link')]
+CROSSING 1.2917187500000842 [(0.019859079271554947, 'right_ankle_pitch_link'), (0.0462556928396225, 'left_ankle_pitch_link'), (0.23464266955852509, 'right_knee_link')]
+CROSSING 1.2918750000000843 [(0.01989048346877098, 'right_ankle_pitch_link'), (0.046254292130470276, 'left_ankle_pitch_link'), (0.23469257354736328, 'right_knee_link')]
+CROSSING 1.2920312500000843 [(0.01992160454392433, 'right_ankle_pitch_link'), (0.0462522953748703, 'left_ankle_pitch_link'), (0.23474186658859253, 'right_knee_link')]
+CROSSING 1.2921875000000844 [(0.019952982664108276, 'right_ankle_pitch_link'), (0.046250760555267334, 'left_ankle_pitch_link'), (0.2347910851240158, 'right_knee_link')]
+CROSSING 1.2923437500000845 [(0.019984282553195953, 'right_ankle_pitch_link'), (0.04624920338392258, 'left_ankle_pitch_link'), (0.23483990132808685, 'right_knee_link')]
+CROSSING 1.449843750000165 [(0.019942548125982285, 'right_ankle_pitch_link'), (0.06632982194423676, 'left_ankle_pitch_link'), (0.1871674656867981, 'right_knee_link')]
+CROSSING 1.4500000000001652 [(0.019872883334755898, 'right_ankle_pitch_link'), (0.06634293496608734, 'left_ankle_pitch_link'), (0.18709537386894226, 'right_knee_link')]
+CROSSING 1.4501562500001652 [(0.019803514704108238, 'right_ankle_pitch_link'), (0.06635614484548569, 'left_ankle_pitch_link'), (0.18702423572540283, 'right_knee_link')]
+CROSSING 1.4503125000001653 [(0.01973421685397625, 'right_ankle_pitch_link'), (0.06636889278888702, 'left_ankle_pitch_link'), (0.18695348501205444, 'right_knee_link')]
+CROSSING 1.4504687500001654 [(0.01966521516442299, 'right_ankle_pitch_link'), (0.06638180464506149, 'left_ankle_pitch_link'), (0.18688340485095978, 'right_knee_link')]
+CROSSING 1.4506250000001655 [(0.01959628239274025, 'right_ankle_pitch_link'), (0.06639406830072403, 'left_ankle_pitch_link'), (0.18681415915489197, 'right_knee_link')]
+CROSSING 1.4507812500001656 [(0.019527751952409744, 'right_ankle_pitch_link'), (0.06640639901161194, 'left_ankle_pitch_link'), (0.18674546480178833, 'right_knee_link')]
+CROSSING 1.4509375000001656 [(0.019458888098597527, 'right_ankle_pitch_link'), (0.06641814112663269, 'left_ankle_pitch_link'), (0.1866772174835205, 'right_knee_link')]
+CROSSING 1.4510937500001657 [(0.019390713423490524, 'right_ankle_pitch_link'), (0.06642977893352509, 'left_ankle_pitch_link'), (0.18660995364189148, 'right_knee_link')]
+CROSSING 1.4512500000001658 [(0.01932237297296524, 'right_ankle_pitch_link'), (0.06644066423177719, 'left_ankle_pitch_link'), (0.18654319643974304, 'right_knee_link')]
+CROSSING 1.4514062500001659 [(0.019254423677921295, 'right_ankle_pitch_link'), (0.06645183265209198, 'left_ankle_pitch_link'), (0.18647721409797668, 'right_knee_link')]
+CROSSING 1.451562500000166 [(0.019186388701200485, 'right_ankle_pitch_link'), (0.06646237522363663, 'left_ankle_pitch_link'), (0.18641191720962524, 'right_knee_link')]
+CROSSING 1.451718750000166 [(0.019118551164865494, 'right_ankle_pitch_link'), (0.06647282093763351, 'left_ankle_pitch_link'), (0.1863470822572708, 'right_knee_link')]
+CROSSING 1.4518750000001661 [(0.019051067531108856, 'right_ankle_pitch_link'), (0.06648313999176025, 'left_ankle_pitch_link'), (0.186283141374588, 'right_knee_link')]
+CROSSING 1.4520312500001662 [(0.018983550369739532, 'right_ankle_pitch_link'), (0.06649307906627655, 'left_ankle_pitch_link'), (0.18621978163719177, 'right_knee_link')]
+CROSSING 1.4521875000001663 [(0.01891644112765789, 'right_ankle_pitch_link'), (0.06650315970182419, 'left_ankle_pitch_link'), (0.18615691363811493, 'right_knee_link')]
+CROSSING 1.4523437500001664 [(0.018849454820156097, 'right_ankle_pitch_link'), (0.06651255488395691, 'left_ankle_pitch_link'), (0.18609516322612762, 'right_knee_link')]
+CROSSING 1.4525000000001664 [(0.018782593309879303, 'right_ankle_pitch_link'), (0.06652186065912247, 'left_ankle_pitch_link'), (0.186033695936203, 'right_knee_link')]
+CROSSING 1.4526562500001665 [(0.018715791404247284, 'right_ankle_pitch_link'), (0.066530741751194, 'left_ankle_pitch_link'), (0.18597307801246643, 'right_knee_link')]
+CROSSING 1.4528125000001666 [(0.018649112433195114, 'right_ankle_pitch_link'), (0.0665394514799118, 'left_ankle_pitch_link'), (0.18591298162937164, 'right_knee_link')]
+CROSSING 1.4529687500001667 [(0.018582716584205627, 'right_ankle_pitch_link'), (0.06654780358076096, 'left_ankle_pitch_link'), (0.18585357069969177, 'right_knee_link')]
+CROSSING 1.4531250000001668 [(0.018516501411795616, 'right_ankle_pitch_link'), (0.0665561705827713, 'left_ankle_pitch_link'), (0.18579509854316711, 'right_knee_link')]
+CROSSING 1.4532812500001668 [(0.01845041662454605, 'right_ankle_pitch_link'), (0.06656452268362045, 'left_ankle_pitch_link'), (0.18573707342147827, 'right_knee_link')]
+CROSSING 1.453437500000167 [(0.018384510651230812, 'right_ankle_pitch_link'), (0.06657218188047409, 'left_ankle_pitch_link'), (0.18567991256713867, 'right_knee_link')]
+CROSSING 1.453593750000167 [(0.018318749964237213, 'right_ankle_pitch_link'), (0.06657972186803818, 'left_ankle_pitch_link'), (0.18562310934066772, 'right_knee_link')]
+CROSSING 1.453750000000167 [(0.018253268674016, 'right_ankle_pitch_link'), (0.06658699363470078, 'left_ankle_pitch_link'), (0.1855674386024475, 'right_knee_link')]
+CROSSING 1.4539062500001672 [(0.018187960609793663, 'right_ankle_pitch_link'), (0.06659391522407532, 'left_ankle_pitch_link'), (0.1855122148990631, 'right_knee_link')]
+CROSSING 1.4540625000001672 [(0.018122736364603043, 'right_ankle_pitch_link'), (0.06660068780183792, 'left_ankle_pitch_link'), (0.18545761704444885, 'right_knee_link')]
+CROSSING 1.4542187500001673 [(0.01805763691663742, 'right_ankle_pitch_link'), (0.06660740822553635, 'left_ankle_pitch_link'), (0.18540392816066742, 'right_knee_link')]
+CROSSING 1.4543750000001674 [(0.017992839217185974, 'right_ankle_pitch_link'), (0.0666138231754303, 'left_ankle_pitch_link'), (0.18535074591636658, 'right_knee_link')]
+CROSSING 1.4545312500001675 [(0.017928149551153183, 'right_ankle_pitch_link'), (0.06662002950906754, 'left_ankle_pitch_link'), (0.18529832363128662, 'right_knee_link')]
+CROSSING 1.4546875000001676 [(0.017863783985376358, 'right_ankle_pitch_link'), (0.06662604212760925, 'left_ankle_pitch_link'), (0.1852467656135559, 'right_knee_link')]
+CROSSING 1.4548437500001676 [(0.017799340188503265, 'right_ankle_pitch_link'), (0.06663194298744202, 'left_ankle_pitch_link'), (0.185195654630661, 'right_knee_link')]
+CROSSING 1.4550000000001677 [(0.017735274508595467, 'right_ankle_pitch_link'), (0.06663712859153748, 'left_ankle_pitch_link'), (0.1851455122232437, 'right_knee_link')]
+CROSSING 1.4551562500001678 [(0.017671119421720505, 'right_ankle_pitch_link'), (0.0666423812508583, 'left_ankle_pitch_link'), (0.1850958615541458, 'right_knee_link')]
+CROSSING 1.4553125000001679 [(0.017607390880584717, 'right_ankle_pitch_link'), (0.06664776057004929, 'left_ankle_pitch_link'), (0.18504676222801208, 'right_knee_link')]
+CROSSING 1.455468750000168 [(0.01754370890557766, 'right_ankle_pitch_link'), (0.06665246933698654, 'left_ankle_pitch_link'), (0.18499873578548431, 'right_knee_link')]
+CROSSING 1.455625000000168 [(0.01748030260205269, 'right_ankle_pitch_link'), (0.06665705144405365, 'left_ankle_pitch_link'), (0.1849513202905655, 'right_knee_link')]
+CROSSING 1.4557812500001681 [(0.017417144030332565, 'right_ankle_pitch_link'), (0.0666617900133133, 'left_ankle_pitch_link'), (0.18490445613861084, 'right_knee_link')]
+CROSSING 1.4559375000001682 [(0.017353873699903488, 'right_ankle_pitch_link'), (0.06666596233844757, 'left_ankle_pitch_link'), (0.18485842645168304, 'right_knee_link')]
+CROSSING 1.4560937500001683 [(0.01729103922843933, 'right_ankle_pitch_link'), (0.06666989624500275, 'left_ankle_pitch_link'), (0.1848130226135254, 'right_knee_link')]
+CROSSING 1.4562500000001684 [(0.01722845248878002, 'right_ankle_pitch_link'), (0.06667405366897583, 'left_ankle_pitch_link'), (0.18476834893226624, 'right_knee_link')]
+CROSSING 1.4564062500001684 [(0.01716562919318676, 'right_ankle_pitch_link'), (0.06667772680521011, 'left_ankle_pitch_link'), (0.18472447991371155, 'right_knee_link')]
+CROSSING 1.4565625000001685 [(0.017103251069784164, 'right_ankle_pitch_link'), (0.066681407392025, 'left_ankle_pitch_link'), (0.1846812516450882, 'right_knee_link')]
+CROSSING 1.4567187500001686 [(0.01704121194779873, 'right_ankle_pitch_link'), (0.066685251891613, 'left_ankle_pitch_link'), (0.18463864922523499, 'right_knee_link')]
+CROSSING 1.4568750000001687 [(0.016978872939944267, 'right_ankle_pitch_link'), (0.06668827682733536, 'left_ankle_pitch_link'), (0.18459683656692505, 'right_knee_link')]
+CROSSING 1.4570312500001688 [(0.01691701076924801, 'right_ankle_pitch_link'), (0.06669159233570099, 'left_ankle_pitch_link'), (0.18455584347248077, 'right_knee_link')]
+CROSSING 1.4571875000001688 [(0.016855280846357346, 'right_ankle_pitch_link'), (0.0666947290301323, 'left_ankle_pitch_link'), (0.18451529741287231, 'right_knee_link')]
+CROSSING 1.457343750000169 [(0.01679372787475586, 'right_ankle_pitch_link'), (0.0666976124048233, 'left_ankle_pitch_link'), (0.18447598814964294, 'right_knee_link')]
+CROSSING 1.457500000000169 [(0.016732214018702507, 'right_ankle_pitch_link'), (0.06670057028532028, 'left_ankle_pitch_link'), (0.18443706631660461, 'right_knee_link')]
+CROSSING 1.457656250000169 [(0.01667114906013012, 'right_ankle_pitch_link'), (0.06670361757278442, 'left_ankle_pitch_link'), (0.18439888954162598, 'right_knee_link')]
+CROSSING 1.4578125000001692 [(0.016610216349363327, 'right_ankle_pitch_link'), (0.06670653820037842, 'left_ankle_pitch_link'), (0.18436148762702942, 'right_knee_link')]
+CROSSING 1.4579687500001692 [(0.016549188643693924, 'right_ankle_pitch_link'), (0.06670891493558884, 'left_ankle_pitch_link'), (0.18432468175888062, 'right_knee_link')]
+CROSSING 1.4581250000001693 [(0.016488540917634964, 'right_ankle_pitch_link'), (0.06671153753995895, 'left_ankle_pitch_link'), (0.18428875505924225, 'right_knee_link')]
+CROSSING 1.4582812500001694 [(0.016428057104349136, 'right_ankle_pitch_link'), (0.06671389937400818, 'left_ankle_pitch_link'), (0.18425330519676208, 'right_knee_link')]
+CROSSING 1.4584375000001695 [(0.0163678340613842, 'right_ankle_pitch_link'), (0.06671620905399323, 'left_ankle_pitch_link'), (0.184219092130661, 'right_knee_link')]
+CROSSING 1.4585937500001696 [(0.016307543963193893, 'right_ankle_pitch_link'), (0.06671804934740067, 'left_ankle_pitch_link'), (0.18418526649475098, 'right_knee_link')]
+CROSSING 1.4587500000001696 [(0.016247648745775223, 'right_ankle_pitch_link'), (0.06672043353319168, 'left_ankle_pitch_link'), (0.18415220081806183, 'right_knee_link')]
+CROSSING 1.4589062500001697 [(0.01618785411119461, 'right_ankle_pitch_link'), (0.06672240048646927, 'left_ankle_pitch_link'), (0.1841195821762085, 'right_knee_link')]
+CROSSING 1.4590625000001698 [(0.016128050163388252, 'right_ankle_pitch_link'), (0.06672409921884537, 'left_ankle_pitch_link'), (0.18408818542957306, 'right_knee_link')]
+CROSSING 1.4592187500001699 [(0.01606857031583786, 'right_ankle_pitch_link'), (0.0667259469628334, 'left_ankle_pitch_link'), (0.1840572953224182, 'right_knee_link')]
+CROSSING 1.45937500000017 [(0.016009274870157242, 'right_ankle_pitch_link'), (0.0667273998260498, 'left_ankle_pitch_link'), (0.1840270757675171, 'right_knee_link')]
+CROSSING 1.45953125000017 [(0.015950627624988556, 'right_ankle_pitch_link'), (0.06672918051481247, 'left_ankle_pitch_link'), (0.1839977204799652, 'right_knee_link')]
+CROSSING 1.4596875000001701 [(0.01589176058769226, 'right_ankle_pitch_link'), (0.06673086434602737, 'left_ankle_pitch_link'), (0.18396899104118347, 'right_knee_link')]
+CROSSING 1.4598437500001702 [(0.01583268493413925, 'right_ankle_pitch_link'), (0.06673186272382736, 'left_ankle_pitch_link'), (0.18394094705581665, 'right_knee_link')]
+CROSSING 1.4600000000001703 [(0.01577436551451683, 'right_ankle_pitch_link'), (0.06673290580511093, 'left_ankle_pitch_link'), (0.183913916349411, 'right_knee_link')]
+[M3-mud] Saved -> /root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/checkfall/eval_mud.json (ok=True, wall=240.07s)

@@ -1,0 +1,46 @@
+{
+  "usd_path": "/root/autodl-tmp/motion_ws/cache/isaac-assets/g1_minimal.usd",
+  "root_z_touch_m": 0.72092,
+  "interface_checks": {
+    "mud_off_vs_mud_on_first_step": {
+      "passed": true,
+      "actual_physics_dt_s": 0.005,
+      "root_z_touch_m": 0.72092,
+      "root_z_submerged_15mm_m": 0.70592,
+      "init_state_off": {
+        "init_left_sole_z_rel_m": -0.015,
+        "init_right_sole_z_rel_m": -0.015,
+        "init_left_depth_m": 0.015,
+        "init_right_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70592
+      },
+      "init_state_on": {
+        "init_left_sole_z_rel_m": -0.015,
+        "init_right_sole_z_rel_m": -0.015,
+        "init_left_depth_m": 0.015,
+        "init_right_depth_m": 0.015,
+        "init_pelvis_z_rel_m": 0.70592
+      },
+      "mud_off_step1_foot_vz_mps": -0.04905,
+      "mud_off_step20_sole_z_rel_m": -0.066502,
+      "mud_on_step1_foot_vz_mps": 0.051384,
+      "mud_on_step1_F_mud_z_L_N": 129.7106,
+      "mud_on_step1_F_mud_z_R_N": 129.7105,
+      "finite": true
+    },
+    "disturbance_merge_and_no_duplicate": {
+      "passed": true,
+      "duplicate_substep_blocked": true,
+      "pelvis_disturbance_preserved_after_apply": true,
+      "pelvis_disturbance_preserved_after_clear": true,
+      "feet_wrench_zero_after_clear": true,
+      "has_external_wrench_kept_true_for_pelvis": true
+    },
+    "partial_reset_isolation": {
+      "passed": true,
+      "env0_untouched": true,
+      "env1_cleared_no_ghost_force": true
+    }
+  },
+  "interface_passed": true
+}

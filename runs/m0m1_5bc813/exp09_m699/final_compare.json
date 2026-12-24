@@ -1,0 +1,128 @@
+{
+  "candidate_dir": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/exp09_m699",
+  "reference_dir": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/muddy_model_CPU_results/E1_E5/E3a_server_loads/exp09_m699",
+  "comparable": true,
+  "reason": "OK",
+  "requested_count": 3,
+  "compared_count": 3,
+  "missing_count": 0,
+  "comparisons": [
+    {
+      "tag": "steady_0.5",
+      "compared": true,
+      "shape_candidate": {
+        "T": 1600,
+        "E": 4
+      },
+      "shape_reference": {
+        "T": 1600,
+        "E": 4
+      },
+      "compared_overlap": {
+        "T": 1600,
+        "E": 4
+      },
+      "meta_checks": {
+        "checkpoint_sha256_match": true,
+        "physics_dt_match": true,
+        "step_dt_match": true,
+        "total_mass_diff_kg": 0.0,
+        "completed_envs_candidate": 4,
+        "completed_envs_reference": 4
+      },
+      "first_substep_max_abs_diff": {
+        "root_pos_w_m": 0.0,
+        "foot_pos_w_m": 1.4528632164001465e-07,
+        "joint_pos_rad": 1.4901161193847656e-08,
+        "action": 0.0
+      },
+      "summary_metrics": {
+        "speed_rmse_definition": "body-frame forward vx_b = (R(root_quat_wxyz)^T @ root_lin_vel_w)_x over all valid physics substeps",
+        "valid_physics_substeps_candidate": 6400,
+        "valid_physics_substeps_reference": 6400,
+        "speed_rmse_candidate_mps": 0.112382,
+        "speed_rmse_reference_mps": 0.112701,
+        "max_foot_fz_candidate_N": 1643.209,
+        "max_foot_fz_reference_N": 1526.945
+      }
+    },
+    {
+      "tag": "steady_1",
+      "compared": true,
+      "shape_candidate": {
+        "T": 1600,
+        "E": 4
+      },
+      "shape_reference": {
+        "T": 1600,
+        "E": 4
+      },
+      "compared_overlap": {
+        "T": 1600,
+        "E": 4
+      },
+      "meta_checks": {
+        "checkpoint_sha256_match": true,
+        "physics_dt_match": true,
+        "step_dt_match": true,
+        "total_mass_diff_kg": 0.0,
+        "completed_envs_candidate": 4,
+        "completed_envs_reference": 4
+      },
+      "first_substep_max_abs_diff": {
+        "root_pos_w_m": 5.960464477539063e-08,
+        "foot_pos_w_m": 2.384185791015625e-07,
+        "joint_pos_rad": 1.1920928955078125e-07,
+        "action": 0.0
+      },
+      "summary_metrics": {
+        "speed_rmse_definition": "body-frame forward vx_b = (R(root_quat_wxyz)^T @ root_lin_vel_w)_x over all valid physics substeps",
+        "valid_physics_substeps_candidate": 6400,
+        "valid_physics_substeps_reference": 6400,
+        "speed_rmse_candidate_mps": 0.193537,
+        "speed_rmse_reference_mps": 0.194623,
+        "max_foot_fz_candidate_N": 1396.297,
+        "max_foot_fz_reference_N": 1367.425
+      }
+    },
+    {
+      "tag": "steady_2",
+      "compared": true,
+      "shape_candidate": {
+        "T": 1600,
+        "E": 4
+      },
+      "shape_reference": {
+        "T": 1600,
+        "E": 4
+      },
+      "compared_overlap": {
+        "T": 1600,
+        "E": 4
+      },
+      "meta_checks": {
+        "checkpoint_sha256_match": true,
+        "physics_dt_match": true,
+        "step_dt_match": true,
+        "total_mass_diff_kg": 0.0,
+        "completed_envs_candidate": 4,
+        "completed_envs_reference": 4
+      },
+      "first_substep_max_abs_diff": {
+        "root_pos_w_m": 5.960464477539063e-08,
+        "foot_pos_w_m": 1.1920928955078125e-07,
+        "joint_pos_rad": 2.7939677238464355e-09,
+        "action": 0.0
+      },
+      "summary_metrics": {
+        "speed_rmse_definition": "body-frame forward vx_b = (R(root_quat_wxyz)^T @ root_lin_vel_w)_x over all valid physics substeps",
+        "valid_physics_substeps_candidate": 6400,
+        "valid_physics_substeps_reference": 6400,
+        "speed_rmse_candidate_mps": 0.479184,
+        "speed_rmse_reference_mps": 0.479193,
+        "max_foot_fz_candidate_N": 1520.375,
+        "max_foot_fz_reference_N": 1439.171
+      }
+    }
+  ]
+}

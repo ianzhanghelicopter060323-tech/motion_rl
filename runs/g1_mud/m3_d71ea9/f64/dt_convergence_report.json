@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-12-24T12:49:35.405759+00:00",
+  "thresholds": {
+    "max_sinkage_diff_mm": 1.0,
+    "max_impulse_rel_diff": 0.02,
+    "max_peak_rel_diff": 0.05,
+    "max_final_pelvis_z_diff_mm": 2.0,
+    "max_last_0p2s_std_N": 40.0
+  },
+  "num_series": 2,
+  "series_summary": [
+    {
+      "label": "diag_raw_d4a_float64_dt0.3125ms",
+      "path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/f64/runs/diag_raw_d4a_float64_dt0.3125ms.npz",
+      "dt_ms": 0.3125,
+      "num_steps": 1280,
+      "duration_s": 0.4,
+      "peak_F_N": 358.2572,
+      "min_F_N": 0.0,
+      "impulse_Ns": 125.527531,
+      "max_sinkage_mm": 15.3055,
+      "final_pelvis_z_m": 0.700201,
+      "last_0p2s_std_N": 8.026,
+      "dt_quantization_max_err_s": 0.0
+    },
+    {
+      "label": "diag_raw_d4a_float64_dt0.15625ms",
+      "path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/f64/runs/diag_raw_d4a_float64_dt0.15625ms.npz",
+      "dt_ms": 0.15625,
+      "num_steps": 2560,
+      "duration_s": 0.4,
+      "peak_F_N": 356.0513,
+      "min_F_N": 0.0,
+      "impulse_Ns": 125.508532,
+      "max_sinkage_mm": 15.9354,
+      "final_pelvis_z_m": 0.699635,
+      "last_0p2s_std_N": 8.0726,
+      "dt_quantization_max_err_s": 0.0
+    }
+  ],
+  "candidate_evaluations": [
+    {
+      "candidate_dt_ms": 0.3125,
+      "evaluable": false,
+      "converged": false,
+      "reason": "Fewer than 2 finer reference timesteps available"
+    },
+    {
+      "candidate_dt_ms": 0.15625,
+      "evaluable": false,
+      "converged": false,
+      "reason": "Fewer than 2 finer reference timesteps available"
+    }
+  ],
+  "converged_candidates_ms": [],
+  "overall_converged": false,
+  "recommended_dt_ms": null,
+  "worker_runs": [
+    {
+      "tag": "raw_d4a_float64_dt0.3125ms",
+      "mode": "raw_d4a",
+      "mud_dtype": "float64",
+      "requested_dt_s": 0.0003125,
+      "actual_physics_dt_s": 0.0003125,
+      "control_dt_s": 0.02,
+      "decimation": 64,
+      "total_substeps": 1280,
+      "wall_time_s": 20.3115,
+      "ms_per_substep": 15.8684,
+      "max_joint_pos_err_rad": 0.166809,
+      "solver_pos_iters": null,
+      "solver_vel_iters": null,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "npz_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/f64/runs/diag_raw_d4a_float64_dt0.3125ms.npz"
+    },
+    {
+      "tag": "raw_d4a_float64_dt0.15625ms",
+      "mode": "raw_d4a",
+      "mud_dtype": "float64",
+      "requested_dt_s": 0.00015625,
+      "actual_physics_dt_s": 0.00015625,
+      "control_dt_s": 0.02,
+      "decimation": 128,
+      "total_substeps": 2560,
+      "wall_time_s": 36.6072,
+      "ms_per_substep": 14.2997,
+      "max_joint_pos_err_rad": 0.16581,
+      "solver_pos_iters": null,
+      "solver_vel_iters": null,
+      "init_state": {
+        "init_left_min_patch_z_rel_m": 1e-06,
+        "init_right_min_patch_z_rel_m": 1e-06,
+        "init_min_patch_z_rel_m": 1e-06,
+        "init_left_max_depth_m": 0.0,
+        "init_right_max_depth_m": 0.0,
+        "init_max_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.721321
+      },
+      "npz_path": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/g1_mud/m3_d71ea9/f64/runs/diag_raw_d4a_float64_dt0.15625ms.npz"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "timestamp_utc": "2026-12-24T13:06:10.390635+00:00",
+  "ground_mode": "mud",
+  "ok": true,
+  "checkpoint": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt",
+  "checkpoint_sha256": "059fd60cb5aec9ad51f8690175df09723a552b844edd9ca3bd4e572016b79dc5",
+  "speed_cmd_mps": 1.0,
+  "duration_s": 0.4,
+  "num_envs": 1,
+  "seed": 42,
+  "device": "cuda:0",
+  "requested_physics_dt_s": 7.8125e-05,
+  "actual_physics_dt_s": 7.8125e-05,
+  "step_dt_s": 0.02,
+  "decimation": 256,
+  "water_content_pct": 25,
+  "viscous_mode": "raw_d4a",
+  "mud_dtype": "float32",
+  "terrain_removed": true,
+  "disabled_ground_colliders": 0,
+  "wall_time_s": 156.489,
+  "num_substeps_recorded": 5120,
+  "num_control_steps_recorded": 20,
+  "contact_mapping_spec": {
+    "mapped_from_mud_contact_tracker": [
+      "data.current_contact_time[:, foot_sensor_ids] <- MudContactTimeTracker.current_contact_time (positive_support)",
+      "data.last_contact_time[:, foot_sensor_ids] <- MudContactTimeTracker.last_contact_time",
+      "data.current_air_time[:, foot_sensor_ids] <- MudContactTimeTracker.current_air_time",
+      "data.last_air_time[:, foot_sensor_ids] <- MudContactTimeTracker.last_air_time",
+      "compute_first_contact(dt)[:, foot_sensor_ids] <- MudContactTimeTracker.compute_first_contact(dt)",
+      "cfg.rewards.feet_slide (when present in mud mode) <- replaced with positive-support mud feet_slide term without altering ContactSensor.net_forces_w_history"
+    ],
+    "preserved_from_legacy_contact_sensor": [
+      "All non-foot body indices across current_contact_time, last_contact_time, current_air_time, last_air_time, compute_first_contact (self-collision preserved)",
+      "data.net_forces_w and data.net_forces_w_history (unmodified raw PhysX sensor readings, also logged as orig_sensor_foot_force_w in substeps.npz)",
+      "body_names, cfg, and all other sensor attributes delegated transparently"
+    ],
+    "unused_or_not_overridden": [
+      "Rigid ground plane is removed at creation time (cfg.scene.terrain = None) in mud mode; virtual mud support does not populate PhysX net_forces_w.",
+      "Non-foot fall detection against the virtual mud surface is evaluated separately via NonFootFallDetector (not injected into net_forces_w)."
+    ]
+  },
+  "metrics": {
+    "finite": true,
+    "nonfinite_fields": [],
+    "command_match_ok": true,
+    "command_vx_max_err_mps": 0.0,
+    "full_steps_ok": true,
+    "expected_full_substeps": 5120,
+    "num_envs": 1,
+    "completed_envs": 1,
+    "fallen_envs": 0,
+    "completion_rate": 1.0,
+    "fall_times_s": [],
+    "fall_reasons": [],
+    "valid_substeps_per_env": [
+      5120
+    ],
+    "valid_duration_per_env_s": [
+      0.4
+    ],
+    "post_fall_tail_substeps_total": 0,
+    "post_fall_after_auto_reset_substeps": 0,
+    "vx_rmse_body_mps": 0.877284,
+    "mean_abs_vy_body_mps": 0.057803,
+    "max_lateral_drift_m": 0.021127,
+    "max_center_sinkage_mm": 10.6332,
+    "max_deepest_patch_sinkage_mm": 36.4365,
+    "total_negative_impulse_Ns": 0.0,
+    "foot_torque_measured": true,
+    "max_foot_torque_norm_Nm": 21.742,
+    "orig_sensor_foot_force_max_norm_N": 0.0,
+    "mean_positive_support_slip_mps": 0.02616,
+    "max_positive_support_slip_mps": 0.632014,
+    "submerged_fraction": 0.916406,
+    "positive_support_fraction": 0.916406,
+    "suction_only_fraction": 0.0
+  }
+}

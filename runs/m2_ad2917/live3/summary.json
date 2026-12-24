@@ -1,0 +1,14 @@
+{
+  "False": {
+    "immersed_foot_samples": 632,
+    "support_foot_samples": 632,
+    "suction_only_foot_samples": 0,
+    "fall_steps": 0
+  },
+  "True": {
+    "immersed_foot_samples": 632,
+    "support_foot_samples": 632,
+    "suction_only_foot_samples": 0,
+    "fall_steps": 0
+  }
+}

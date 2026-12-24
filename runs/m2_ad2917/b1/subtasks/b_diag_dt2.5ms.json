@@ -1,0 +1,60 @@
+{
+  "runs": {
+    "raw_d4a_dt2.5ms": {
+      "viscous_mode": "raw_d4a",
+      "use_viscous_implicit_06kg": false,
+      "requested_dt_s": 0.0025,
+      "actual_physics_dt_s": 0.0025,
+      "control_dt_s": 0.02,
+      "decimation": 8,
+      "total_substeps": 160,
+      "init_state": {
+        "init_left_sole_z_rel_m": 0.0,
+        "init_right_sole_z_rel_m": 0.0,
+        "init_left_depth_m": 0.0,
+        "init_right_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.72092
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/b1/subtasks/diag_raw_d4a_dt2.5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 716.6268,
+      "min_F_mud_z_total_N": -272.5273,
+      "impulse_F_mud_z_total_Ns": 124.503438,
+      "max_sinkage_m": 0.006584,
+      "final_pelvis_z_rel_m": 0.701763,
+      "oscillation": {
+        "sign_flips": 110,
+        "diff_rms": 404.8289
+      }
+    },
+    "implicit_06kg_dt2.5ms": {
+      "viscous_mode": "implicit_06kg",
+      "use_viscous_implicit_06kg": true,
+      "requested_dt_s": 0.0025,
+      "actual_physics_dt_s": 0.0025,
+      "control_dt_s": 0.02,
+      "decimation": 8,
+      "total_substeps": 160,
+      "init_state": {
+        "init_left_sole_z_rel_m": 0.0,
+        "init_right_sole_z_rel_m": 0.0,
+        "init_left_depth_m": 0.0,
+        "init_right_depth_m": 0.0,
+        "init_pelvis_z_rel_m": 0.72092
+      },
+      "series_npz": "/root/autodl-tmp/motion_ws/repos/m0m1-5bc813/runs/m2_ad2917/b1/subtasks/diag_implicit_06kg_dt2.5ms.npz",
+      "finite": true,
+      "first_nonfinite_step": null,
+      "peak_F_mud_z_total_N": 410.7289,
+      "min_F_mud_z_total_N": 9.6281,
+      "impulse_F_mud_z_total_Ns": 125.664056,
+      "max_sinkage_m": 0.025962,
+      "final_pelvis_z_rel_m": 0.698082,
+      "oscillation": {
+        "sign_flips": 137,
+        "diff_rms": 23.3971
+      }
+    }
+  }
+}
