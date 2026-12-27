@@ -1,0 +1,16 @@
+test_discrete_momentum_closure_b_and_c (test_m35_abce.TestM35ABCE.test_discrete_momentum_closure_b_and_c)
+Verify step-applied force/torque closes discrete linear & angular momentum to machine precision. ... ok
+test_exp_a_parity_with_batched_dual_foot_raw_d4a (test_m35_abce.TestM35ABCE.test_exp_a_parity_with_batched_dual_foot_raw_d4a) ... ok
+test_exp_c_flat_degeneracy_matches_exp_b_g1_mass (test_m35_abce.TestM35ABCE.test_exp_c_flat_degeneracy_matches_exp_b_g1_mass) ... ok
+test_exp_c_mirror_symmetry_exact (test_m35_abce.TestM35ABCE.test_exp_c_mirror_symmetry_exact) ... ok
+test_gate_rejects_skipped_dt_level_and_invalid_reference (test_m35_abce.TestM35ABCE.test_gate_rejects_skipped_dt_level_and_invalid_reference) ... ok
+test_patch_jacobian_finite_difference_and_signs (test_m35_abce.TestM35ABCE.test_patch_jacobian_finite_difference_and_signs) ... ok
+test_piecewise_linear_negative_integral_exact (test_m35_abce.TestM35ABCE.test_piecewise_linear_negative_integral_exact) ... ok
+test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable (test_m35_abce.TestM35ABCE.test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable) ... ok
+test_sole_patch_offsets_symmetry_and_area (test_m35_abce.TestM35ABCE.test_sole_patch_offsets_symmetry_and_area) ... ok
+test_strict_json_serialization_for_diverged_run (test_m35_abce.TestM35ABCE.test_strict_json_serialization_for_diverged_run) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.495s
+
+OK

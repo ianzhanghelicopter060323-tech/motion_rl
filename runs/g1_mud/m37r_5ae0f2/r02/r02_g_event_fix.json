@@ -1,0 +1,152 @@
+[
+  {
+    "method": "EX",
+    "dt_ms": 5.0,
+    "event_passed": false,
+    "event_reason": "fall_at_0.7300s",
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 2955.179017175189,
+    "p3_pk": 0.0
+  },
+  {
+    "method": "EX",
+    "dt_ms": 1.25,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 2503.7436562923176,
+    "p3_pk": 1120.2230247881032
+  },
+  {
+    "method": "EX",
+    "dt_ms": 0.625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1909.4458202579185,
+    "p3_pk": 1073.2370250140102
+  },
+  {
+    "method": "EX",
+    "dt_ms": 0.15625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1965.3780740638838,
+    "p3_pk": 1091.5991691491977
+  },
+  {
+    "method": "EX",
+    "dt_ms": 0.0390625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1937.1775454182357,
+    "p3_pk": 1093.7510585607092
+  },
+  {
+    "method": "EQ06",
+    "dt_ms": 5.0,
+    "event_passed": false,
+    "event_reason": "no_complete_pullout_airborne_reentry",
+    "airborne_zero_F": false,
+    "history_released": false,
+    "p1_pk": 643.6678810820617,
+    "p3_pk": 0.0
+  },
+  {
+    "method": "EQ06",
+    "dt_ms": 1.25,
+    "event_passed": false,
+    "event_reason": "no_complete_pullout_airborne_reentry",
+    "airborne_zero_F": false,
+    "history_released": false,
+    "p1_pk": 603.2856083286028,
+    "p3_pk": 0.0
+  },
+  {
+    "method": "EQ06",
+    "dt_ms": 0.625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 829.859520717708,
+    "p3_pk": 1295.5051831453584
+  },
+  {
+    "method": "EQ06",
+    "dt_ms": 0.15625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1529.3978753117349,
+    "p3_pk": 1558.298018760922
+  },
+  {
+    "method": "EQ06",
+    "dt_ms": 0.0390625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1843.9501168512386,
+    "p3_pk": 1311.1782222219608
+  },
+  {
+    "method": "WB",
+    "dt_ms": 5.0,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1098.8257678611426,
+    "p3_pk": 828.8090857943207
+  },
+  {
+    "method": "WB",
+    "dt_ms": 1.25,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1398.589351241918,
+    "p3_pk": 988.7865118482976
+  },
+  {
+    "method": "WB",
+    "dt_ms": 0.625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1719.904969501747,
+    "p3_pk": 993.90585092173
+  },
+  {
+    "method": "WB",
+    "dt_ms": 0.15625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1877.959450721477,
+    "p3_pk": 1074.5852966382922
+  },
+  {
+    "method": "WB",
+    "dt_ms": 0.0390625,
+    "event_passed": true,
+    "event_reason": null,
+    "airborne_zero_F": true,
+    "history_released": true,
+    "p1_pk": 1941.2722460452949,
+    "p3_pk": 1085.9075830541317
+  }
+]

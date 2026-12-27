@@ -1,0 +1,67 @@
+=== TIMESTAMP ===
+2026-12-25T15:52:29.943050+08:00
+=== GIT STATUS (rc=0) ===
+?? runs/g1_mud/cpu_feasibility/
+?? runs/g1_mud/m35_ace25f/
+?? runs/g1_mud/m36_d4e62b/
+?? runs/g1_mud/m37_7e5062/
+?? src/mud_CPU_env/
+=== GIT HEAD (rc=0) ===
+df7855f70ddb6e096bb82936ce17d8bec2e337c1
+=== 42-ITEM BASELINE SHA256 CHECK (rc=0) ===
+src/mud_CPU_env/M36_README.md: OK
+src/mud_CPU_env/m36_experiments.py: OK
+src/mud_CPU_env/m36_mujoco_extract.py: OK
+src/mud_CPU_env/m36_solver.py: OK
+src/mud_CPU_env/run_m36.py: OK
+src/mud_CPU_env/tests/test_m36_whole_body.py: OK
+src/muddy_model_CPU_test/mud_model_v1.sha256: OK
+runs/g1_mud/m3_d71ea9/mud_final/control_steps.npz: OK
+runs/g1_mud/m3_d71ea9/mud_final/substeps.npz: OK
+runs/g1_mud/cpu_feasibility/feedback.py: OK
+runs/g1_mud/cpu_feasibility/geometry.py: OK
+runs/g1_mud/cpu_feasibility/prescribed.py: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_minimal_mud_noground.xml: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_minimal_rigid.xml: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_mjcf_meta.json: OK
+runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt: OK
+src/mud_CPU_env/README.md: OK
+src/mud_CPU_env/__init__.py: OK
+src/mud_CPU_env/exp_a_prescribed.py: OK
+src/mud_CPU_env/exp_b_1dof.py: OK
+src/mud_CPU_env/exp_c_3dof.py: OK
+src/mud_CPU_env/exp_d_mujoco.py: OK
+src/mud_CPU_env/exp_e_compare.py: OK
+src/mud_CPU_env/metrics.py: OK
+src/mud_CPU_env/run_m35_abce.py: OK
+src/mud_CPU_env/run_m35_d.py: OK
+src/mud_CPU_env/tests/test_m35_abce.py: OK
+src/mud_CPU_env/tests/test_m35_d.py: OK
+src/muddy_model_CPU_test/core.py: OK
+src/muddy_model_CPU_test/params.py: OK
+src/muddy_model_CPU_test/e3b_bearing/free_sinkage_bench.py: OK
+src/muddy_model_CPU_test/two_checks_7a45/foot_3dof_bench.py: OK
+src/muddy_model_CPU_test/e4_mujoco/mud_coupling.py: OK
+src/mud_GPU_env/params.py: OK
+src/mud_GPU_env/batched_foot.py: OK
+src/mud_GPU_env/batched_d4a.py: OK
+src/muddy_model_CPU_test/e4_mujoco/policy_replay.py: OK
+runs/g1_mud/m35_ace25f/d_review/d1_d2_metrics.csv: OK
+runs/g1_mud/m35_ace25f/d_review/d1_d2_gates.csv: OK
+runs/g1_mud/m35_ace25f/d_review/d0_summary.csv: OK
+runs/g1_mud/m35_ace25f/d_review/m35_d_summary.json: OK
+runs/g1_mud/m36_d4e62b/review/m36_summary.json: OK
+=== M3.7 OUTPUTS SHA256 (rc=0) ===
+795ba3342bfa6320679a8000d954a5218fb6cfca8b4a4db46e24689328ecdb14  runs/g1_mud/m37_7e5062/r01/m37_all_gates.csv
+6864e3628dcbd7c259d2f7c4e93c34031316238f29ca8e08d04f1c62d665965d  runs/g1_mud/m37_7e5062/r01/m37_all_runs.csv
+a94f03f0174b4d54728538caf114520c1b99c11ddf7cbf7df1e8412dc6eb5aab  runs/g1_mud/m37_7e5062/r01/m37_summary.json
+9d634f3e88d2ba867ed4fc50da487dc3133864154d75b556ae412dfa551644a6  runs/g1_mud/m37_7e5062/r01/plots/fig1_dt_convergence.svg
+2a5263ad36f2288ca4657ffdfb30bd0e43beb6261e424c51f683452b1e424c79  runs/g1_mud/m37_7e5062/r01/plots/fig2_representative_timeseries.svg
+36118107e90888619f38649de68fac8430d6ea9fd902c3ee03797bbc3ae49530  runs/g1_mud/m37_7e5062/r01/plots/fig3_pred_vs_actual.svg
+9032395aa91d6ed336ee5d9d0cd6d2cf60f1a3935189ff58d1ba76402af98834  src/mud_CPU_env/M37_README.md
+b3f358aaf58687535ccd0cda6dad70cf1eb3f4c17c29c091d51aee1122c4e571  src/mud_CPU_env/m37_coupling.py
+dfd5ec18bf740954be847dff626c74d5f4e8518338667cc49701472ddb2f48b0  src/mud_CPU_env/m37_experiments.py
+91d6c96b2322f45f5706609af2227d7dc27ae0420dea151505f99af4df009582  src/mud_CPU_env/m37_gates.py
+699c63087f688843a136a0c94afde38ebbdc81f605d71bb9729e61a52f424d54  src/mud_CPU_env/m37_plots.py
+b0d03e1dec3615c94b0d1dbf1bb6b0a40714576b1bad6682767560ca40d510d1  src/mud_CPU_env/run_m37.py
+e7a6b47510bb845644eb30a49c0f1a552efa4ef8bdfacd6d6ec202feb59ba473  src/mud_CPU_env/tests/test_m37_closed_loop.py

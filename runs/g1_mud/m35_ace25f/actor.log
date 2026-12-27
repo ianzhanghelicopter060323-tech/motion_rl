@@ -1,0 +1,5 @@
+bodies,joints,actuators,mass 45 38 37 32.238926698
+map errors []
+max act diff (108, 61) 4.57763671875e-05 2.384185791015625e-07 3.251556983374797e-07
+init history 0.0 0.0
+init joints diff 0.09200000762939453

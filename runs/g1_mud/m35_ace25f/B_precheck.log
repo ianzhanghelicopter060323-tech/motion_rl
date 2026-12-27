@@ -1,0 +1,28 @@
+0.6 sem 5.0 depth/peak/I_trap/I_applied/hc/m [ 12.5584  354.51598  50.85963  50.51684  19.39205] True
+0.6 sem 2.5 depth/peak/I_trap/I_applied/hc/m [ 12.45364 352.37474  50.67471  50.51636   9.69603] True
+0.6 sem 1.25 depth/peak/I_trap/I_applied/hc/m [ 12.40092 351.30689  50.59401  50.51614   4.84801] True
+0.6 sem 0.625 depth/peak/I_trap/I_applied/hc/m [ 12.3748  350.76823  50.55476  50.51603   2.42401] True
+0.6 sem 0.3125 depth/peak/I_trap/I_applied/hc/m [ 12.36168 350.49602  50.53529  50.51597   1.212  ] True
+0.6 sem 0.15625 depth/peak/I_trap/I_applied/hc/m [ 12.35514 350.35981  50.5256   50.51595   0.606  ] True
+0.6 sem 0.078125 depth/peak/I_trap/I_applied/hc/m [1.235187e+01 3.502918e+02 5.052076e+01 5.051594e+01 3.030000e-01] True
+0.6 exp 5.0 depth/peak/I_trap/I_applied/hc/m [     nan      nan      nan      nan 19.39205] False
+0.6 exp 2.5 depth/peak/I_trap/I_applied/hc/m [    nan     nan     nan     nan 9.69603] False
+0.6 exp 1.25 depth/peak/I_trap/I_applied/hc/m [    nan     nan     nan     nan 4.84801] False
+0.6 exp 0.625 depth/peak/I_trap/I_applied/hc/m [    nan     nan     nan     nan 2.42401] False
+0.6 exp 0.3125 depth/peak/I_trap/I_applied/hc/m [ 12.34864 350.22639  50.51589  50.51591   1.212  ] True
+0.6 exp 0.15625 depth/peak/I_trap/I_applied/hc/m [ 12.34862 350.22522  50.51591  50.51591   0.606  ] True
+0.6 exp 0.078125 depth/peak/I_trap/I_applied/hc/m [1.234861e+01 3.502245e+02 5.051591e+01 5.051592e+01 3.030000e-01] True
+32.23893 sem 5.0 depth/peak/I_trap/I_applied/hc/m [ 12.94265 359.11433  52.1797   51.77467   0.36091] True
+32.23893 sem 2.5 depth/peak/I_trap/I_applied/hc/m [1.2859100e+01 3.5776066e+02 5.1924120e+01 5.1727140e+01 1.8045000e-01] True
+32.23893 sem 1.25 depth/peak/I_trap/I_applied/hc/m [1.2817870e+01 3.5710489e+02 5.1801460e+01 5.1704240e+01 9.0230000e-02] True
+32.23893 sem 0.625 depth/peak/I_trap/I_applied/hc/m [1.2797020e+01 3.5677482e+02 5.1741100e+01 5.1692810e+01 4.5110000e-02] True
+32.23893 sem 0.3125 depth/peak/I_trap/I_applied/hc/m [1.2786550e+01 3.5661073e+02 5.1710970e+01 5.1686910e+01 2.2560000e-02] True
+32.23893 sem 0.15625 depth/peak/I_trap/I_applied/hc/m [1.2781330e+01 3.5652923e+02 5.1696060e+01 5.1684050e+01 1.1280000e-02] True
+32.23893 sem 0.078125 depth/peak/I_trap/I_applied/hc/m [1.2778720e+01 3.5648845e+02 5.1688620e+01 5.1682620e+01 5.6400000e-03] True
+32.23893 exp 5.0 depth/peak/I_trap/I_applied/hc/m [ 12.83654 358.77088  51.59284  51.62977   0.36091] True
+32.23893 exp 2.5 depth/peak/I_trap/I_applied/hc/m [1.2806600e+01 3.5756605e+02 5.1635730e+01 5.1655660e+01 1.8045000e-01] True
+32.23893 exp 1.25 depth/peak/I_trap/I_applied/hc/m [1.2791780e+01 3.5701851e+02 5.1658390e+01 5.1668700e+01 9.0230000e-02] True
+32.23893 exp 0.625 depth/peak/I_trap/I_applied/hc/m [1.2784020e+01 3.5673439e+02 5.1669840e+01 5.1675080e+01 4.5110000e-02] True
+32.23893 exp 0.3125 depth/peak/I_trap/I_applied/hc/m [1.2780060e+01 3.5659016e+02 5.1675420e+01 5.1678060e+01 2.2560000e-02] True
+32.23893 exp 0.15625 depth/peak/I_trap/I_applied/hc/m [1.2778090e+01 3.5651912e+02 5.1678300e+01 5.1679630e+01 1.1280000e-02] True
+32.23893 exp 0.078125 depth/peak/I_trap/I_applied/hc/m [1.2777100e+01 3.5648344e+02 5.1679750e+01 5.1680410e+01 5.6400000e-03] True

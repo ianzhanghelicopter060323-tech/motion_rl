@@ -1,0 +1,122 @@
+{
+  "gpu_name": "NVIDIA T600 Laptop GPU",
+  "torch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "n_cases": 192,
+  "cond_A_range": [
+    4516.13617663806,
+    418295.588202527
+  ],
+  "cuda_accuracy_vs_cpu_fp64": {
+    "cuda_float32_direct43": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 5.982706973350904e-06,
+      "w25_v1_err_max": 7.119799823485096e-06,
+      "w25_f_err_max_N": 0.000291819961944384,
+      "w25_true_res_max": 3.9629202926307325e-08,
+      "all_cond_v1_err_max": 0.00031805833685338847,
+      "all_cond_f_err_max_N": 0.18048566129141363,
+      "all_cond_true_res_max": 3.9629202926307325e-08
+    },
+    "cuda_float32_woodbury16": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 1.4573766130565602e-06,
+      "w25_v1_err_max": 1.7910056437919764e-06,
+      "w25_f_err_max_N": 0.00016633652461450765,
+      "w25_true_res_max": 7.29757685547383e-09,
+      "all_cond_v1_err_max": 6.988786739992037e-06,
+      "all_cond_f_err_max_N": 0.2072507583886818,
+      "all_cond_true_res_max": 1.5514177623420947e-08
+    },
+    "cuda_float32_foot6d": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 2.058865961709344e-05,
+      "w25_v1_err_max": 2.176320684332822e-05,
+      "w25_f_err_max_N": 0.00020142854179994174,
+      "w25_true_res_max": 7.233666309002016e-09,
+      "all_cond_v1_err_max": 7.747855701278894e-05,
+      "all_cond_f_err_max_N": 0.18741451627249717,
+      "all_cond_true_res_max": 3.743850920520745e-08
+    },
+    "cuda_float64_direct43": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 9.702655345833476e-15,
+      "w25_v1_err_max": 1.0880185641326534e-14,
+      "w25_f_err_max_N": 5.684341886080801e-13,
+      "w25_true_res_max": 9.033679634641583e-17,
+      "all_cond_v1_err_max": 1.2942980021080075e-12,
+      "all_cond_f_err_max_N": 6.459686119342223e-10,
+      "all_cond_true_res_max": 1.3374203935004397e-16
+    },
+    "cuda_float64_woodbury16": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 9.635348074965577e-15,
+      "w25_v1_err_max": 1.5765166949677223e-14,
+      "w25_f_err_max_N": 5.684341886080801e-13,
+      "w25_true_res_max": 8.785736220525349e-17,
+      "all_cond_v1_err_max": 1.4628298572461063e-12,
+      "all_cond_f_err_max_N": 5.167066774447449e-10,
+      "all_cond_true_res_max": 1.132107887123171e-16
+    },
+    "cuda_float64_foot6d": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 1.0048906151638447e-14,
+      "w25_v1_err_max": 1.5765166949677223e-14,
+      "w25_f_err_max_N": 6.821210263296962e-13,
+      "w25_true_res_max": 8.781617531834675e-17,
+      "all_cond_v1_err_max": 1.4619416788264061e-12,
+      "all_cond_f_err_max_N": 6.534719432238489e-10,
+      "all_cond_true_res_max": 1.1321078715584146e-16
+    }
+  },
+  "cuda_anomaly_isolation": {
+    "cuda_float32_direct43": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float32_woodbury16": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float32_foot6d": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_direct43": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_woodbury16": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_foot6d": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    }
+  }
+}

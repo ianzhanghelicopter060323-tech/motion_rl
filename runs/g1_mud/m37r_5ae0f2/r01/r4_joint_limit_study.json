@@ -1,0 +1,286 @@
+{
+  "case_id": "R4_G_WB_0p625ms_joint_limit_study",
+  "dt_ms": 0.625,
+  "duration_s": 0.8,
+  "n_steps": 1280,
+  "n_constrained_steps": 117,
+  "n_unconstrained_steps": 1163,
+  "n_steps_visc_err_gt_0p01N": 35,
+  "n_steps_visc_err_gt_0p01N_with_cstr": 35,
+  "constrained_visc_err_max_N": 1.3928566550067387,
+  "constrained_visc_err_p95_N": 1.3652327020487471,
+  "unconstrained_visc_err_max_N": 2.5495548129583767e-05,
+  "unconstrained_visc_err_p95_N": 1.2491566455707915e-05,
+  "controlled_comparisons": [
+    {
+      "label": "top_1_error",
+      "step": 1262,
+      "t_start_s": 0.7887500000000001,
+      "active_limit_joint_ids": [
+        5
+      ],
+      "active_limit_joint_names": [
+        "left_ankle_pitch_joint"
+      ],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 0.0419692196027083,
+        "visc_force_mismatch_max_N": 1.3928566550067387,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 8.069116574471735e-06,
+        "nefc_real": 1,
+        "nefc_pred": 1,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.8654348657567869
+          }
+        ],
+        "constraints_pred": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.0
+          }
+        ]
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 4.660897029440392e-08,
+        "visc_force_mismatch_max_N": 2.7997373202026665e-06,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 8.069116574471735e-06,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 497495.4775064087
+    },
+    {
+      "label": "top_2_error",
+      "step": 1260,
+      "t_start_s": 0.7875,
+      "active_limit_joint_ids": [
+        5
+      ],
+      "active_limit_joint_names": [
+        "left_ankle_pitch_joint"
+      ],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 0.04186978543437414,
+        "visc_force_mismatch_max_N": 1.3897403475756533,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 8.759238656619317e-06,
+        "nefc_real": 1,
+        "nefc_pred": 1,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.863380355282441
+          }
+        ],
+        "constraints_pred": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.0
+          }
+        ]
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 5.022909208007853e-08,
+        "visc_force_mismatch_max_N": 3.0259765595452848e-06,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 8.759238656619317e-06,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 459270.03075810027
+    },
+    {
+      "label": "top_3_error",
+      "step": 1264,
+      "t_start_s": 0.79,
+      "active_limit_joint_ids": [
+        5
+      ],
+      "active_limit_joint_names": [
+        "left_ankle_pitch_joint"
+      ],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 0.041703860403443926,
+        "visc_force_mismatch_max_N": 1.3838605032588234,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 7.32300523509366e-06,
+        "nefc_real": 1,
+        "nefc_pred": 1,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.8599668505252925
+          }
+        ],
+        "constraints_pred": [
+          {
+            "type_id": 3,
+            "type_name": "mjCNSTR_LIMIT_JOINT",
+            "obj_id": 5,
+            "obj_name": "left_ankle_pitch_joint",
+            "efc_force": 0.0
+          }
+        ]
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 4.2611125072866685e-08,
+        "visc_force_mismatch_max_N": 2.552002397848696e-06,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 7.32300523509366e-06,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 542264.5779742994
+    },
+    {
+      "label": "unconstrained_ctrl_120",
+      "step": 120,
+      "t_start_s": 0.075,
+      "active_limit_joint_ids": [],
+      "active_limit_joint_names": [],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 1.0264935895731853e-07,
+        "visc_force_mismatch_max_N": 4.704529985133377e-06,
+        "pc_iters_used": 6,
+        "pc_tan_residual_N": 2.4373354762019517e-05,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 1.0264935895731853e-07,
+        "visc_force_mismatch_max_N": 4.704529985133377e-06,
+        "pc_iters_used": 6,
+        "pc_tan_residual_N": 2.4373354762019517e-05,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 1.0
+    },
+    {
+      "label": "unconstrained_ctrl_900",
+      "step": 900,
+      "t_start_s": 0.5625,
+      "active_limit_joint_ids": [],
+      "active_limit_joint_names": [],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 4.4696025991441957e-08,
+        "visc_force_mismatch_max_N": 9.572425270221174e-07,
+        "pc_iters_used": 6,
+        "pc_tan_residual_N": 8.07167147698351e-06,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 4.4696025991441957e-08,
+        "visc_force_mismatch_max_N": 9.572425270221174e-07,
+        "pc_iters_used": 6,
+        "pc_tan_residual_N": 8.07167147698351e-06,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 1.0
+    },
+    {
+      "label": "unconstrained_ctrl_1200",
+      "step": 1200,
+      "t_start_s": 0.75,
+      "active_limit_joint_ids": [],
+      "active_limit_joint_names": [],
+      "disabled_in_clone_b_ids": [
+        5
+      ],
+      "clone_a_limits_on": {
+        "v_pred_err_max": 1.307962906871296e-07,
+        "visc_force_mismatch_max_N": 3.5094746380082142e-06,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 2.5094305367900915e-05,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "clone_b_limits_off": {
+        "v_pred_err_max": 1.307962906871296e-07,
+        "visc_force_mismatch_max_N": 3.5094746380082142e-06,
+        "pc_iters_used": 5,
+        "pc_tan_residual_N": 2.5094305367900915e-05,
+        "nefc_real": 0,
+        "nefc_pred": 0,
+        "ncon_real": 0,
+        "actuator_saturated_count": 0,
+        "constraints_real": [],
+        "constraints_pred": []
+      },
+      "visc_err_drop_ratio": 1.0
+    }
+  ]
+}

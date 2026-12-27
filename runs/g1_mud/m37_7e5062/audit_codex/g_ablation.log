@@ -1,0 +1,3 @@
+tan True iters 10 nonconv 0 RMS 0.20061968738630623 max 1.3928566550067387 worst_t 0.7887500000000001 reentry True
+tan True iters 50 nonconv 0 RMS 0.20061968738630623 max 1.3928566550067387 worst_t 0.7887500000000001 reentry True
+tan False iters 10 nonconv 0 RMS 1.4834179174043555e-09 max 3.7776658246002626e-08 worst_t 0.0625 reentry True

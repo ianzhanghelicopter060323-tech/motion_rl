@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" style="background:#ffffff;font-family:Arial,sans-serif">
+<text x="320.0" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Part B (B_static_dual): Peak Error vs CPU Cost</text>
+<rect x="75" y="42" width="490" height="283" fill="#fafafa" stroke="#ccc"/>
+<line x1="75" y1="325.0" x2="565" y2="325.0" stroke="#e5e5e5"/>
+<text x="67" y="329.0" text-anchor="end" font-size="10" fill="#444">0.0049</text>
+<line x1="75.0" y1="42" x2="75.0" y2="325" stroke="#e5e5e5"/>
+<text x="75.0" y="341" text-anchor="middle" font-size="10" fill="#444">0.159</text>
+<line x1="75" y1="254.2" x2="565" y2="254.2" stroke="#e5e5e5"/>
+<text x="67" y="258.2" text-anchor="end" font-size="10" fill="#444">0.065</text>
+<line x1="197.5" y1="42" x2="197.5" y2="325" stroke="#e5e5e5"/>
+<text x="197.5" y="341" text-anchor="middle" font-size="10" fill="#444">0.598</text>
+<line x1="75" y1="183.5" x2="565" y2="183.5" stroke="#e5e5e5"/>
+<text x="67" y="187.5" text-anchor="end" font-size="10" fill="#444">0.863</text>
+<line x1="320.0" y1="42" x2="320.0" y2="325" stroke="#e5e5e5"/>
+<text x="320.0" y="341" text-anchor="middle" font-size="10" fill="#444">2.24</text>
+<line x1="75" y1="112.8" x2="565" y2="112.8" stroke="#e5e5e5"/>
+<text x="67" y="116.8" text-anchor="end" font-size="10" fill="#444">11.4</text>
+<line x1="442.5" y1="42" x2="442.5" y2="325" stroke="#e5e5e5"/>
+<text x="442.5" y="341" text-anchor="middle" font-size="10" fill="#444">8.43</text>
+<line x1="75" y1="42.0" x2="565" y2="42.0" stroke="#e5e5e5"/>
+<text x="67" y="46.0" text-anchor="end" font-size="10" fill="#444">152</text>
+<line x1="565.0" y1="42" x2="565.0" y2="325" stroke="#e5e5e5"/>
+<text x="565.0" y="341" text-anchor="middle" font-size="10" fill="#444">31.6</text>
+<text x="320.0" y="368" text-anchor="middle" font-size="12" fill="#222">CPU Cost (wall s / sim s)</text>
+<text x="18" y="183.5" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 18 183.5)">Peak Force Rel. Error (%)</text>
+<line x1="75" y1="135.4" x2="565" y2="135.4" stroke="#333" stroke-dasharray="5,4" stroke-width="1.3"/>
+<text x="561" y="131.4" text-anchor="end" font-size="10" fill="#333">5% gate</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="101.2,61.5 155.0,95.4 217.5,84.7 285.1,130.6 349.1,230.7 414.2,158.2 476.3,277.4 538.8,305.5"/>
+<circle cx="101.2" cy="61.5" r="3.2" fill="#d62728"/>
+<circle cx="155.0" cy="95.4" r="3.2" fill="#d62728"/>
+<circle cx="217.5" cy="84.7" r="3.2" fill="#d62728"/>
+<circle cx="285.1" cy="130.6" r="3.2" fill="#d62728"/>
+<circle cx="349.1" cy="230.7" r="3.2" fill="#d62728"/>
+<circle cx="414.2" cy="158.2" r="3.2" fill="#d62728"/>
+<circle cx="476.3" cy="277.4" r="3.2" fill="#d62728"/>
+<circle cx="538.8" cy="305.5" r="3.2" fill="#d62728"/>
+<line x1="577" y1="54" x2="595" y2="54" stroke="#d62728" stroke-width="2.5"/>
+<text x="601" y="58" font-size="10.5" fill="#222">EX</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="208.5,95.2 282.8,85.5 335.4,88.7 387.7,100.5 428.1,121.9 491.2,144.2"/>
+<circle cx="208.5" cy="95.2" r="3.2" fill="#1f77b4"/>
+<circle cx="282.8" cy="85.5" r="3.2" fill="#1f77b4"/>
+<circle cx="335.4" cy="88.7" r="3.2" fill="#1f77b4"/>
+<circle cx="387.7" cy="100.5" r="3.2" fill="#1f77b4"/>
+<circle cx="428.1" cy="121.9" r="3.2" fill="#1f77b4"/>
+<circle cx="491.2" cy="144.2" r="3.2" fill="#1f77b4"/>
+<line x1="577" y1="72" x2="595" y2="72" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="601" y="76" font-size="10.5" fill="#222">WB</text>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="182.3,111.4 238.3,108.9 294.5,128.0 349.0,125.7 402.8,136.5 471.4,158.1"/>
+<circle cx="182.3" cy="111.4" r="3.2" fill="#ff7f0e"/>
+<circle cx="238.3" cy="108.9" r="3.2" fill="#ff7f0e"/>
+<circle cx="294.5" cy="128.0" r="3.2" fill="#ff7f0e"/>
+<circle cx="349.0" cy="125.7" r="3.2" fill="#ff7f0e"/>
+<circle cx="402.8" cy="136.5" r="3.2" fill="#ff7f0e"/>
+<circle cx="471.4" cy="158.1" r="3.2" fill="#ff7f0e"/>
+<line x1="577" y1="90" x2="595" y2="90" stroke="#ff7f0e" stroke-width="2.5"/>
+<text x="601" y="94" font-size="10.5" fill="#222">WB_CN</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="250.3,101.2 304.7,93.3 358.6,101.4 406.1,140.4 467.0,157.5 534.0,188.6"/>
+<circle cx="250.3" cy="101.2" r="3.2" fill="#2ca02c"/>
+<circle cx="304.7" cy="93.3" r="3.2" fill="#2ca02c"/>
+<circle cx="358.6" cy="101.4" r="3.2" fill="#2ca02c"/>
+<circle cx="406.1" cy="140.4" r="3.2" fill="#2ca02c"/>
+<circle cx="467.0" cy="157.5" r="3.2" fill="#2ca02c"/>
+<circle cx="534.0" cy="188.6" r="3.2" fill="#2ca02c"/>
+<line x1="577" y1="108" x2="595" y2="108" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="601" y="112" font-size="10.5" fill="#222">WB_TRBDF2</text>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="224.2,105.6 279.1,126.1 335.5,149.4 376.9,142.7 425.0,144.8 485.2,144.2"/>
+<circle cx="224.2" cy="105.6" r="3.2" fill="#9467bd"/>
+<circle cx="279.1" cy="126.1" r="3.2" fill="#9467bd"/>
+<circle cx="335.5" cy="149.4" r="3.2" fill="#9467bd"/>
+<circle cx="376.9" cy="142.7" r="3.2" fill="#9467bd"/>
+<circle cx="425.0" cy="144.8" r="3.2" fill="#9467bd"/>
+<circle cx="485.2" cy="144.2" r="3.2" fill="#9467bd"/>
+<line x1="577" y1="126" x2="595" y2="126" stroke="#9467bd" stroke-width="2.5"/>
+<text x="601" y="130" font-size="10.5" fill="#222">WB_ADAPT</text>
+</svg>

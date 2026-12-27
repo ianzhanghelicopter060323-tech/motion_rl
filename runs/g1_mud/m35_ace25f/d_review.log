@@ -1,0 +1,5 @@
+Saved M3.5 Phase D results to runs/g1_mud/m35_ace25f/d_review
+  Policy 20-step replay max err: 3.576e-07 (pass<1e-4=True)
+  D1 target/gain invariance diffs: qref=0.0e+00, kp=0.0e+00, kd=0.0e+00
+  D1_fixed_action_mud  | pass_4gates=[0.625, 0.3125] | pass_5gates(with_std)=[0.625, 0.3125]
+  D2_closed_loop_mud   | pass_4gates=[0.625, 0.3125] | pass_5gates(with_std)=[0.625, 0.3125]

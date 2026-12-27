@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+<rect width="1100" height="480" fill="#ffffff"/>
+<text x="550.0" y="26" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#111">M3.7-R Fig 2: R3 Tangential Iteration (10 vs 50) &amp; R4 Same-State Joint-Limit Proof</text>
+<rect x="70.0" y="70.0" width="450.0" height="340.0" fill="#fafafa" stroke="#ccc"/>
+<text x="295.0" y="62.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#222">R3 (Exp F): Peak Force 10 vs 50 PC Iters (O(h) lag != iter error)</text>
+<line x1="70.0" y1="410.0" x2="520.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="414.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">440</text>
+<line x1="70.0" y1="325.0" x2="520.0" y2="325.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="329.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">495</text>
+<line x1="70.0" y1="240.0" x2="520.0" y2="240.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="244.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">550</text>
+<line x1="70.0" y1="155.0" x2="520.0" y2="155.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="159.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">605</text>
+<line x1="70.0" y1="70.0" x2="520.0" y2="70.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="74.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">660</text>
+<line x1="70.0" y1="70.0" x2="70.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="70.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.5</text>
+<line x1="182.5" y1="70.0" x2="182.5" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="182.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.931</text>
+<line x1="295.0" y1="70.0" x2="295.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="295.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">1.73</text>
+<line x1="407.5" y1="70.0" x2="407.5" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="407.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">3.22</text>
+<line x1="520.0" y1="70.0" x2="520.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="520.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">6</text>
+<text x="295.0" y="440.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#333">dt (ms, log scale)</text>
+<text x="28.0" y="240.0" text-anchor="middle" transform="rotate(-90 28.0 240.0)" font-family="Arial,sans-serif" font-size="11" fill="#333">Peak Force (N)</text>
+<line x1="70.0" y1="351.3" x2="520.0" y2="351.3" stroke="#d62728" stroke-width="1.5" stroke-dasharray="5,3"/>
+<text x="516.0" y="347.3" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#d62728">EX 0.039ms ref (~478 N)</text>
+<clipPath id="clip_70_70"><rect x="70.0" y="70.0" width="450.0" height="340.0"/></clipPath>
+<g clip-path="url(#clip_70_70)">
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="110.4,360.5 235.9,342.1 361.5,217.2 487.0,136.3"/>
+<circle cx="110.4" cy="360.5" r="3" fill="#1f77b4"/>
+<circle cx="235.9" cy="342.1" r="3" fill="#1f77b4"/>
+<circle cx="361.5" cy="217.2" r="3" fill="#1f77b4"/>
+<circle cx="487.0" cy="136.3" r="3" fill="#1f77b4"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" stroke-dasharray="4,3" points="110.4,360.5 235.9,342.1 361.5,217.2 487.0,136.2"/>
+<circle cx="110.4" cy="360.5" r="3" fill="#2ca02c"/>
+<circle cx="235.9" cy="342.1" r="3" fill="#2ca02c"/>
+<circle cx="361.5" cy="217.2" r="3" fill="#2ca02c"/>
+<circle cx="487.0" cy="136.2" r="3" fill="#2ca02c"/>
+</g>
+<line x1="80.0" y1="81.0" x2="98.0" y2="81.0" stroke="#1f77b4" stroke-width="2"/>
+<text x="103.0" y="84.0" font-family="Arial,sans-serif" font-size="10" fill="#222">WB max_pc_iters=10 (58/91 nonconv @5/2.5ms)</text>
+<line x1="80.0" y1="95.0" x2="98.0" y2="95.0" stroke="#2ca02c" stroke-width="2" stroke-dasharray="4,3"/>
+<text x="103.0" y="98.0" font-family="Arial,sans-serif" font-size="10" fill="#222">WB max_pc_iters=50 (0 nonconv)</text>
+<rect x="600.0" y="70.0" width="450.0" height="340.0" fill="#fafafa" stroke="#ccc"/>
+<text x="825.0" y="62.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#222">R4 (Exp G 0.625ms): Same-State Joint-Limit ON vs OFF</text>
+<line x1="600.0" y1="367.5" x2="1050.0" y2="367.5" stroke="#e8e8e8"/>
+<text x="594.0" y="371.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1e-6</text>
+<line x1="600.0" y1="282.5" x2="1050.0" y2="282.5" stroke="#e8e8e8"/>
+<text x="594.0" y="286.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1e-4</text>
+<line x1="600.0" y1="197.5" x2="1050.0" y2="197.5" stroke="#e8e8e8"/>
+<text x="594.0" y="201.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1e-2</text>
+<line x1="600.0" y1="112.5" x2="1050.0" y2="112.5" stroke="#e8e8e8"/>
+<text x="594.0" y="116.5" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1e0</text>
+<text x="558.0" y="240.0" text-anchor="middle" transform="rotate(-90 558.0 240.0)" font-family="Arial,sans-serif" font-size="11" fill="#333">Max Viscous Mismatch (N, log10)</text>
+<rect x="613.5" y="106.4" width="22.0" height="303.6" fill="#d62728"/>
+<rect x="639.5" y="348.5" width="22.0" height="61.5" fill="#2ca02c"/>
+<text x="637.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s1262</text>
+<rect x="688.5" y="106.4" width="22.0" height="303.6" fill="#d62728"/>
+<rect x="714.5" y="347.1" width="22.0" height="62.9" fill="#2ca02c"/>
+<text x="712.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s1260</text>
+<rect x="763.5" y="106.5" width="22.0" height="303.5" fill="#d62728"/>
+<rect x="789.5" y="350.2" width="22.0" height="59.8" fill="#2ca02c"/>
+<text x="787.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s1264</text>
+<rect x="838.5" y="338.9" width="22.0" height="71.1" fill="#d62728"/>
+<rect x="864.5" y="338.9" width="22.0" height="71.1" fill="#2ca02c"/>
+<text x="862.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s120</text>
+<rect x="913.5" y="368.3" width="22.0" height="41.7" fill="#d62728"/>
+<rect x="939.5" y="368.3" width="22.0" height="41.7" fill="#2ca02c"/>
+<text x="937.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s900</text>
+<rect x="988.5" y="344.3" width="22.0" height="65.7" fill="#d62728"/>
+<rect x="1014.5" y="344.3" width="22.0" height="65.7" fill="#2ca02c"/>
+<text x="1012.5" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#333">s1200</text>
+<rect x="612.0" y="80.0" width="12" height="10" fill="#d62728"/><text x="628.0" y="89.0" font-family="Arial,sans-serif" font-size="10" fill="#222">Clone A: Limit ON</text>
+<rect x="740.0" y="80.0" width="12" height="10" fill="#2ca02c"/><text x="756.0" y="89.0" font-family="Arial,sans-serif" font-size="10" fill="#222">Clone B: Limit OFF (same state)</text>
+</svg>

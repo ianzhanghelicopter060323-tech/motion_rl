@@ -1,0 +1,74 @@
+?? runs/g1_mud/cpu_feasibility/
+?? runs/g1_mud/m35_ace25f/
+?? runs/g1_mud/m36_d4e62b/
+?? runs/g1_mud/m37_7e5062/
+?? src/mud_CPU_env/
+605dc5970263058d4111b7f067d96a48c344f8ab4914f1827d631989f1a8a44e  /home/ian/whisper_ws/handoff/docs/snapshot_motion-rl-m37-20261225-152858-7e5062/inputs.sha256
+src/mud_CPU_env/M36_README.md: OK
+src/mud_CPU_env/m36_experiments.py: OK
+src/mud_CPU_env/m36_mujoco_extract.py: OK
+src/mud_CPU_env/m36_solver.py: OK
+src/mud_CPU_env/run_m36.py: OK
+src/mud_CPU_env/tests/test_m36_whole_body.py: OK
+src/muddy_model_CPU_test/mud_model_v1.sha256: OK
+runs/g1_mud/m3_d71ea9/mud_final/control_steps.npz: OK
+runs/g1_mud/m3_d71ea9/mud_final/substeps.npz: OK
+runs/g1_mud/cpu_feasibility/feedback.py: OK
+runs/g1_mud/cpu_feasibility/geometry.py: OK
+runs/g1_mud/cpu_feasibility/prescribed.py: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_minimal_mud_noground.xml: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_minimal_rigid.xml: OK
+src/muddy_model_CPU_test/e4_mujoco/generated/g1_mjcf_meta.json: OK
+runs/archive/g1/09-g1-joint-motion/seed42_20261213-025230/model_699.pt: OK
+src/mud_CPU_env/README.md: OK
+src/mud_CPU_env/__init__.py: OK
+src/mud_CPU_env/exp_a_prescribed.py: OK
+src/mud_CPU_env/exp_b_1dof.py: OK
+src/mud_CPU_env/exp_c_3dof.py: OK
+src/mud_CPU_env/exp_d_mujoco.py: OK
+src/mud_CPU_env/exp_e_compare.py: OK
+src/mud_CPU_env/metrics.py: OK
+src/mud_CPU_env/run_m35_abce.py: OK
+src/mud_CPU_env/run_m35_d.py: OK
+src/mud_CPU_env/tests/test_m35_abce.py: OK
+src/mud_CPU_env/tests/test_m35_d.py: OK
+src/muddy_model_CPU_test/core.py: OK
+src/muddy_model_CPU_test/params.py: OK
+src/muddy_model_CPU_test/e3b_bearing/free_sinkage_bench.py: OK
+src/muddy_model_CPU_test/two_checks_7a45/foot_3dof_bench.py: OK
+src/muddy_model_CPU_test/e4_mujoco/mud_coupling.py: OK
+src/mud_GPU_env/params.py: OK
+src/mud_GPU_env/batched_foot.py: OK
+src/mud_GPU_env/batched_d4a.py: OK
+src/muddy_model_CPU_test/e4_mujoco/policy_replay.py: OK
+runs/g1_mud/m35_ace25f/d_review/d1_d2_metrics.csv: OK
+runs/g1_mud/m35_ace25f/d_review/d1_d2_gates.csv: OK
+runs/g1_mud/m35_ace25f/d_review/d0_summary.csv: OK
+runs/g1_mud/m35_ace25f/d_review/m35_d_summary.json: OK
+runs/g1_mud/m36_d4e62b/review/m36_summary.json: OK
+test_discrete_momentum_closure_b_and_c (test_m35_abce.TestM35ABCE.test_discrete_momentum_closure_b_and_c)
+Verify step-applied force/torque closes discrete linear & angular momentum to machine precision. ... ok
+test_exp_a_parity_with_batched_dual_foot_raw_d4a (test_m35_abce.TestM35ABCE.test_exp_a_parity_with_batched_dual_foot_raw_d4a) ... ok
+test_exp_c_flat_degeneracy_matches_exp_b_g1_mass (test_m35_abce.TestM35ABCE.test_exp_c_flat_degeneracy_matches_exp_b_g1_mass) ... ok
+test_exp_c_mirror_symmetry_exact (test_m35_abce.TestM35ABCE.test_exp_c_mirror_symmetry_exact) ... ok
+test_gate_rejects_skipped_dt_level_and_invalid_reference (test_m35_abce.TestM35ABCE.test_gate_rejects_skipped_dt_level_and_invalid_reference) ... ok
+test_patch_jacobian_finite_difference_and_signs (test_m35_abce.TestM35ABCE.test_patch_jacobian_finite_difference_and_signs) ... ok
+test_piecewise_linear_negative_integral_exact (test_m35_abce.TestM35ABCE.test_piecewise_linear_negative_integral_exact) ... ok
+test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable (test_m35_abce.TestM35ABCE.test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable) ... ok
+test_sole_patch_offsets_symmetry_and_area (test_m35_abce.TestM35ABCE.test_sole_patch_offsets_symmetry_and_area) ... ok
+test_strict_json_serialization_for_diverged_run (test_m35_abce.TestM35ABCE.test_strict_json_serialization_for_diverged_run) ... ok
+test_d0_gravity_impulse_closure (test_m35_d.TestM35PhaseD.test_d0_gravity_impulse_closure) ... ok
+test_first_20ms_co_trajectory_and_d1_target_invariance (test_m35_d.TestM35PhaseD.test_first_20ms_co_trajectory_and_d1_target_invariance) ... ok
+test_xml_audit_and_policy_replay_parity (test_m35_d.TestM35PhaseD.test_xml_audit_and_policy_replay_parity) ... ok
+test_a_analytic_backward_euler_and_zero_damping (test_m36_whole_body.TestM36WholeBodySolver.test_a_analytic_backward_euler_and_zero_damping) ... ok
+test_b_m35_c_independent_parity (test_m36_whole_body.TestM36WholeBodySolver.test_b_m35_c_independent_parity) ... ok
+test_c_d_e_f_g1_mujoco_whole_body (test_m36_whole_body.TestM36WholeBodySolver.test_c_d_e_f_g1_mujoco_whole_body) ... ok
+test_e_single_dt_without_5ms_returns_none_fields (test_m36_whole_body.TestM36WholeBodySolver.test_e_single_dt_without_5ms_returns_none_fields) ... ok
+test_f_counterexample_external_work_can_increase_ke (test_m36_whole_body.TestM36WholeBodySolver.test_f_counterexample_external_work_can_increase_ke) ... ok
+test_f_invalid_inputs_strictly_rejected (test_m36_whole_body.TestM36WholeBodySolver.test_f_invalid_inputs_strictly_rejected) ... ok
+test_f_mujoco_extractor_invalid_inputs_rejected (test_m36_whole_body.TestM36WholeBodySolver.test_f_mujoco_extractor_invalid_inputs_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.991s
+
+OK

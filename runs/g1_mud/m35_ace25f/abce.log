@@ -1,0 +1,6 @@
+Saved M3.5 A/B/C/E results to runs/g1_mud/m35_ace25f/abce
+  b_g1_mass            | exp_pass=5.0 ms (invalid=[]) | semi_imp_pass=5.0 ms (invalid=[])
+  b_small_mass_stress  | exp_pass=0.3125 ms (invalid=[5.0, 2.5, 1.25, 0.625]) | semi_imp_pass=5.0 ms (invalid=[])
+  c_flat_degeneracy    | exp_pass=5.0 ms (invalid=[]) | semi_imp_pass=5.0 ms (invalid=[])
+  c_eccentric_pos      | exp_pass=2.5 ms (invalid=[]) | semi_imp_pass=5.0 ms (invalid=[])
+  c_eccentric_mirror   | exp_pass=2.5 ms (invalid=[]) | semi_imp_pass=5.0 ms (invalid=[])

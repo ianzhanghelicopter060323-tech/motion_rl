@@ -1,0 +1,29 @@
+{
+  "case": "G_pullout_reentry_WB_0p625ms",
+  "n_sampled_frames": 50,
+  "n_airborne_frames": 6,
+  "n_partial_contact_frames": 24,
+  "n_full_contact_frames": 20,
+  "n_active_limit_frames": 16,
+  "max_E_J_factor_err": 8.326672684688674e-17,
+  "max_d43_norm_res": 1.242176928405273e-16,
+  "max_w16_norm_res": 1.1270142731015614e-16,
+  "max_w16_v1_err": 8.770761894538737e-15,
+  "max_w16_f_err_N": 1.7763568394002505e-13,
+  "max_f6_norm_res": 1.1269491018035275e-16,
+  "max_f6_v1_err": 8.770761894538737e-15,
+  "max_f6_f_err_N": 1.936228954946273e-13,
+  "max_f6_Q_err": 1.531219595563016e-12,
+  "max_f6_vw_err": 3.979039320256561e-13,
+  "max_f6_diss_err_W": 3.410605131648481e-13,
+  "max_s6_norm_res": 1.126975998949921e-16,
+  "max_s6_v1_err": 8.770761894538737e-15,
+  "median_us": {
+    "direct43": 49.847500122268684,
+    "woodbury16": 65.89249824173748,
+    "foot6d": 119.63799988734536,
+    "svd6d": 108.87700045714155
+  },
+  "all_below_1e9_residual": true,
+  "csv_path": "runs/g1_mud/m38_ef62ad/r03/part_c_real_trajectory_frames.csv"
+}

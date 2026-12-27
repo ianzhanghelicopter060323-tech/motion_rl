@@ -1,0 +1,21 @@
+H1_free_upright_attempt WB 0.625 entries before fall 2 minZ -0.757 first fall 1.013125 air F/q/s/xi 0.0 0.0 0.0 1.0 peak 1889 sink 59.66 nonconv 147
+H1_guided_rig EQ06 0.625 entries before fall 11 minZ 0.599 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 3612 sink 90.68 nonconv 0
+H1_guided_rig EX 0.3125 entries before fall 12 minZ 0.668 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 7710 sink 29.97 nonconv 0
+H1_guided_rig EX 0.625 entries before fall 12 minZ 0.668 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 8054 sink 30.01 nonconv 0
+H1_guided_rig WB 0.3125 entries before fall 12 minZ 0.667 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 6120 sink 30.4 nonconv 0
+H1_guided_rig WB 0.625 entries before fall 12 minZ 0.667 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 6350 sink 30.65 nonconv 0
+H1_guided_rig WB 1.25 entries before fall 12 minZ 0.667 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 5607 sink 31.06 nonconv 28
+H1_guided_rig WB 2.5 entries before fall 12 minZ 0.664 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 3588 sink 32.76 nonconv 259
+H1_guided_rig WB 5.0 entries before fall 12 minZ 0.659 first fall None air F/q/s/xi 0.0 0.0 0.0 1.0 peak 2489 sink 39.84 nonconv 205
+H1_legacy_failed WB 0.625 entries before fall 2 minZ -0.764 first fall 1.12875 air F/q/s/xi 0.0 0.0 0.0 1.0 peak 2672 sink 60.34 nonconv 158
+B_static_dual [('EX', 0.3125), ('WB', 0.15625), ('EQ06', None)]
+C_eccentric_left [('EX', 0.3125), ('WB', 0.625), ('EQ06', None)]
+C_eccentric_right [('EX', 0.3125), ('WB', 0.625), ('EQ06', None)]
+D_pert_neg1e3 [('EX', 0.3125), ('WB', 0.15625), ('EQ06', None)]
+D_pert_neg1e6 [('EX', 0.3125), ('WB', 0.15625), ('EQ06', None)]
+D_pert_pos1e3 [('EX', 0.3125), ('WB', 0.3125), ('EQ06', None)]
+D_pert_pos1e6 [('EX', 0.3125), ('WB', 0.15625), ('EQ06', None)]
+E_fixed_actions [('EX', 0.625), ('WB', 0.625), ('EQ06', None)]
+F_closed_loop [('EX', 0.625), ('WB', 0.625), ('EQ06', None)]
+G_pullout_reentry [('EX', 0.3125), ('WB', 0.15625), ('EQ06', None)]
+G trace count 15

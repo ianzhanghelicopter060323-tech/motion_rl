@@ -1,0 +1,36 @@
+test_discrete_momentum_closure_b_and_c (test_m35_abce.TestM35ABCE.test_discrete_momentum_closure_b_and_c)
+Verify step-applied force/torque closes discrete linear & angular momentum to machine precision. ... ok
+test_exp_a_parity_with_batched_dual_foot_raw_d4a (test_m35_abce.TestM35ABCE.test_exp_a_parity_with_batched_dual_foot_raw_d4a) ... ok
+test_exp_c_flat_degeneracy_matches_exp_b_g1_mass (test_m35_abce.TestM35ABCE.test_exp_c_flat_degeneracy_matches_exp_b_g1_mass) ... ok
+test_exp_c_mirror_symmetry_exact (test_m35_abce.TestM35ABCE.test_exp_c_mirror_symmetry_exact) ... ok
+test_gate_rejects_skipped_dt_level_and_invalid_reference (test_m35_abce.TestM35ABCE.test_gate_rejects_skipped_dt_level_and_invalid_reference) ... ok
+test_patch_jacobian_finite_difference_and_signs (test_m35_abce.TestM35ABCE.test_patch_jacobian_finite_difference_and_signs) ... ok
+test_piecewise_linear_negative_integral_exact (test_m35_abce.TestM35ABCE.test_piecewise_linear_negative_integral_exact) ... ok
+test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable (test_m35_abce.TestM35ABCE.test_small_mass_explicit_blowup_not_masked_and_semi_implicit_stable) ... ok
+test_sole_patch_offsets_symmetry_and_area (test_m35_abce.TestM35ABCE.test_sole_patch_offsets_symmetry_and_area) ... ok
+test_strict_json_serialization_for_diverged_run (test_m35_abce.TestM35ABCE.test_strict_json_serialization_for_diverged_run) ... ok
+test_d0_gravity_impulse_closure (test_m35_d.TestM35PhaseD.test_d0_gravity_impulse_closure) ... ok
+test_first_20ms_co_trajectory_and_d1_target_invariance (test_m35_d.TestM35PhaseD.test_first_20ms_co_trajectory_and_d1_target_invariance) ... ok
+test_xml_audit_and_policy_replay_parity (test_m35_d.TestM35PhaseD.test_xml_audit_and_policy_replay_parity) ... ok
+test_a_analytic_backward_euler_and_zero_damping (test_m36_whole_body.TestM36WholeBodySolver.test_a_analytic_backward_euler_and_zero_damping) ... ok
+test_b_m35_c_independent_parity (test_m36_whole_body.TestM36WholeBodySolver.test_b_m35_c_independent_parity) ... ok
+test_c_d_e_f_g1_mujoco_whole_body (test_m36_whole_body.TestM36WholeBodySolver.test_c_d_e_f_g1_mujoco_whole_body) ... ok
+test_e_single_dt_without_5ms_returns_none_fields (test_m36_whole_body.TestM36WholeBodySolver.test_e_single_dt_without_5ms_returns_none_fields) ... ok
+test_f_counterexample_external_work_can_increase_ke (test_m36_whole_body.TestM36WholeBodySolver.test_f_counterexample_external_work_can_increase_ke) ... ok
+test_f_invalid_inputs_strictly_rejected (test_m36_whole_body.TestM36WholeBodySolver.test_f_invalid_inputs_strictly_rejected) ... ok
+test_f_mujoco_extractor_invalid_inputs_rejected (test_m36_whole_body.TestM36WholeBodySolver.test_f_mujoco_extractor_invalid_inputs_rejected) ... ok
+test_ex_parity_with_m35_exp_d (test_m37_closed_loop.TestM37Coupling.test_ex_parity_with_m35_exp_d)
+M3.7 EX must reproduce M3.5 D1_fixed_action_mud at 0.625 ms tightly. ... ok
+test_nomud_and_wb_airborne_degeneracy (test_m37_closed_loop.TestM37Coupling.test_nomud_and_wb_airborne_degeneracy)
+During airborne 20 ms D0 window, NOMUD, EX, EQ06, and WB must match bit-for-bit. ... ok
+test_pullout_airborne_reentry_events (test_m37_closed_loop.TestM37Coupling.test_pullout_airborne_reentry_events)
+Verify push-hold-pullout-airborne-reentry achieves negative suction impulse, zero airborne residual, and reentry. ... ok
+test_wb_5ms_stability_and_predictor_actual_match (test_m37_closed_loop.TestM37Coupling.test_wb_5ms_stability_and_predictor_actual_match)
+At 5 ms fixed action (where EX spikes to ~4082 N), WB must stay stable with tight v_pred vs v_actual. ... ok
+test_wb_deterministic_reproducibility (test_m37_closed_loop.TestM37Coupling.test_wb_deterministic_reproducibility)
+Two independent runs with identical inputs must produce bit-identical outputs. ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 5.780s
+
+OK

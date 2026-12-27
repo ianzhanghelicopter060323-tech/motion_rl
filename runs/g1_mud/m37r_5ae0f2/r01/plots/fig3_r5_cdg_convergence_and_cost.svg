@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+<rect width="1100" height="480" fill="#ffffff"/>
+<text x="550.0" y="26" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#111">M3.7-R Fig 3: Exp G Reentry Phase Convergence &amp; Per-Step CPU Cost</text>
+<rect x="70.0" y="70.0" width="460.0" height="340.0" fill="#fafafa" stroke="#ccc"/>
+<text x="300.0" y="62.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#222">Exp G Phase-3 Reentry Peak Force [0.55, 0.80 s] vs dt</text>
+<line x1="70.0" y1="410.0" x2="530.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="414.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">0</text>
+<line x1="70.0" y1="325.0" x2="530.0" y2="325.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="329.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">650</text>
+<line x1="70.0" y1="240.0" x2="530.0" y2="240.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="244.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1300</text>
+<line x1="70.0" y1="155.0" x2="530.0" y2="155.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="159.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1950</text>
+<line x1="70.0" y1="70.0" x2="530.0" y2="70.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="64.0" y="74.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">2600</text>
+<line x1="70.0" y1="70.0" x2="70.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="70.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.03</text>
+<line x1="185.0" y1="70.0" x2="185.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="185.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.113</text>
+<line x1="300.0" y1="70.0" x2="300.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="300.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.424</text>
+<line x1="415.0" y1="70.0" x2="415.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="415.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">1.6</text>
+<line x1="530.0" y1="70.0" x2="530.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="530.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">6</text>
+<text x="300.0" y="440.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#333">dt (ms, log scale)</text>
+<text x="28.0" y="240.0" text-anchor="middle" transform="rotate(-90 28.0 240.0)" font-family="Arial,sans-serif" font-size="11" fill="#333">Reentry Peak Force (N)</text>
+<clipPath id="clip_70_70"><rect x="70.0" y="70.0" width="460.0" height="340.0"/></clipPath>
+<g clip-path="url(#clip_70_70)">
+<polyline fill="none" stroke="#d62728" stroke-width="1.8" points="92.9,267.0 153.1,266.5 213.3,267.3 273.5,262.7 333.6,269.7 393.8,263.5 454.0,-610.2"/>
+<circle cx="92.9" cy="267.0" r="3" fill="#d62728"/>
+<circle cx="153.1" cy="266.5" r="3" fill="#d62728"/>
+<circle cx="213.3" cy="267.3" r="3" fill="#d62728"/>
+<circle cx="273.5" cy="262.7" r="3" fill="#d62728"/>
+<circle cx="333.6" cy="269.7" r="3" fill="#d62728"/>
+<circle cx="393.8" cy="263.5" r="3" fill="#d62728"/>
+<circle cx="454.0" cy="-610.2" r="3" fill="#d62728"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="92.9,238.5 153.1,218.5 213.3,206.2 273.5,209.3 333.6,240.6"/>
+<circle cx="92.9" cy="238.5" r="3" fill="#ff7f0e"/>
+<circle cx="153.1" cy="218.5" r="3" fill="#ff7f0e"/>
+<circle cx="213.3" cy="206.2" r="3" fill="#ff7f0e"/>
+<circle cx="273.5" cy="209.3" r="3" fill="#ff7f0e"/>
+<circle cx="333.6" cy="240.6" r="3" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="92.9,268.0 153.1,268.6 213.3,269.5 273.5,273.9 333.6,280.0 393.8,280.7 454.0,300.9 514.2,301.6"/>
+<circle cx="92.9" cy="268.0" r="3" fill="#1f77b4"/>
+<circle cx="153.1" cy="268.6" r="3" fill="#1f77b4"/>
+<circle cx="213.3" cy="269.5" r="3" fill="#1f77b4"/>
+<circle cx="273.5" cy="273.9" r="3" fill="#1f77b4"/>
+<circle cx="333.6" cy="280.0" r="3" fill="#1f77b4"/>
+<circle cx="393.8" cy="280.7" r="3" fill="#1f77b4"/>
+<circle cx="454.0" cy="300.9" r="3" fill="#1f77b4"/>
+<circle cx="514.2" cy="301.6" r="3" fill="#1f77b4"/>
+</g>
+<line x1="80.0" y1="81.0" x2="98.0" y2="81.0" stroke="#d62728" stroke-width="2"/>
+<text x="103.0" y="84.0" font-family="Arial,sans-serif" font-size="10" fill="#222">EX Phase-3 Reentry Peak</text>
+<line x1="80.0" y1="95.0" x2="98.0" y2="95.0" stroke="#ff7f0e" stroke-width="2"/>
+<text x="103.0" y="98.0" font-family="Arial,sans-serif" font-size="10" fill="#222">EQ06 Phase-3 Reentry Peak</text>
+<line x1="80.0" y1="109.0" x2="98.0" y2="109.0" stroke="#1f77b4" stroke-width="2"/>
+<text x="103.0" y="112.0" font-family="Arial,sans-serif" font-size="10" fill="#222">WB Phase-3 Reentry Peak</text>
+<rect x="600.0" y="70.0" width="460.0" height="340.0" fill="#fafafa" stroke="#ccc"/>
+<text x="830.0" y="62.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#222">Per-Step CPU Wall Time (Exp G, Single-Thread CPU)</text>
+<line x1="600.0" y1="410.0" x2="1060.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="594.0" y="414.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">0</text>
+<line x1="600.0" y1="325.0" x2="1060.0" y2="325.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="594.0" y="329.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">1125</text>
+<line x1="600.0" y1="240.0" x2="1060.0" y2="240.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="594.0" y="244.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">2250</text>
+<line x1="600.0" y1="155.0" x2="1060.0" y2="155.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="594.0" y="159.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">3375</text>
+<line x1="600.0" y1="70.0" x2="1060.0" y2="70.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="594.0" y="74.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#555">4500</text>
+<line x1="600.0" y1="70.0" x2="600.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="600.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.03</text>
+<line x1="715.0" y1="70.0" x2="715.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="715.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.113</text>
+<line x1="830.0" y1="70.0" x2="830.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="830.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">0.424</text>
+<line x1="945.0" y1="70.0" x2="945.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="945.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">1.6</text>
+<line x1="1060.0" y1="70.0" x2="1060.0" y2="410.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="1060.0" y="424.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#555">6</text>
+<text x="830.0" y="440.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#333">dt (ms, log scale)</text>
+<text x="558.0" y="240.0" text-anchor="middle" transform="rotate(-90 558.0 240.0)" font-family="Arial,sans-serif" font-size="11" fill="#333">Mean Step Time (us)</text>
+<clipPath id="clip_600_70"><rect x="600.0" y="70.0" width="460.0" height="340.0"/></clipPath>
+<g clip-path="url(#clip_600_70)">
+<polyline fill="none" stroke="#d62728" stroke-width="1.8" points="622.9,348.3 683.1,348.4 743.3,345.0 803.5,348.4 863.6,349.7 923.8,347.4 984.0,346.4 1044.2,341.8"/>
+<circle cx="622.9" cy="348.3" r="3" fill="#d62728"/>
+<circle cx="683.1" cy="348.4" r="3" fill="#d62728"/>
+<circle cx="743.3" cy="345.0" r="3" fill="#d62728"/>
+<circle cx="803.5" cy="348.4" r="3" fill="#d62728"/>
+<circle cx="863.6" cy="349.7" r="3" fill="#d62728"/>
+<circle cx="923.8" cy="347.4" r="3" fill="#d62728"/>
+<circle cx="984.0" cy="346.4" r="3" fill="#d62728"/>
+<circle cx="1044.2" cy="341.8" r="3" fill="#d62728"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="622.9,347.2 683.1,348.5 743.3,348.7 803.5,349.5 863.6,348.5 923.8,348.5 984.0,349.3 1044.2,344.2"/>
+<circle cx="622.9" cy="347.2" r="3" fill="#ff7f0e"/>
+<circle cx="683.1" cy="348.5" r="3" fill="#ff7f0e"/>
+<circle cx="743.3" cy="348.7" r="3" fill="#ff7f0e"/>
+<circle cx="803.5" cy="349.5" r="3" fill="#ff7f0e"/>
+<circle cx="863.6" cy="348.5" r="3" fill="#ff7f0e"/>
+<circle cx="923.8" cy="348.5" r="3" fill="#ff7f0e"/>
+<circle cx="984.0" cy="349.3" r="3" fill="#ff7f0e"/>
+<circle cx="1044.2" cy="344.2" r="3" fill="#ff7f0e"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="622.9,274.2 683.1,269.7 743.3,267.8 803.5,256.7 863.6,233.3 923.8,224.9 984.0,220.9 1044.2,193.2"/>
+<circle cx="622.9" cy="274.2" r="3" fill="#1f77b4"/>
+<circle cx="683.1" cy="269.7" r="3" fill="#1f77b4"/>
+<circle cx="743.3" cy="267.8" r="3" fill="#1f77b4"/>
+<circle cx="803.5" cy="256.7" r="3" fill="#1f77b4"/>
+<circle cx="863.6" cy="233.3" r="3" fill="#1f77b4"/>
+<circle cx="923.8" cy="224.9" r="3" fill="#1f77b4"/>
+<circle cx="984.0" cy="220.9" r="3" fill="#1f77b4"/>
+<circle cx="1044.2" cy="193.2" r="3" fill="#1f77b4"/>
+</g>
+<line x1="610.0" y1="81.0" x2="628.0" y2="81.0" stroke="#d62728" stroke-width="2"/>
+<text x="633.0" y="84.0" font-family="Arial,sans-serif" font-size="10" fill="#222">EX mean_step_us</text>
+<line x1="610.0" y1="95.0" x2="628.0" y2="95.0" stroke="#ff7f0e" stroke-width="2"/>
+<text x="633.0" y="98.0" font-family="Arial,sans-serif" font-size="10" fill="#222">EQ06 mean_step_us</text>
+<line x1="610.0" y1="109.0" x2="628.0" y2="109.0" stroke="#1f77b4" stroke-width="2"/>
+<text x="633.0" y="112.0" font-family="Arial,sans-serif" font-size="10" fill="#222">WB mean_step_us</text>
+</svg>

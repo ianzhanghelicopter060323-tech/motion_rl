@@ -1,0 +1,12 @@
+Looking in links: /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f
+Processing /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f/mujoco-3.3.7-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+Processing /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f/absl_py-2.5.1-py3-none-any.whl (from mujoco==3.3.7)
+Processing /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f/etils-1.15.0-py3-none-any.whl (from mujoco==3.3.7)
+Processing /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f/glfw-2.11.1-py2.py3-none-manylinux_2_28_x86_64.whl (from mujoco==3.3.7)
+Requirement already satisfied: numpy in /home/ian/miniconda3/envs/motion-rl/lib/python3.11/site-packages (from mujoco==3.3.7) (1.26.0)
+Processing /mnt/c/Users/28192/AppData/Local/Temp/m35-ace25f/pyopengl-4.0.0-py3-none-any.whl (from mujoco==3.3.7)
+Requirement already satisfied: fsspec in /home/ian/miniconda3/envs/motion-rl/lib/python3.11/site-packages (from etils[epath]->mujoco==3.3.7) (2026.9.0)
+Requirement already satisfied: typing_extensions in /home/ian/miniconda3/envs/motion-rl/lib/python3.11/site-packages (from etils[epath]->mujoco==3.3.7) (4.16.0)
+Requirement already satisfied: zipp in /home/ian/miniconda3/envs/motion-rl/lib/python3.11/site-packages (from etils[epath]->mujoco==3.3.7) (4.1.2)
+Installing collected packages: glfw, pyopengl, etils, absl-py, mujoco
+Successfully installed absl-py-2.5.1 etils-1.15.0 glfw-2.11.1 mujoco-3.3.7 pyopengl-4.0.0

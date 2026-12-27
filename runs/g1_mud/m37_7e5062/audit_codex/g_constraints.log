@@ -1,0 +1,4 @@
+1280 1280 worst frame (1, 0, [3], [5])
+constraint True 117 1.3928566550067387 35
+constraint False 1163 2.5495548129583767e-05 0
+saturated False 1280 1.3928566550067387 35

@@ -1,0 +1,8 @@
+Saved M3.6 A-F results to runs/g1_mud/m36_d4e62b/preview
+  A (analytic BE):       pass=True | max_be_err=7.105e-15 | max_lin_res=1.589e-16
+  B (M3.5 C parity):     pass=True | max_v1_diff=1.998e-15 | max_F_diff=4.093e-12
+  C (G1 43x43 / 16x43):  pass=True | n_configs=4
+  D (FD / vel / COM):    pass=True | max_fd=1.868e-10 | max_vel=1.665e-16 | max_com=4.547e-13
+  E (4 contact + cross): pass=True | max_ref_diff=2.845e-15 | left_only_5ms_R_dvz=2.635e-03 m/s
+  F (closure & invalid): pass=True | max_mom=1.007e-14 | max_vw=1.137e-13 | max_lin_res=1.155e-16
+  OVERALL PASS: True

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" style="background:#ffffff;font-family:Arial,sans-serif">
+<text x="340.0" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">Part F (CPU): Batched Throughput vs Batch Size</text>
+<rect x="75" y="42" width="530" height="303" fill="#fafafa" stroke="#ccc"/>
+<line x1="75" y1="345.0" x2="605" y2="345.0" stroke="#e5e5e5"/>
+<text x="67" y="349.0" text-anchor="end" font-size="10" fill="#444">672</text>
+<line x1="75.0" y1="42" x2="75.0" y2="345" stroke="#e5e5e5"/>
+<text x="75.0" y="361" text-anchor="middle" font-size="10" fill="#444">0.633</text>
+<line x1="75" y1="269.2" x2="605" y2="269.2" stroke="#e5e5e5"/>
+<text x="67" y="273.2" text-anchor="end" font-size="10" fill="#444">2.1e+03</text>
+<line x1="207.5" y1="42" x2="207.5" y2="345" stroke="#e5e5e5"/>
+<text x="207.5" y="361" text-anchor="middle" font-size="10" fill="#444">5.35</text>
+<line x1="75" y1="193.5" x2="605" y2="193.5" stroke="#e5e5e5"/>
+<text x="67" y="197.5" text-anchor="end" font-size="10" fill="#444">6.56e+03</text>
+<line x1="340.0" y1="42" x2="340.0" y2="345" stroke="#e5e5e5"/>
+<text x="340.0" y="361" text-anchor="middle" font-size="10" fill="#444">45.3</text>
+<line x1="75" y1="117.8" x2="605" y2="117.8" stroke="#e5e5e5"/>
+<text x="67" y="121.8" text-anchor="end" font-size="10" fill="#444">2.05e+04</text>
+<line x1="472.5" y1="42" x2="472.5" y2="345" stroke="#e5e5e5"/>
+<text x="472.5" y="361" text-anchor="middle" font-size="10" fill="#444">383</text>
+<line x1="75" y1="42.0" x2="605" y2="42.0" stroke="#e5e5e5"/>
+<text x="67" y="46.0" text-anchor="end" font-size="10" fill="#444">6.4e+04</text>
+<line x1="605.0" y1="42" x2="605.0" y2="345" stroke="#e5e5e5"/>
+<text x="605.0" y="361" text-anchor="middle" font-size="10" fill="#444">3.24e+03</text>
+<text x="340.0" y="388" text-anchor="middle" font-size="12" fill="#222">Batch Size B</text>
+<text x="18" y="193.5" text-anchor="middle" font-size="12" fill="#222" transform="rotate(-90 18 193.5)">Throughput (env-steps / s)</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="103.4,211.3 189.4,141.3 318.5,76.3 404.5,64.5 447.5,67.2 490.6,73.6 533.6,76.3 576.6,101.2"/>
+<circle cx="103.4" cy="211.3" r="3.2" fill="#d62728"/>
+<circle cx="189.4" cy="141.3" r="3.2" fill="#d62728"/>
+<circle cx="318.5" cy="76.3" r="3.2" fill="#d62728"/>
+<circle cx="404.5" cy="64.5" r="3.2" fill="#d62728"/>
+<circle cx="447.5" cy="67.2" r="3.2" fill="#d62728"/>
+<circle cx="490.6" cy="73.6" r="3.2" fill="#d62728"/>
+<circle cx="533.6" cy="76.3" r="3.2" fill="#d62728"/>
+<circle cx="576.6" cy="101.2" r="3.2" fill="#d62728"/>
+<line x1="617" y1="54" x2="635" y2="54" stroke="#d62728" stroke-width="2.5"/>
+<text x="641" y="58" font-size="10.5" fill="#222">Direct43 (fp32)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="103.4,225.8 189.4,153.6 318.5,84.8 404.5,76.3 447.5,65.4 490.6,71.6 533.6,76.0 576.6,76.1"/>
+<circle cx="103.4" cy="225.8" r="3.2" fill="#1f77b4"/>
+<circle cx="189.4" cy="153.6" r="3.2" fill="#1f77b4"/>
+<circle cx="318.5" cy="84.8" r="3.2" fill="#1f77b4"/>
+<circle cx="404.5" cy="76.3" r="3.2" fill="#1f77b4"/>
+<circle cx="447.5" cy="65.4" r="3.2" fill="#1f77b4"/>
+<circle cx="490.6" cy="71.6" r="3.2" fill="#1f77b4"/>
+<circle cx="533.6" cy="76.0" r="3.2" fill="#1f77b4"/>
+<circle cx="576.6" cy="76.1" r="3.2" fill="#1f77b4"/>
+<line x1="617" y1="72" x2="635" y2="72" stroke="#1f77b4" stroke-width="2.5"/>
+<text x="641" y="76" font-size="10.5" fill="#222">Woodbury16 (fp32)</text>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="103.4,242.2 189.4,162.6 318.5,90.1 404.5,65.0 447.5,62.9 490.6,73.3 533.6,70.2 576.6,69.0"/>
+<circle cx="103.4" cy="242.2" r="3.2" fill="#2ca02c"/>
+<circle cx="189.4" cy="162.6" r="3.2" fill="#2ca02c"/>
+<circle cx="318.5" cy="90.1" r="3.2" fill="#2ca02c"/>
+<circle cx="404.5" cy="65.0" r="3.2" fill="#2ca02c"/>
+<circle cx="447.5" cy="62.9" r="3.2" fill="#2ca02c"/>
+<circle cx="490.6" cy="73.3" r="3.2" fill="#2ca02c"/>
+<circle cx="533.6" cy="70.2" r="3.2" fill="#2ca02c"/>
+<circle cx="576.6" cy="69.0" r="3.2" fill="#2ca02c"/>
+<line x1="617" y1="90" x2="635" y2="90" stroke="#2ca02c" stroke-width="2.5"/>
+<text x="641" y="94" font-size="10.5" fill="#222">Foot6D (fp32)</text>
+<polyline fill="none" stroke="#ff9896" stroke-width="2" points="103.4,217.4 189.4,171.5 318.5,94.6 404.5,83.5 447.5,95.4 490.6,132.2 533.6,103.9 576.6,135.0"/>
+<circle cx="103.4" cy="217.4" r="3.2" fill="#ff9896"/>
+<circle cx="189.4" cy="171.5" r="3.2" fill="#ff9896"/>
+<circle cx="318.5" cy="94.6" r="3.2" fill="#ff9896"/>
+<circle cx="404.5" cy="83.5" r="3.2" fill="#ff9896"/>
+<circle cx="447.5" cy="95.4" r="3.2" fill="#ff9896"/>
+<circle cx="490.6" cy="132.2" r="3.2" fill="#ff9896"/>
+<circle cx="533.6" cy="103.9" r="3.2" fill="#ff9896"/>
+<circle cx="576.6" cy="135.0" r="3.2" fill="#ff9896"/>
+<line x1="617" y1="108" x2="635" y2="108" stroke="#ff9896" stroke-width="2.5"/>
+<text x="641" y="112" font-size="10.5" fill="#222">Direct43 (fp64)</text>
+<polyline fill="none" stroke="#98df8a" stroke-width="2" points="103.4,324.1 189.4,177.0 318.5,88.6 404.5,77.7 447.5,81.2 490.6,83.3 533.6,102.3 576.6,114.3"/>
+<circle cx="103.4" cy="324.1" r="3.2" fill="#98df8a"/>
+<circle cx="189.4" cy="177.0" r="3.2" fill="#98df8a"/>
+<circle cx="318.5" cy="88.6" r="3.2" fill="#98df8a"/>
+<circle cx="404.5" cy="77.7" r="3.2" fill="#98df8a"/>
+<circle cx="447.5" cy="81.2" r="3.2" fill="#98df8a"/>
+<circle cx="490.6" cy="83.3" r="3.2" fill="#98df8a"/>
+<circle cx="533.6" cy="102.3" r="3.2" fill="#98df8a"/>
+<circle cx="576.6" cy="114.3" r="3.2" fill="#98df8a"/>
+<line x1="617" y1="126" x2="635" y2="126" stroke="#98df8a" stroke-width="2.5"/>
+<text x="641" y="130" font-size="10.5" fill="#222">Foot6D (fp64)</text>
+</svg>
