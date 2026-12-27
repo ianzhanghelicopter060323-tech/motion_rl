@@ -39,6 +39,8 @@ _motion_rl_autodl_setup() {
     fi
     source "$conda_init" || return 1
     conda activate "$conda_env" || return 1
+    # An existing tmux shell can keep Conda base first after re-activation.
+    export PATH="$conda_env/bin:$PATH"
     export VK_ICD_FILENAMES="$vulkan_icd" OMNI_KIT_ALLOW_ROOT=1
     if [[ -z ${MOTION_RL_G1_USD:-} && -r "$g1_usd" ]]; then
         export MOTION_RL_G1_USD="$g1_usd"

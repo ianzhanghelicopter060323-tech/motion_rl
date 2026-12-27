@@ -16,6 +16,8 @@ def parse_args():
     parser.add_argument("--duration_s", type=positive_float, default=10.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--foot-trace", type=Path,
+                        help="Export per-control-step ankle positions and contact alongside mesh data.")
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--skeleton", action="store_true",
                       help="Draw simulated link poses without the Isaac RTX renderer.")
@@ -28,6 +30,11 @@ def parse_args():
     suffix = ".npz" if args.mesh_data else ".mp4"
     if args.output.suffix.lower() != suffix or args.output.exists():
         parser.error(f"--output must specify a new {suffix} file")
+    if args.foot_trace is not None:
+        args.foot_trace = args.foot_trace.expanduser().resolve()
+        if (not args.mesh_data or args.foot_trace.suffix.lower() != ".npz"
+                or args.foot_trace.exists() or args.foot_trace == args.output):
+            parser.error("--foot-trace requires --mesh-data and a separate new .npz file")
     return args
 
 
@@ -101,6 +108,46 @@ def skeleton_renderer(env, speed, checkpoint_name, control_label):
     return frame
 
 
+class AnkleTrace:
+    def __init__(self, env):
+        self.robot = env.scene["robot"].data
+        self.sensor = env.scene.sensors["contact_forces"]
+        self.names = ("left_ankle_roll_link", "right_ankle_roll_link")
+        self.ankles = [env.scene["robot"].body_names.index(name) for name in self.names]
+        self.sensors = [self.sensor.body_names.index(name) for name in self.names]
+        self.dt = env.step_dt
+        self.samples = []
+
+    def append(self):
+        import torch
+
+        contact = self.sensor.data.current_contact_time[0, self.sensors] > 0
+        self.samples.append(torch.cat((
+            self.robot.body_link_pos_w[0, self.ankles].flatten(),
+            self.robot.root_pos_w[0], self.robot.heading_w[:1],
+            self.robot.root_lin_vel_b[0, :1], contact,
+        )))
+
+    def save(self, path, speed, terminated):
+        import numpy as np
+        import torch
+
+        samples = torch.stack(self.samples).cpu().numpy()
+        ankles = samples[:, :6].reshape(-1, 2, 3)
+        root = samples[:, 6:9]
+        yaw = samples[:, 9]
+        heading = np.column_stack((np.cos(yaw), np.sin(yaw)))
+        forward = ((ankles[..., :2] - root[:, None, :2]) * heading[:, None, :]).sum(axis=-1)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            path, time_s=np.arange(len(samples)) * self.dt, dt=self.dt,
+            command_vx_m_s=speed, foot_order=self.names, ankle_world_xyz_m=ankles,
+            root_world_xyz_m=root, heading_rad=yaw, ankle_forward_m=forward,
+            body_vx_m_s=samples[:, 10], contact=samples[:, 11:].astype(bool),
+            episode_duration_s=len(samples) * self.dt, terminated=terminated,
+        )
+
+
 def record(args, app):
     import imageio.v2 as imageio
     import isaaclab_tasks  # noqa: F401 -- registers the official G1 task
@@ -134,12 +181,16 @@ def record(args, app):
 
             robot = env.unwrapped.scene["robot"]
             meshes = collect_meshes(env)
+            ankle_trace = AnkleTrace(env.unwrapped) if args.foot_trace is not None else None
+            terminated = False
             pos, quat, root, speed = [], [], [], []
             with torch.inference_mode():
                 obs = env.get_observations()
                 for step in range(env.max_episode_length):
                     if not app.is_running():
                         raise RuntimeError("Simulator closed during recording")
+                    if ankle_trace is not None:
+                        ankle_trace.append()
                     if step % frame_stride == 0:
                         pos.append(robot.data.body_link_pos_w[0].cpu().numpy())
                         quat.append(robot.data.body_link_quat_w[0].cpu().numpy())
@@ -147,7 +198,10 @@ def record(args, app):
                         speed.append(robot.data.root_lin_vel_b[0, 0].item())
                     obs, _, done, _ = env.step(policy(obs))
                     if bool(done[0]):
+                        terminated = bool(env.unwrapped.reset_terminated[0])
                         break
+            if ankle_trace is not None:
+                ankle_trace.save(args.foot_trace, args.speed, terminated)
             np.savez_compressed(args.output, **meshes, pos=pos, quat=quat, root=root, speed=speed,
                                 fps=1 / (env.unwrapped.step_dt * frame_stride),
                                 command=args.speed, checkpoint=args.checkpoint.name, control=control_label)
