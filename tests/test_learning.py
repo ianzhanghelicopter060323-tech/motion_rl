@@ -94,6 +94,22 @@ class LearningTest(unittest.TestCase):
             policy.update_distribution(policy.policy_outputs(obs[:4])[0])
             torch.testing.assert_close(policy.get_actions_log_prob(actions[:4]), old_logp[:4])
 
+    def test_ppo_uses_rollout_batch_shape_and_keeps_gradients(self):
+        env = SyntheticEnv()
+        cfg = runner_config()
+        cfg["algorithm"]["match_rollout_batch"] = True
+        algorithm = GainRunner(env, cfg, None, "cpu").alg
+        obs = torch.cat((env.get_observations(), env.get_observations()[:3]))
+        policy = algorithm.policy
+        with torch.no_grad():
+            reference = torch.cat([policy.policy_outputs(batch)[0] for batch in obs.split(env.num_envs)])
+        with patch.object(policy, "policy_outputs", wraps=policy.policy_outputs) as forward:
+            action_means, *_ = algorithm.minibatch_policy_outputs(obs)
+        self.assertEqual([len(call.args[0]) for call in forward.call_args_list], [8, 8])
+        torch.testing.assert_close(action_means, reference)
+        action_means.sum().backward()
+        self.assertGreater(policy.position_actor[-1].weight.grad.abs().sum().item(), 0)
+
     def test_ppo_and_reload(self):
         torch.manual_seed(42)
         cfg = runner_config()

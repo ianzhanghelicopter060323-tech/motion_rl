@@ -148,18 +148,34 @@ class DualActorCritic(nn.Module):
 class GainPPO(PPO):
     """Use upstream GAE and rollout storage, adding Eq. 7 to each PPO minibatch."""
 
-    def __init__(self, policy, auxiliary_coef, latent_beta, **kwargs):
+    def __init__(self, policy, auxiliary_coef, latent_beta, match_rollout_batch=False, **kwargs):
         super().__init__(policy, **kwargs)
         if self.schedule != "fixed" or self.is_multi_gpu or self.symmetry or self.rnd:
             raise ValueError("GainPPO supports single-device fixed-schedule training")
         self.auxiliary_coef = auxiliary_coef
         self.latent_beta = latent_beta
+        self.match_rollout_batch = match_rollout_batch
+
+    def minibatch_policy_outputs(self, obs):
+        if not self.match_rollout_batch:
+            return self.policy.policy_outputs(obs)
+        # CUDA may choose a different GEMM kernel for a large PPO minibatch.
+        # Use the collection batch shape for each forward call and retain minibatch gradients.
+        rollout_size = self.storage.num_envs
+        outputs = []
+        for batch in obs.split(rollout_size):
+            size = len(batch)
+            if size < rollout_size:
+                indices = torch.arange(rollout_size, device=batch["policy"].device).clamp_max(size - 1)
+                batch = batch[indices]
+            outputs.append(tuple(value[:size] for value in self.policy.policy_outputs(batch)))
+        return tuple(torch.cat(parts, dim=0) for parts in zip(*outputs, strict=True))
 
     def update(self):
         sums = {}
         batches = self.storage.mini_batch_generator(self.num_mini_batches, self.num_learning_epochs)
         for index, (obs, actions, old_value, advantage, returns, old_logp, old_mean, old_std, *_) in enumerate(batches):
-            mean, velocity, latent, logvar = self.policy.policy_outputs(obs)
+            mean, velocity, latent, logvar = self.minibatch_policy_outputs(obs)
             self.policy.update_distribution(mean)
             logp = self.policy.get_actions_log_prob(actions)
             ratio = (logp - old_logp.squeeze(-1)).exp()
@@ -232,6 +248,7 @@ class GainPPO(PPO):
             "archived_gaussian_log_prob": archived.log_prob(action).sum().item(),
             "single_sample_log_prob": single.log_prob(action).sum().item(),
             "matmul_precision": torch.get_float32_matmul_precision(),
+            "match_rollout_batch": self.match_rollout_batch,
             "action": summary(action),
             "old_mean": summary(old_mean[row]),
             "new_mean": summary(self.policy.action_mean[row]),

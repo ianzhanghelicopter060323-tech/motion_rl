@@ -12,11 +12,18 @@ def configure_policy_mean_limits(agent):
     agent["policy"].setdefault("gain_mean_limit", 256.0)
 
 
+def configure_g1_training_numerics(agent):
+    configure_policy_mean_limits(agent)
+    policy = agent["policy"]
+    if (policy.get("position_dim"), policy.get("gain_dim")) == (37, 74):
+        agent["algorithm"]["match_rollout_batch"] = True
+
+
 def runner_config(action_cfg):
     agent = shared_config()
     gain_dim = 74 if action_cfg.full_gain_scope else 24
     agent["policy"].update(position_dim=37, gain_dim=gain_dim if action_cfg.learn_gains else 0)
-    configure_policy_mean_limits(agent)
+    configure_g1_training_numerics(agent)
     return agent
 
 
