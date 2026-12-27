@@ -113,7 +113,8 @@ def configure_forward_replay(cfg, speed, duration_s):
     cmd.resampling_time_range = (duration_s + 1.0, duration_s + 1.0)
 
 
-def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_func=sample_forward_speed):
+def evaluate_speed(args, speed, app, runner_type=None, trace_path=None,
+                   sample_func=sample_forward_speed, foot_trace_path=None):
     import torch
     from isaaclab.managers import RewardTermCfg
     from rsl_rl.runners import OnPolicyRunner
@@ -126,6 +127,11 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
         runner = (runner_type or OnPolicyRunner)(env, agent, log_dir=None, device=args.device)
         runner.load(str(args.checkpoint), load_optimizer=False, map_location=args.device)
         policy = runner.get_inference_policy(device=args.device)
+        foot_trace = None
+        if foot_trace_path is not None:
+            from g1_gain.foot_trace import FootTrace
+            env.unwrapped._capture_foot_trajectory = True
+            foot_trace = FootTrace(env.unwrapped.step_dt, speed)
         obs = env.get_observations()
         active = torch.ones(env.num_envs, dtype=torch.bool, device=env.device)
         steps = torch.zeros_like(active, dtype=torch.long)
@@ -146,6 +152,8 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
 
                         gait = GaitMetrics(env.num_envs, env.device, env.unwrapped.step_dt)
                     gait.update(extras["evaluation_feet"], active, extras.get("evaluation_landings"))
+                if foot_trace is not None:
+                    foot_trace.append(extras, active, env.unwrapped.reset_terminated)
                 error[active] += (vx - speed).square().double()
                 for name, value in extras.get("evaluation_control", {}).items():
                     control_totals[name] = control_totals.get(name, 0) + value[active].sum()
@@ -171,6 +179,8 @@ def evaluate_speed(args, speed, app, runner_type=None, trace_path=None, sample_f
                        completion_rate=(~fell).float().mean().item(),
                        mean_duration_s=steps.float().mean().item() * env.unwrapped.step_dt,
                        valid_steps=valid_steps, vx_rmse_m_s=(error.sum() / valid_steps).sqrt().item())
+        if foot_trace is not None:
+            summary["foot_trajectory"] = foot_trace.save(foot_trace_path)
         if gait is not None:
             summary["gait_diagnostics"] = gait.summary(valid_steps)
         if control_totals:

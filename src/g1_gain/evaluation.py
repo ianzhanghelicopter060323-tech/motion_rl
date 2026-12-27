@@ -46,6 +46,12 @@ def sample_gain_replay(env):
     sensor = env.scene.sensors["contact_forces"]
     env.extras["evaluation_feet"] = sensor.data.current_contact_time[:, term.foot_ids] > 0
     env.extras["evaluation_landings"] = foot_landings(env)
+    if getattr(env, "_capture_foot_trajectory", False):
+        env.extras["evaluation_foot_pose"] = (
+            data.body_link_pos_w[:, term.foot_body_ids].clone(),
+            data.root_pos_w.clone(),
+            data.heading_w.clone(),
+        )
     vx = data.root_lin_vel_b[:, 0]
     env.extras["evaluation_vx"] = vx.clone()
     return torch.zeros_like(vx)

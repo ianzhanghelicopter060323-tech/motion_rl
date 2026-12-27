@@ -52,6 +52,8 @@ def parse_args():
                         help="Per-speed acceptance thresholds in m/s, set before evaluation.")
     review.add_argument("--num_envs", type=positive_int, default=32)
     review.add_argument("--seed", type=int, default=42)
+    review.add_argument("--capture-foot-trajectories", action="store_true",
+                        help="Save first-episode ankle positions and contacts for every replay.")
     for mode in (train, review):
         mode.add_argument("--device", default="cuda:0")
         mode.add_argument("--output_dir", type=Path)
@@ -113,6 +115,7 @@ def train(args):
         "gait": getattr(cfg, "gait", None), "alternation_weight": weight,
         "foot_progression_weight": progression.weight if progression is not None else None,
         "swing_clearance_target_m": clearance.params.get("target_height", 0.05) if clearance is not None else None,
+        "phase_contact_weight": phase.weight if phase is not None else None,
         "phase_contact_reduction": (
             "sum" if phase.params.get("sum_feet", False) else "mean"
         ) if phase is not None else None,
@@ -226,8 +229,10 @@ def evaluate(args, app):
             if i or results:
                 create_new_stage()
             trace = directory / f"{i + 1}_{checkpoint.stem}_{speed}_mps.csv"
+            foot_trace = trace.with_suffix(".npz") if args.capture_foot_trajectories else None
             results.append(evaluate_speed(args, speed, app, runner_type=GainRunner,
-                                          trace_path=trace, sample_func=sample_gain_replay))
+                                          trace_path=trace, sample_func=sample_gain_replay,
+                                          foot_trace_path=foot_trace))
         candidate = {"checkpoint": str(checkpoint), "results": results}
         if args.max_rmse is not None:
             candidate["passed"] = all(
