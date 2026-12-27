@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/src/mud_GPU_env/m39_isaac_closed_loop.py", line 541, in run_m39_isaac_closed_loop
+    wb_coupler = IsaacOnlineWholeBodyMudCoupler(robot, mud_cfg, env_origins=env_origins, sole=sole)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/src/mud_GPU_env/m39_isaac_closed_loop.py", line 179, in __init__
+    self.pts_local, self.dA = build_sole_local_points_torch(sole, nx=4, ny=2, device=self.device, dtype=torch.float64)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/src/mud_GPU_env/m39_isaac_closed_loop.py", line 85, in build_sole_local_points_torch
+    sole.y_min + 0.5 * (sole.y_max - sole.y_min) / ny,
+    ^^^^^^^^^^
+AttributeError: 'G1SoleGeometry' object has no attribute 'y_min'

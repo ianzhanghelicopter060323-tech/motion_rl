@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "checkpoint": "/root/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_20261213-025230/model_699.pt",
+  "seed": 42,
+  "physics_dt_s": 0.000625,
+  "zero_floor_orig_sensor_max_N": 0.0,
+  "dynamics_audit": {
+    "num_bodies": 44,
+    "num_joints": 37,
+    "is_fixed_base": false,
+    "sim_dt_s": 0.000625,
+    "left_foot_body_id": 24,
+    "right_foot_body_id": 25,
+    "foot_body_names": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "available_physx_methods": [
+      "get_generalized_mass_matrices",
+      "get_jacobians",
+      "get_gravity_compensation_forces",
+      "get_coriolis_and_centrifugal_compensation_forces",
+      "get_masses",
+      "get_inertias",
+      "get_coms",
+      "get_dof_stiffnesses",
+      "get_dof_dampings",
+      "get_dof_armatures",
+      "get_dof_limits"
+    ],
+    "mass_matrix": {
+      "shape": [
+        1,
+        43,
+        43
+      ],
+      "dtype": "torch.float32",
+      "symmetry_max_err": 0.0,
+      "min_eigval": 5.100804604477997e-06,
+      "max_eigval": 32.517972018189795,
+      "cond_number": 6375067.178547137,
+      "is_spd": true,
+      "top_left_6x6_diag": [
+        32.238929748535156,
+        32.238929748535156,
+        32.238929748535156,
+        3.0227694511413574,
+        2.7847602367401123,
+        0.6219072341918945
+      ],
+      "total_mass_from_M00": 32.238929748535156,
+      "sum_body_masses": 32.23892593383789
+    },
+    "jacobians": {
+      "shape": [
+        1,
+        44,
+        6,
+        43
+      ],
+      "dtype": "torch.float32",
+      "body_axis_equals_num_bodies": true,
+      "body_axis_equals_num_bodies_minus_1": false
+    },
+    "gravity_comp": {
+      "available": true,
+      "shape": [
+        43
+      ],
+      "first_6": [
+        -0.0,
+        -0.0,
+        316.263916015625,
+        3.867734909057617,
+        -5.662912368774414,
+        0.0
+      ]
+    },
+    "coriolis_comp": {
+      "available": true,
+      "shape": [
+        43
+      ],
+      "max_abs_at_rest": 0.0
+    },
+    "actuators_and_limits": {
+      "kp_min_max": [
+        20.0,
+        200.0
+      ],
+      "kd_min_max": [
+        2.0,
+        10.0
+      ],
+      "armature_min_max": [
+        0.0010000000474974513,
+        0.009999999776482582
+      ],
+      "joint_pos_limits_shape": [
+        1,
+        37,
+        2
+      ]
+    }
+  },
+  "frame_local_vs_global": {
+    "global_supported": true,
+    "error": null,
+    "max_gen_vel_diff": 5.960464477539063e-08,
+    "max_foot_lin_vel_diff_mps": 8.381903171539307e-09,
+    "max_foot_ang_vel_diff_radps": 3.3527612686157227e-08,
+    "frame_equivalent": true
+  },
+  "floating_base_ang_vel_order": {
+    "err_if_world_frame": 0.005076832003738084,
+    "err_if_body_frame": 0.004512020562028207,
+    "inferred_frame": "body"
+  },
+  "step0_linear_response_vs_M_inv_JT_w": {
+    "dv_actual_norm": 0.38052511314206955,
+    "rel_err_vs_bare_M": 16.515805820557674,
+    "rel_err_vs_M_plus_hKd": 3.776202410135091,
+    "foot_6d_rel_err_vs_M_plus_hKd": 4.839711038934088,
+    "dfoot_actual_6d": [
+      -0.00043420333531685174,
+      -0.010130099020898342,
+      0.021140003576874733,
+      0.19712631404399872,
+      -0.20151878893375397,
+      0.008276850916445255
+    ],
+    "dfoot_pred_kd_6d": [
+      0.022407837870326307,
+      -0.0003658089656721319,
+      0.054416190360679746,
+      1.289639668026968,
+      -0.9801094976065051,
+      -0.2643849627340474
+    ]
+  },
+  "clearing_and_single_update_check": {
+    "step1_cleared_dv_norm": 0.03958781808614731,
+    "step1_held_dv_norm": 0.3411998450756073,
+    "cleared_to_held_ratio": 0.11602531373500824,
+    "clear_passed": false
+  },
+  "com_eccentric_torque_check": {
+    "tau_ecc_w_Nm": [
+      4.257826328277588,
+      -8.848726272583008,
+      0.0
+    ],
+    "dw_foot_ecc_minus_com_radps": [
+      0.2118099480867386,
+      -0.4660123288631439,
+      -0.04196399450302124
+    ],
+    "dw_foot_pred_radps": [
+      0.8590384226220977,
+      -1.8908543065930141,
+      -0.26266358627126346
+    ],
+    "rel_err": 3.07713827982151,
+    "passed": false
+  }
+}

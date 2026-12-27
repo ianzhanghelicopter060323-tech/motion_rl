@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/src/mud_GPU_env/m39_isaac_closed_loop.py", line 718, in run_m39_isaac_closed_loop
+    obs, _, dones, _ = env.step(actions)
+                       ^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/repos/IsaacLab/source/isaaclab_rl/isaaclab_rl/rsl_rl/vecenv_wrapper.py", line 157, in step
+    obs_dict, rew, terminated, truncated, extras = self.env.step(actions)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/gymnasium/wrappers/common.py", line 393, in step
+    return super().step(action)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/env/lib/python3.11/site-packages/gymnasium/core.py", line 327, in step
+    return self.env.step(action)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/motion_ws/repos/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_rl_env.py", line 188, in step
+    self.scene.write_data_to_sim()
+  File "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/src/mud_GPU_env/m39_isaac_closed_loop.py", line 570, in hooked_write
+    "foot_max_sinkage_m": rec.wrench_out.foot_max_sinkage_m.to(torch.float32),
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'BatchedFootWrenchOutput' object has no attribute 'foot_max_sinkage_m'

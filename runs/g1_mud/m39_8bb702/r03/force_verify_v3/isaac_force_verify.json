@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "physics_passed": true,
+  "checkpoint": "/root/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_20261213-025230/model_699.pt",
+  "seed": 42,
+  "physics_dt_s": 0.000625,
+  "zero_floor_orig_sensor_max_N": 0.0,
+  "dynamics_audit": {
+    "num_bodies": 44,
+    "num_joints": 37,
+    "is_fixed_base": false,
+    "sim_dt_s": 0.000625,
+    "left_foot_body_id": 24,
+    "right_foot_body_id": 25,
+    "foot_body_names": [
+      "left_ankle_roll_link",
+      "right_ankle_roll_link"
+    ],
+    "available_physx_methods": [
+      "get_generalized_mass_matrices",
+      "get_jacobians",
+      "get_gravity_compensation_forces",
+      "get_coriolis_and_centrifugal_compensation_forces",
+      "get_masses",
+      "get_inertias",
+      "get_coms",
+      "get_dof_stiffnesses",
+      "get_dof_dampings",
+      "get_dof_armatures",
+      "get_dof_limits"
+    ],
+    "mass_matrix": {
+      "shape": [
+        1,
+        43,
+        43
+      ],
+      "dtype": "torch.float32",
+      "symmetry_max_err": 0.0,
+      "min_eigval": 5.100804604477997e-06,
+      "max_eigval": 32.517972018189795,
+      "cond_number": 6375067.178547137,
+      "is_spd": true,
+      "top_left_6x6_diag": [
+        32.238929748535156,
+        32.238929748535156,
+        32.238929748535156,
+        3.0227694511413574,
+        2.7847602367401123,
+        0.6219072341918945
+      ],
+      "total_mass_from_M00": 32.238929748535156,
+      "sum_body_masses": 32.23892593383789
+    },
+    "jacobians": {
+      "shape": [
+        1,
+        44,
+        6,
+        43
+      ],
+      "dtype": "torch.float32",
+      "body_axis_equals_num_bodies": true,
+      "body_axis_equals_num_bodies_minus_1": false
+    },
+    "gravity_comp": {
+      "available": true,
+      "shape": [
+        43
+      ],
+      "first_6": [
+        -0.0,
+        -0.0,
+        316.263916015625,
+        3.867734909057617,
+        -5.662912368774414,
+        0.0
+      ]
+    },
+    "coriolis_comp": {
+      "available": true,
+      "shape": [
+        43
+      ],
+      "max_abs_at_rest": 0.0
+    },
+    "actuators_and_limits": {
+      "kp_min_max": [
+        20.0,
+        200.0
+      ],
+      "kd_min_max": [
+        2.0,
+        10.0
+      ],
+      "armature_min_max": [
+        0.0010000000474974513,
+        0.009999999776482582
+      ],
+      "M_joint_diag_min": 9.891207810142078e-06,
+      "M_excludes_armature_inferred": true,
+      "joint_pos_limits_shape": [
+        1,
+        37,
+        2
+      ]
+    }
+  },
+  "frame_local_vs_global": {
+    "global_supported": true,
+    "error": null,
+    "max_gen_vel_diff": 5.960464477539063e-08,
+    "max_foot_lin_vel_diff_mps": 8.381903171539307e-09,
+    "max_foot_ang_vel_diff_radps": 3.3527612686157227e-08,
+    "frame_equivalent": true
+  },
+  "floating_base_ang_vel_order": {
+    "err_if_world_frame": 1.6594731899888088e-05,
+    "err_if_body_frame": 0.003204382608093829,
+    "reliable_inference": true,
+    "inferred_frame": "world"
+  },
+  "step0_linear_response_vs_M_inv_JT_w": {
+    "dv_actual_norm": 0.38052511314206955,
+    "rel_err_vs_bare_M": 16.515805820557674,
+    "rel_err_vs_M_plus_hKd": 3.776202410135091,
+    "rel_err_vs_M_plus_arm_hKd_h2Kp": 0.004763617823674685,
+    "foot_6d_rel_err_vs_M_plus_hKd": 4.839711038934088,
+    "foot_6d_rel_err_vs_M_plus_arm_hKd_h2Kp": 0.005456658990255647,
+    "dfoot_actual_6d": [
+      -0.00043420333531685174,
+      -0.010130099020898342,
+      0.021140003576874733,
+      0.19712631404399872,
+      -0.20151878893375397,
+      0.008276850916445255
+    ],
+    "dfoot_pred_arm_kd_kp_6d": [
+      -0.0004155655026487529,
+      -0.01013610460849964,
+      0.021195357596412823,
+      0.1982378848341442,
+      -0.20257780564877342,
+      0.008121796993623035
+    ],
+    "applied_force_w_N": [
+      25.0,
+      -18.0,
+      120.0
+    ],
+    "measured_total_momentum_rate_step0_N": [
+      24.995999334746262,
+      -17.997452202677135,
+      119.99555017455901
+    ]
+  },
+  "clearing_and_single_update_check": {
+    "buf_max_after_clear": 0.0,
+    "restore_joint_pos_err": 0.0,
+    "restore_joint_pos_target_err": 0.0,
+    "same_state_step1_clear_vs_fresh_zero_max_dv_diff": 1.1641532182693481e-08,
+    "api_clear_vs_explicit_buf_zero_max_dv_diff": 0.0,
+    "step1_cleared_dv_norm": 0.03958781808614731,
+    "step1_held_dv_norm": 0.3411998450756073,
+    "cleared_to_held_ratio": 0.11602531373500824,
+    "step0_net_ext_force_from_momentum_N": [
+      24.995999334746262,
+      -17.997452202677135,
+      119.99555017455901
+    ],
+    "step1_cleared_net_ext_force_from_momentum_N": [
+      -0.0032138775700742547,
+      0.001834151229600391,
+      -0.0033117298495238647
+    ],
+    "step1_held_net_ext_force_from_momentum_N": [
+      24.96530458305678,
+      -18.003933734806676,
+      119.98078238769511
+    ],
+    "step1_cleared_residual_force_norm_N": 0.004965951506478731,
+    "clear_passed": true
+  },
+  "com_eccentric_torque_check": {
+    "tau_ecc_w_Nm": [
+      4.257826328277588,
+      -8.848726272583008,
+      0.0
+    ],
+    "dw_foot_ecc_minus_com_radps": [
+      0.2118099480867386,
+      -0.4660123288631439,
+      -0.04196399450302124
+    ],
+    "dw_foot_pred_arm_kd_kp_radps": [
+      0.21263800065567398,
+      -0.46781016322302343,
+      -0.04213819652158504
+    ],
+    "rel_err_vs_M_plus_hKd": 3.07713827982151,
+    "rel_err_vs_M_plus_arm_hKd_h2Kp": 0.003868746242141769,
+    "passed": true
+  }
+}

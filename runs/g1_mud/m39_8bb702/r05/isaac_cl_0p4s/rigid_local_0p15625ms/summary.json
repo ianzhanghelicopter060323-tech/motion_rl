@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "mode": "rigid",
+  "rigid_ground_source": "local_physx_ground_plane_z0_no_s3_usd",
+  "init_root_pos_w": [
+    -3.770247758438927e-07,
+    -4.794260348717216e-07,
+    0.740267276763916
+  ],
+  "init_root_quat_wxyz": [
+    1.0,
+    -1.783186598913744e-05,
+    9.498529834672809e-06,
+    1.7252547479529312e-07
+  ],
+  "first_command": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "first_action_l2": 70.70636749267578,
+  "first_obs_policy_l2": 2.850870370864868,
+  "checkpoint": "/root/autodl-tmp/motion_ws/runs/g1_joint_motion/seed42_20261213-025230/model_699.pt",
+  "checkpoint_sha256": "059fd60cb5aec9ad51f8690175df09723a552b844edd9ca3bd4e572016b79dc5",
+  "seed": 42,
+  "speed_cmd_mps": 1.0,
+  "requested_duration_s": 0.4,
+  "actual_sim_duration_s": 0.39999999999999997,
+  "actual_physics_dt_s": 0.00015625,
+  "physics_dt_ms": 0.15625,
+  "decimation": 128,
+  "n_actual_substeps": 2560,
+  "is_finite": true,
+  "fall_detected": false,
+  "fall_time_s": null,
+  "fall_reason": "none",
+  "orig_sensor_foot_force_max_N": 23451.83203125,
+  "metrics": {
+    "peak_force_z_N": 31377.6640625,
+    "min_force_z_N": 0.0,
+    "net_impulse_z_Ns": 63.275922002047295,
+    "pos_impulse_z_Ns": 63.275922002047295,
+    "neg_impulse_z_Ns": 0.0,
+    "max_sinkage_mm": 13.703905045986176,
+    "final_pelvis_z_m": 0.35470840334892273,
+    "final_pelvis_xy_m": [
+      0.31997305154800415,
+      -0.10233444720506668
+    ],
+    "max_abs_roll_deg": 14.1610107421875,
+    "max_abs_pitch_deg": 32.12937927246094,
+    "vx_rmse_body_mps": 0.7778211236000061,
+    "pc_nonconverged_steps": 0,
+    "pc_iters_max": 0,
+    "v_pred_err_rms": 0.0,
+    "v_pred_err_max": 0.0,
+    "visc_mismatch_rms_N": 0.0,
+    "visc_mismatch_max_N": 0.0
+  },
+  "timing_and_throughput": {
+    "wall_total_s": 21.186935041099787,
+    "phys_sim_step_s": 7.490185663104057,
+    "mud_solve_s": 0.0,
+    "write_and_update_s": 5.5739602744579315,
+    "dispatch_and_sync_total_s": 13.69674937799573,
+    "wall_s_per_sim_s": 52.967337602749474,
+    "substeps_per_wall_s": 120.829180579161,
+    "mean_phys_us_per_substep": 2925.8537746500224,
+    "mean_solve_us_per_substep": 0.0,
+    "mean_dispatch_us_per_substep": 5350.292725779582
+  },
+  "npz_path": "/root/autodl-tmp/motion_ws/repos/motion_rl-patent/runs/g1_mud/m39_8bb702/r05/isaac_cl_0p4s/rigid_local_0p15625ms/substeps.npz",
+  "npz_sha256": "542da7f7e6abdecbc16e76ebf94179157c4a2510d2e315d39b34b5323e8108a0"
+}

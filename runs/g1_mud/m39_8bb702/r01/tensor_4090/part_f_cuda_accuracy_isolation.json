@@ -1,0 +1,122 @@
+{
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.7.0+cu128",
+  "cuda_version": "12.8",
+  "n_cases": 192,
+  "cond_A_range": [
+    4516.13617663806,
+    418295.588202527
+  ],
+  "cuda_accuracy_vs_cpu_fp64": {
+    "cuda_float32_direct43": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 6.0421565829110735e-06,
+      "w25_v1_err_max": 8.709963639663698e-06,
+      "w25_f_err_max_N": 0.00019690670467298332,
+      "w25_true_res_max": 2.5456617649270393e-08,
+      "all_cond_v1_err_max": 0.00031746229040563456,
+      "all_cond_f_err_max_N": 0.1867387339476636,
+      "all_cond_true_res_max": 4.2431113334537314e-08
+    },
+    "cuda_float32_woodbury16": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 1.5516409374249914e-06,
+      "w25_v1_err_max": 1.7910056437919764e-06,
+      "w25_f_err_max_N": 0.00016939763588652568,
+      "w25_true_res_max": 7.297521053978475e-09,
+      "all_cond_v1_err_max": 8.324254951785903e-06,
+      "all_cond_f_err_max_N": 0.12613316242988049,
+      "all_cond_true_res_max": 1.5711023557703018e-08
+    },
+    "cuda_float32_foot6d": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 2.058865961709344e-05,
+      "w25_v1_err_max": 2.1882416132879e-05,
+      "w25_f_err_max_N": 0.00023194611992494174,
+      "w25_true_res_max": 6.972499842732501e-09,
+      "all_cond_v1_err_max": 7.843223132919519e-05,
+      "all_cond_f_err_max_N": 0.18927115502802394,
+      "all_cond_true_res_max": 3.292638886292915e-08
+    },
+    "cuda_float64_direct43": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 1.2867484855405563e-14,
+      "w25_v1_err_max": 1.787459069646502e-14,
+      "w25_f_err_max_N": 5.115907697472721e-13,
+      "w25_true_res_max": 8.950645587445245e-17,
+      "all_cond_v1_err_max": 1.3091749906379846e-12,
+      "all_cond_f_err_max_N": 5.168203642824665e-10,
+      "all_cond_true_res_max": 1.7938331245158294e-16
+    },
+    "cuda_float64_woodbury16": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 9.635348074965577e-15,
+      "w25_v1_err_max": 1.5765166949677223e-14,
+      "w25_f_err_max_N": 5.684341886080801e-13,
+      "w25_true_res_max": 1.1273440054711037e-16,
+      "all_cond_v1_err_max": 1.4623857680362562e-12,
+      "all_cond_f_err_max_N": 5.168203642824665e-10,
+      "all_cond_true_res_max": 1.555831050755197e-16
+    },
+    "cuda_float64_foot6d": {
+      "n_valid": 192,
+      "n_total": 192,
+      "all_finite": true,
+      "w25_v1_err_p95": 1.0048906151638447e-14,
+      "w25_v1_err_max": 1.5765166949677223e-14,
+      "w25_f_err_max_N": 6.821210263296962e-13,
+      "w25_true_res_max": 1.1273786598306897e-16,
+      "all_cond_v1_err_max": 1.4623857680362562e-12,
+      "all_cond_f_err_max_N": 7.015614755800925e-10,
+      "all_cond_true_res_max": 1.5557084011120708e-16
+    }
+  },
+  "cuda_anomaly_isolation": {
+    "cuda_float32_direct43": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float32_woodbury16": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float32_foot6d": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_direct43": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_woodbury16": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    },
+    "cuda_float64_foot6d": {
+      "bad_envs_flagged": true,
+      "healthy_all_valid": true,
+      "healthy_max_diff_vs_clean": 0.0,
+      "isolation_passed": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+Training environment ready in /root/autodl-tmp/motion_ws/repos/motion_rl-patent
+Python: /root/autodl-tmp/motion_ws/env/bin/python
+[M3.9 4090 Tensor] GPU: {'device_name': 'NVIDIA GeForce RTX 4090', 'cuda_version': '12.8', 'torch_version': '2.7.0+cu128', 'platform': 'Linux-5.15.0-125-generic-x86_64-with-glibc2.35', 'total_vram_gb': 23.516}
+[M3.9 4090 Tensor] Running CUDA fp32/fp64 precision & anomaly isolation check...
+[M3.9 4090 Tensor] Running CUDA throughput benchmark for B=(1, 16, 64, 256, 512, 1024, 2048, 4096)...
+  -> float32 B=   1: direct43_kernel_only=0.120ms, direct43_assemble_solve=1.118ms, woodbury16_assemble_solve=1.372ms, foot6d_assemble_solve=1.738ms
+  -> float32 B=  16: direct43_kernel_only=0.178ms, direct43_assemble_solve=1.178ms, woodbury16_assemble_solve=1.818ms, foot6d_assemble_solve=2.191ms
+  -> float32 B=  64: direct43_kernel_only=0.177ms, direct43_assemble_solve=1.185ms, woodbury16_assemble_solve=1.816ms, foot6d_assemble_solve=2.356ms
+  -> float32 B= 256: direct43_kernel_only=0.183ms, direct43_assemble_solve=1.193ms, woodbury16_assemble_solve=1.834ms, foot6d_assemble_solve=2.221ms
+  -> float32 B= 512: direct43_kernel_only=0.186ms, direct43_assemble_solve=1.190ms, woodbury16_assemble_solve=1.857ms, foot6d_assemble_solve=2.237ms
+  -> float32 B=1024: direct43_kernel_only=0.189ms, direct43_assemble_solve=1.194ms, woodbury16_assemble_solve=1.890ms, foot6d_assemble_solve=2.268ms
+  -> float32 B=2048: direct43_kernel_only=0.259ms, direct43_assemble_solve=1.228ms, woodbury16_assemble_solve=1.967ms, foot6d_assemble_solve=2.341ms
+  -> float32 B=4096: direct43_kernel_only=0.453ms, direct43_assemble_solve=1.619ms, woodbury16_assemble_solve=2.205ms, foot6d_assemble_solve=2.546ms
+  -> float64 B=   1: direct43_kernel_only=0.138ms, direct43_assemble_solve=1.122ms, woodbury16_assemble_solve=1.398ms, foot6d_assemble_solve=1.758ms
+  -> float64 B=  16: direct43_kernel_only=0.194ms, direct43_assemble_solve=1.194ms, woodbury16_assemble_solve=1.503ms, foot6d_assemble_solve=1.868ms
+  -> float64 B=  64: direct43_kernel_only=0.192ms, direct43_assemble_solve=1.196ms, woodbury16_assemble_solve=1.506ms, foot6d_assemble_solve=1.873ms
+  -> float64 B= 256: direct43_kernel_only=0.200ms, direct43_assemble_solve=1.206ms, woodbury16_assemble_solve=1.544ms, foot6d_assemble_solve=1.917ms
+  -> float64 B= 512: direct43_kernel_only=0.216ms, direct43_assemble_solve=1.223ms, woodbury16_assemble_solve=1.593ms, foot6d_assemble_solve=1.988ms
+  -> float64 B=1024: direct43_kernel_only=0.323ms, direct43_assemble_solve=1.340ms, woodbury16_assemble_solve=1.722ms, foot6d_assemble_solve=2.134ms
+  -> float64 B=2048: direct43_kernel_only=0.584ms, direct43_assemble_solve=1.872ms, woodbury16_assemble_solve=2.198ms, foot6d_assemble_solve=2.633ms
+  -> float64 B=4096: direct43_kernel_only=1.207ms, direct43_assemble_solve=3.777ms, woodbury16_assemble_solve=3.692ms, foot6d_assemble_solve=4.017ms
+[M3.9 4090 Tensor] Done! Saved to runs/g1_mud/m39_8bb702/r01/tensor_4090/tensor_4090_summary.json
