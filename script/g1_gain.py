@@ -55,6 +55,8 @@ def parse_args():
     review.add_argument("--capture-foot-trajectories", action="store_true",
                         help="Save first-episode ankle positions and contacts for every replay.")
     for mode in (train, review):
+        mode.add_argument("--require-full-gain", action="store_true",
+                          help="Require the 37-position, 74-gain G1 configuration.")
         mode.add_argument("--device", default="cuda:0")
         mode.add_argument("--output_dir", type=Path)
         mode.set_defaults(headless=True)
@@ -67,6 +69,15 @@ def parse_args():
         if args.alternation_weight not in (None, 0.0):
             parser.error("--gait disables the legacy support-switch bonus")
     return args
+
+
+def verify_full_gain(cfg, agent):
+    action = cfg.actions.joint_gain
+    policy = agent["policy"]
+    if (not getattr(action, "learn_gains", True) or not getattr(action, "full_gain_scope", False)
+            or not getattr(action, "full_gain_observation", False)
+            or (policy.get("position_dim"), policy.get("gain_dim")) != (37, 74)):
+        raise ValueError("Expected the matched full-joint G1 gain layout (37 positions, 74 gains).")
 
 
 def train(args):
@@ -96,6 +107,8 @@ def train(args):
         action_cfg.full_gain_observation = args.gain_scope is not None
         agent = runner_config(action_cfg)
 
+    if args.require_full_gain:
+        verify_full_gain(cfg, agent)
     if args.gait is not None:
         configure_gait(cfg, args.gait, args.foot_progression_weight)
     weight = configure_alternation(cfg, 0.0 if args.gait is not None else args.alternation_weight)
@@ -222,9 +235,11 @@ def evaluate(args, app):
     summary = []
     for i, checkpoint in enumerate(checkpoints):
         args.checkpoint = checkpoint
-        cfg, _ = restore_configs(checkpoint)
+        cfg, agent = restore_configs(checkpoint)
         if type(cfg) is not G1GainFlatEnvCfg:
             raise ValueError(f"Expected a checkpoint from g1_gain.sh: {checkpoint}")
+        if args.require_full_gain:
+            verify_full_gain(cfg, agent)
         results = []
         for speed in SPEEDS:
             if i or results:
