@@ -52,7 +52,8 @@ class DualActorCritic(nn.Module):
     is_recurrent = False
 
     def __init__(self, obs, actor_hidden_dims, critic_hidden_dims, estimator_hidden_dims,
-                 latent_dim, position_std, gain_std, position_dim=12, gain_dim=24):
+                 latent_dim, position_std, gain_std, position_dim=12, gain_dim=24,
+                 position_mean_limit=None, gain_mean_limit=None):
         super().__init__()
         history_len, frame_dim = obs["history"].shape[1:]
         if obs["policy"].shape[1:] != (frame_dim,) or obs["velocity_target"].shape[1:] != (3,):
@@ -65,6 +66,8 @@ class DualActorCritic(nn.Module):
         actor_dim = frame_dim + 3 + latent_dim
         self.position_dim = position_dim
         self.gain_dim = gain_dim
+        self.position_mean_limit = position_mean_limit
+        self.gain_mean_limit = gain_mean_limit
         self.position_actor = MLP(actor_dim, position_dim, actor_hidden_dims)
         self.gain_actor = MLP(actor_dim, gain_dim, actor_hidden_dims) if gain_dim else None
         if self.gain_actor is not None:
@@ -81,9 +84,19 @@ class DualActorCritic(nn.Module):
         velocity, mean, log_variance = estimated.split((3, self.latent_dim, self.latent_dim), dim=-1)
         features = torch.cat((self.normalize_frames(obs["policy"]), velocity, mean), dim=-1)
         action_mean = self.position_actor(features)
+        if self.position_mean_limit is not None:
+            action_mean = self.bound_mean(action_mean, self.position_mean_limit)
         if self.gain_actor is not None:
-            action_mean = torch.cat((action_mean, self.gain_actor(features)), dim=-1)
+            gain_mean = self.gain_actor(features)
+            if self.gain_mean_limit is not None:
+                gain_mean = self.bound_mean(gain_mean, self.gain_mean_limit)
+            action_mean = torch.cat((action_mean, gain_mean), dim=-1)
         return action_mean, velocity, mean, log_variance
+
+    @staticmethod
+    def bound_mean(mean, limit):
+        # Keep nonfinite outputs visible to the PPO consistency diagnostics.
+        return torch.where(mean.isfinite(), mean.clamp(-limit, limit), mean)
 
     def normalize_frames(self, frames):
         return self.frame_norm(frames).clamp(-NORMALIZED_OBS_LIMIT, NORMALIZED_OBS_LIMIT)
