@@ -109,10 +109,10 @@ def vertex_normals(vertices, faces):
     return normals / np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
 
 
-def render(data, output):
+def render(data, output, presentation=False):
     ctx = moderngl.create_standalone_context(backend="egl")
     print(f"OpenGL renderer: {ctx.info['GL_RENDERER']}", flush=True)
-    width, height = 960, 540
+    width, height = (1920, 1080) if presentation else (960, 540)
     target = ctx.simple_framebuffer((width, height))
     robot = ctx.program(vertex_shader=VERTEX, fragment_shader=FRAGMENT)
     floor = ctx.program(vertex_shader=FLOOR_VERTEX, fragment_shader=FLOOR_FRAGMENT)
@@ -128,8 +128,13 @@ def render(data, output):
     ground = np.array([[-90, -90], [90, -90], [90, 90], [-90, -90], [90, 90], [-90, 90]], dtype="f4")
     floor_vao = ctx.vertex_array(floor, [(ctx.buffer(ground.tobytes()), "2f", "point")])
     ctx.enable(moderngl.DEPTH_TEST)
-    w, x, y, z = data["quat"][0, 0]
+    w, x, y, z = data["quat"][:, 0].T
     yaw = np.arctan2(2 * (w*z + x*y), 1 - 2 * (y*y + z*z))
+    if presentation:
+        # Smooth the follow camera over 0.5 s without modifying the poses.
+        radius = round(float(data["fps"]) / 4)
+        window = 2 * radius + 1
+        yaw = np.convolve(np.pad(np.unwrap(yaw), radius, mode="edge"), np.ones(window) / window, "valid")
     title = ImageFont.truetype("DejaVuSans.ttf", 27)
     details = ImageFont.truetype("DejaVuSans.ttf", 18)
     fps = float(data["fps"])
@@ -138,9 +143,10 @@ def render(data, output):
     with TemporaryDirectory(dir=output.parent) as work:
         video = Path(work) / output.name
         with imageio.get_writer(video, fps=fps, codec="libx264", macro_block_size=1,
-                                pixelformat="yuv420p", output_params=["-movflags", "+faststart"]) as writer:
+                                pixelformat="yuv420p", output_params=["-movflags", "+faststart", "-threads", "4"],
+                                **({"quality": None, "ffmpeg_params": ["-crf", "15"]} if presentation else {})) as writer:
             for i, (pos, quat, root, speed) in enumerate(zip(data["pos"], data["quat"], data["root"], data["speed"])):
-                matrix = camera_matrix(np.array([root[0], root[1], 0.69]), yaw - 1.05, width / height)
+                matrix = camera_matrix(np.array([root[0], root[1], 0.69]), yaw[i if presentation else 0] - 1.05, width / height)
                 packed = matrix.T.tobytes()
                 target.use()
                 target.clear(0.055, 0.074, 0.11)
@@ -153,6 +159,9 @@ def render(data, output):
                 image = Image.frombytes("RGB", (width, height), target.read(components=3)).transpose(
                     Image.Transpose.FLIP_TOP_BOTTOM,
                 )
+                if presentation:
+                    writer.append_data(np.asarray(image))
+                    continue
                 draw = ImageDraw.Draw(image)
                 draw.rectangle((0, 0, width, 77), fill="#101a2a")
                 draw.text((25, 10), f"UNITREE G1  |  {data['control']}", fill="#ecf4ff", font=title)
@@ -169,12 +178,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--presentation", action="store_true", help="1080p following heading without overlays")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".mp4" or args.output.exists():
         parser.error("--output must specify a new .mp4 file")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with np.load(args.input, allow_pickle=False) as archive:
-        render(dict(archive), args.output)
+        render(dict(archive), args.output, args.presentation)
 
 
 if __name__ == "__main__":
